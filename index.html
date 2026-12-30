@@ -98,6 +98,8 @@ h2,h3,p{margin:0}h3{font-size:19px;font-weight:700;line-height:1.1}
 .open #shop{opacity:1;visibility:visible;pointer-events:auto;transform:none}#shop p{color:var(--dim);font-size:16px}#shop #stock{grid-template-columns:repeat(3,1fr);gap:7px;margin:7px 0 0}#stock button:last-child{grid-column:1/-1}#stock button{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#stock button:disabled{cursor:default}#stock img{pointer-events:none}#stock button:hover:not(:disabled){border-color:#d9c4ff;background:#352b47}
 #held{position:fixed;z-index:20;pointer-events:none;translate:-50% -50%;width:70px;height:60px;border:2px solid #d9c4ff;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px #000b;opacity:.92}#held[hidden]{display:none}#held.up{opacity:0}#hand .gone{opacity:.3}#held img{display:block;width:100%;height:100%;object-fit:cover}
 .hit.over .ring{stroke:#fff;stroke-width:5;fill:#ffffff40}
+.aiming #tips,.aiming .hit text{display:none}.arw{filter:drop-shadow(0 3px 3px #0009)}.shot .ln{stroke-dasharray:1 1.2;animation:fly .26s calc(.12s + var(--w)) ease-in both}.shot .hd{animation:pop .16s calc(.34s + var(--w)) both}.shot .tg{animation:blink .3s .3s 2 alternate both}
+@keyframes fly{from{stroke-dashoffset:1.1}to{stroke-dashoffset:0}}@keyframes pop{from{opacity:0}to{opacity:1}}@keyframes blink{from{fill-opacity:.2}to{fill-opacity:1}}
 /* dialogs */
 dialog{border:3px solid #6b6254;border-radius:8px;background:#17181d;color:var(--ink);max-width:720px;width:calc(100% - 24px);max-height:calc(100% - 20px);padding:18px 22px;overflow:auto;font-size:18px}
 dialog::backdrop{background:#08080ab0}
@@ -123,7 +125,7 @@ dialog h2{font:400 46px/1 'Pirata One','Old English Text MT',serif;margin-bottom
 #side{order:2;margin:0 10px}#acts{order:3;margin:0 10px;grid-template-columns:1fr 1fr}#tray{order:2;display:flex;align-items:flex-end;gap:8px;position:relative;padding-right:10px}#plugbox{position:static;flex:none;width:88px;padding-bottom:6px}#plug{width:88px;height:172px}#plug strong{font-size:15px}#shop{left:10px;right:10px;width:auto;max-width:none;bottom:calc(100% - 22px);transform-origin:90% 100%}#shop #stock{grid-template-columns:1fr 1fr;gap:5px}#stock button:last-child{grid-column:auto}#shop #stock button{font-size:14px;grid-template-columns:40px 1fr;padding:4px 6px;line-height:1.1}#stock img{width:40px;height:44px}#stock small{font-size:13px;line-height:1.1}
 #hand{flex:1;overflow-x:auto;justify-content:flex-start;padding:26px 12px 6px;height:auto;pointer-events:auto;gap:6px}.card{flex:0 0 122px;transform:none;touch-action:pan-x}.du .pl{height:auto;width:150%}.card:hover:not(:disabled),.card.on{transform:translateY(-12px)}
 #hist{order:5;margin:0 10px}#log{width:auto;max-height:200px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.du *{animation:none!important}.fx,.bang,.neon,.rb{animation:none}.steam{display:none}.hop{animation:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.du *{animation:none!important}.fx,.bang,.neon,.rb{animation:none}.steam{display:none}.hop,.shot *{animation:none}}
 .card .c .less{color:#8dff9a}
 .jplay{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:6;width:min(330px,calc(100vw - 24px));display:grid;grid-template-columns:64px 1fr;gap:0 10px;align-items:center;padding:8px 10px;background:#101116f2;border:2px solid #e8b844;border-radius:8px;color:#fff;pointer-events:none;animation:jp 3.2s both}
 .jplay img{width:64px;grid-row:1/3;border-radius:5px}.jplay b{font-size:17px;align-self:end}.jplay small{font-size:13.500px;line-height:1.2;color:#cfc6b6;align-self:start}
@@ -170,7 +172,7 @@ body{overflow:hidden}
 }
 @media(max-width:640px) and (max-height:750px){#side{height:66px}.card{height:118px}.card>span{height:116px}#plug{height:116px}}
 </style></head><body><div id="app">
-<main id="stage"><div id="view"><canvas id="gl"></canvas><div id="haze"></div><p id="no3d" hidden>This map needs 3D graphics, which are turned off in this browser. You can still play by tapping the tiles.</p><svg id="map" role="group" aria-label="City map"><g id="cam"><g id="things"></g><g id="fx" pointer-events="none"></g><g id="tips"></g></g></svg></div></main>
+<main id="stage"><div id="view"><canvas id="gl"></canvas><div id="haze"></div><p id="no3d" hidden>This map needs 3D graphics, which are turned off in this browser. You can still play by tapping the tiles.</p><svg id="map" role="group" aria-label="City map"><g id="cam"><g id="things"></g><g id="tips"></g><g id="aim" pointer-events="none"></g><g id="fx" pointer-events="none"></g></g></svg></div></main>
 <section class="lead" id="boss" aria-label="The Big Boss" style="--e:#d8353a;--p:#ff4a45;--gl:#ff2f3a66"><div class="pic" id="p0"></div><div class="plate">The Big Boss</div><div class="pips" id="hp0" role="img"></div><div class="eco" id="h0"></div><button class="abil" id="power"></button></section>
 <section class="lead" id="jefe" aria-label="El Jefe" style="--e:#c9962a;--p:#ffcf4a;--gl:#ffc83a55"><div class="pic" id="p1"></div><div class="plate">El Jefe</div><div class="pips" id="hp1" role="img"></div><div class="eco" id="h1"></div><div class="abil" id="buy"></div></section>
 <details class="box" id="hist"><summary>History</summary><div id="log" tabindex="0" aria-label="What happened"></div></details>
@@ -4613,7 +4615,7 @@ money:{YN:2,'Gang Member':3,'Real One':3,Slime:3,Capo:3,Escort:2,Dealer:3,Trappe
 const T={cr:[12,19],ch:9,cap:4,start:660,step:2,open:7,draw:2,floor:6,max:9,turn:60,crew:6,room:2,deck:30,copies:3,base:2,up:4,seats:2,drive:6,ride:5,crash:2,tap:3,tip:2,rideHeat:2,stripes:2,pay:2,ink:3,club:4,clubCards:1,npcEvery:4,npcStay:2,npcR:1,granny:2,guard:3,prize:3,save:3,nerve:2,hop:11,slip:13,idle:.22,}; // pacing: starting credits, commander health, when legal fees begin, CR per minute, hand sizes, turn seconds, most units on the street, workers per business, deck size, copies of a card, longest drive, visitors
 const most=n=>C[n].max||T.copies;
 const NAME=['The Big Boss','El Jefe'];
-let S,emit=()=>{},fight=()=>{}; // the page listens in on these
+let S,emit=()=>{},fight=()=>{},volley=()=>{}; // the page listens in on these
 const list=o=>Object.entries(o).flatMap(([n,k])=>Array(k).fill(n));
 const shuf=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const KIND={work:.5,once:.7,gun:1,gear:2,car:3};
@@ -4702,12 +4704,12 @@ function claim(o,p){for(const j of inside(p)){S.jail[1-o].push({n:j.n,t:0,b:j.b|
 const staffed=(o,p)=>!!BIZ[p]&&S.own[p]===1-o&&inside(p).length>0;
 function storm(u,p){if(!staffed(u.o,p)||!armed(u)||u.held||u.acted||hush(p))return null;const l=inside(p),ret=u.gear==='Quick Draw'&&!u.shot?0:Math.max(1,l.length-vest(u));return{ret,falls:ret>=u.hp,heat:hg(u)+extra(u,p,p)}}
 const enters=(u,p)=>!staffed(u.o,p)||!!storm(u,p);
-function raidOn(u,p,f){const l=inside(p).map(j=>j.n),tap=u.gear==='Double Tap'&&!u.cdt&&!u.twice;
-  fight({a:{...card4(u),biz:null},b:{crew:l,biz:BIZ[p],o:1-u.o,n:l.join(' and '),hp:1,max:1},dm:1,ret:f.ret,kill:!f.falls,raid:1,heat:f.heat});
+function raidOn(u,p,f,from){const l=inside(p).map(j=>j.n),tap=u.gear==='Double Tap'&&!u.cdt&&!u.twice;
+  fight({u,from,to:p,a:{...card4(u),biz:null},b:{crew:l,biz:BIZ[p],o:1-u.o,n:l.join(' and '),hp:1,max:1},dm:1,ret:f.ret,kill:!f.falls,raid:1,heat:f.heat});
   if(u.twice){u.twice=false;u.cdt=T.tap}u.acted=u.shot=true;u.heat+=f.heat;u.hp-=f.ret;if(f.ret)emit(p,'−'+f.ret);
   say(`Shootout at the ${bn(p)}: ${f.ret?`${u.n} takes ${f.ret}`:`nobody hits ${u.n}`}.`);if(u.hp<=0){say(`The ${bn(p)} holds.`,1-u.o);sweep();return false}
   if(tap){u.acted=false;u.twice=true}return true}
-function move(u,p){const f=staffed(u.o,p)&&storm(u,p);if(!enters(u,p))return;aside(p);u.p=p;u.moved=true;if(f&&!raidOn(u,p,f))return;if(BIZ[p]&&S.own[p]!==u.o){say(`${u.n} takes the ${bn(p)}.`);emit(p,'taken');claim(u.o,p)}}
+function move(u,p){const f=staffed(u.o,p)&&storm(u,p);if(!enters(u,p))return;aside(p);const from=u.p;u.p=p;u.moved=true;if(f&&!raidOn(u,p,f,from))return;if(BIZ[p]&&S.own[p]!==u.o){say(`${u.n} takes the ${bn(p)}.`);emit(p,'taken');claim(u.o,p)}}
 const seen=p=>S.civ.some(c=>D(c,p)===1); // a civilian beside the target sees it
 const extra=(u,p,from)=>(u.gear!=='Ski Mask'&&seen(p)?1:0)+(circle(from)||circle(p)?T.granny:0)
 function hit(u,p,from=u.p){ // forecast of an attack on tile p: a unit on foot, a car or the commander
@@ -4722,7 +4724,7 @@ const charms=u=>u.n!=='Escort'||u.fresh||u.acted||u.car?[]:NB[u.p].filter(p=>at(
 function charm(u,p){if(!charms(u).includes(p))return false;const v=at(p),k=take(v.o,T.tip);u.acted=u.moved=true;v.charm=true;S.cr[u.o]+=k;say(`Escort distracts ${v.n}${k?` and takes ${k} CR`:''}.`);emit(p,'Distracted');if(k)emit(u.p,'+'+k+' CR');check(v.o);return true}
 const card4=x=>({n:x.n,o:x.o,hp:x.hp,max:C[x.n].s?.[1]||C[x.n].hp,eq:x.eq,gear:x.gear,k:x.k||0,car:!C[x.n].s,biz:BIZ[x.p]});
 function attack(u,p){const f=hit(u,p);if(!f)return false;const o=u.o,e=1-o,v=f.v,tap=u.gear==='Double Tap'&&!u.cdt&&!u.twice;
-  fight({a:card4(u),b:v?card4(v):{boss:1,o:e,n:NAME[e],hp:S.ch[e],max:T.ch},dm:f.dm,ret:f.ret,kill:f.kill,heat:f.heat});
+  fight({u,from:u.p,to:p,a:card4(u),b:v?card4(v):{boss:1,o:e,n:NAME[e],hp:S.ch[e],max:T.ch},dm:f.dm,ret:f.ret,kill:f.kill,heat:f.heat});
   if(u.twice){u.twice=false;u.cdt=T.tap}
   u.acted=u.shot=u.moved=true;u.heat+=f.heat;
   say(`${u.n} hits ${v?v.n:NAME[e]} for ${f.dm}${f.ret?`, takes ${f.ret} back`:''}.`);emit(p,'−'+f.dm);if(v)v.hp-=f.dm;else S.ch[e]-=f.dm;
@@ -4747,7 +4749,7 @@ function rides(c,from=c.p){const out={},gun=riders(c).filter(u=>!u.acted&&!u.fre
     for(const u of gun){const v=[...left].filter(([,h])=>h>0).sort(([p,h],[q,g])=>(dmg(u,q)>=g)-(dmg(u,p)>=h)||C[q.n].c-C[p.n].c)[0]?.[0];if(!v)break;left.set(v,left.get(v)-dmg(u,v));shots.push({u,v,dm:dmg(u,v),heat:Math.max(0,T.rideHeat-(u.eq==='Silencer'?2:0)-(u.gear==='Ski Mask'?1:0))+extra(u,v.p,v.p)})}
     const key=shots.map(s=>s.v.id).sort().join();if(key!==was){was=key;out[p]={path:[...path],shots,kills:near.filter(v=>left.get(v)<=0)}}}}
   return out}
-function ride(c,p){const f=rides(c)[p];if(!f)return false;c.acted=c.moved=true;
+function ride(c,p){const f=rides(c)[p];if(!f)return false;volley({o:c.o,from:c.p,shots:f.shots.map(s=>({to:s.v.p,dm:s.dm}))});c.acted=c.moved=true;
   say(`Drive-by: ${f.shots.map(s=>`${s.u.n} hits ${s.v.n} for ${s.dm}`).join(', ')}.`);emit(p,'ride',{path:[...f.path,...f.path.slice(0,-1).reverse()],car:c});
   for(const s of f.shots){s.u.moved=s.u.acted=s.u.shot=true;s.u.heat+=s.heat;s.v.hp-=s.dm;emit(s.v.p,'−'+s.dm);downed(s.u)}check(1-c.o);return true}
 const take=(o,k)=>{k=Math.max(0,Math.min(k,S.cr[o]-(S.clock<T.start?1:0)));S.cr[o]-=k;return k}; // theft spares the last credit until fees begin
@@ -5165,8 +5167,12 @@ function siren(dt,still){for(const k of[...COPS]){k.t+=dt;const E=e=>1-(1-e)**3,
 // The block around Granny or the OG, on the same tiles as everything else.
 function zone(l,n){set('aura',l,.013);edges('aura',new Set(l));if(l.length)for(const k of['aura','auraE','auraG'])LAYER[k].material.color.set(n==='Granny'?'#a04dff':'#f4f6ff')}
 function crowd(L){const seen=new Set;for(const u of L){seen.add(u.id);let f=folk.get(u.id);if(!f||f.n!==u.n){if(f)SCN.remove(f.g);const g=new X.Group,b=model(u.n,u.m??u.o,false,u.k||0,u.fit).clone();SKIN??=MAT.m.clone();lift();b.children.forEach(m=>{m.castShadow=m.receiveShadow=false;if(m.userData.k==='m')m.material=SKIN});b.scale.setScalar(u.o==null&&!u.v?PS*.92:PS);const d=make(()=>{if(u.o==null)tube(0,.004,0,.12,.12,.006,'#5a6480',14);else{tube(0,.004,0,.2,.2,.012,['#ff6a62','#ffdf5c'][u.o],20);tube(0,.012,0,.165,.165,.008,['#a82530','#b57a12'][u.o],20)}});d.children.forEach(m=>m.castShadow=false);g.add(d,b);const ro=u.o===0?.53:u.o===1?-.53:(u.x*7%3-1)*.5;b.rotation.y=AZ+ro;g.position.set(u.x,0,u.z);SCN.add(g);f={g,b,ro,n:u.n,k:u.k||0,fk:fitKey(u.fit),t:1,x:u.x,z:u.z,px:u.x,pz:u.z,s:.0};folk.set(u.id,f)}
-    if(f.x!==u.x||f.z!==u.z){f.px=f.g.position.x;f.pz=f.g.position.z;f.x=u.x;f.z=u.z;f.t=0}if(!!f.kn!==!!u.kn||f.k!==(u.k||0)||f.fk!==fitKey(u.fit)){f.fk=fitKey(u.fit);f.kn=!!u.kn;f.k=u.k||0;const b=model(u.n,u.o,f.kn,f.k,u.fit).clone();b.children.forEach(m=>{m.castShadow=m.receiveShadow=false;if(m.userData.k==='m')m.material=SKIN});b.scale.copy(f.b.scale);b.rotation.y=f.b.rotation.y;f.g.remove(f.b);f.g.add(b);f.b=b;f.q=f.kn?.4:-.3;f.dim=null}if(f.dim!==!!u.dim){f.dim=!!u.dim;if(!FADE){FADE=MAT.m.clone();lift()};f.b.children.forEach(m=>{if(m.userData.k==='m')m.material=f.dim?FADE:SKIN})}}
-  for(const[id,f]of folk)if(!seen.has(id)){SCN.remove(f.g);folk.delete(id)}}let FADE;const lift=()=>{if(SKIN)SKIN.color.setScalar(1.25+1.35*DUSK);if(FADE)FADE.color.setRGB(.62,.64,.72).multiplyScalar(1.25+1.35*DUSK)}; // people stay easy to see at night
+    if(f.x!==u.x||f.z!==u.z){f.px=f.g.position.x;f.pz=f.g.position.z;f.x=u.x;f.z=u.z;f.t=0}if(!!f.kn!==!!u.kn||f.k!==(u.k||0)||f.fk!==fitKey(u.fit)){f.fk=fitKey(u.fit);f.kn=!!u.kn;f.k=u.k||0;const b=model(u.n,u.o,f.kn,f.k,u.fit).clone();b.children.forEach(m=>{m.castShadow=m.receiveShadow=false;if(m.userData.k==='m')m.material=SKIN});b.scale.copy(f.b.scale);b.rotation.y=f.b.rotation.y;f.g.remove(f.b);f.g.add(b);f.b=b;f.q=f.kn?.4:-.3;f.dim=null}f.base=!!u.dim;shade(f,f.base)}
+  for(const[id,f]of folk)if(!seen.has(id)){SCN.remove(f.g);folk.delete(id)}}
+const shade=(f,d)=>{if(f.dim===d)return;f.dim=d;if(!FADE){FADE=MAT.m.clone();FAR=MAT.m.clone();lift()}f.b.children.forEach(m=>{if(m.userData.k==='m')m.material=d==='far'?FAR:d?FADE:SKIN})};
+// Aiming: everyone but the people in ids is dimmed, and whoever is in face ([id, dx, dz]) turns that way. Without ids, everything goes back to normal.
+function focus(ids,face=[]){for(const[id,f]of folk){shade(f,ids?!ids.has(id)&&'far':f.base);const t=ids&&face.find(q=>q[0]===id);f.b.rotation.y=t?Math.atan2(t[1],t[2]):AZ+f.ro}}
+let FADE,FAR;const lift=()=>{if(SKIN)SKIN.color.setScalar(1.25+1.35*DUSK);if(FADE)FADE.color.setRGB(.62,.64,.72).multiplyScalar(1.25+1.35*DUSK);if(FAR)FAR.color.setRGB(.34,.35,.42).multiplyScalar(1.25+1.35*DUSK)}; // people stay easy to see at night
 // The card in your hand, floating over the tile it is held above.
 let HV=null;const cars3={};function hover(n,p,o=0){const key=n&&p?n+p:null;if((HV?.key??null)===key)return;if(HV)SCN.remove(HV.g);HV=null;if(!key)return;const[c,r]=p.split(',').map(Number),g=new X.Group,car=n==='Trackhawk',m=(car?cars3[o]??=make(()=>ride(o)):model(n,o)).clone();SKIN??=MAT.m.clone();lift();
   m.children.forEach(q=>{q.castShadow=q.receiveShadow=false;if(q.userData.k==='m')q.material=SKIN});m.scale.setScalar(car?1.15:PS*1.6);m.rotation.y=AZ+.5;g.add(m);m.children.forEach(q=>q.layers.set(1));SUN.layers.enable(1);SKYL.layers.enable(1);const y=(HGT[p]||0)+.34;g.position.set(c,y,-r);SCN.add(g);HV={key,g,m,y}}
@@ -5233,11 +5239,11 @@ const PLACE={},SHOTS={'STRIP CLUB':{c:'#2a2930'},LAUNDRY:{c:'#3f3c45'},PAWN:{c:'
   const all=new X.Group;const folk=[crewAt('window'),crewAt('porch')];all.add(house,...folk);all.rotation.y=.5*f;S.g.setSize(W,H,false);S.c.aspect=W/H;S.c.position.set(.1*f,1.05,5.1);S.c.lookAt(.1*f,.86,0);S.c.updateProjectionMatrix();S.s.add(all);S.g.setClearColor(0,0);
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),shot=(a,b)=>{folk[0].visible=a;folk[1].visible=b;S.g.clippingPlanes=a?[{normal:new X.Vector3(0,1,0),constant:-.48}]:[];S.g.render(S.s,S.c);S.g.clippingPlanes=[];x.drawImage(S.cv,0,0)};shot(false,false);const back=cv.toDataURL('image/webp',.9);x.clearRect(0,0,W,H);VOID??=new X.MeshBasicMaterial({colorWrite:false});house.children.forEach(m=>m.material=VOID);shot(true,false);shot(false,true);const men=cv.toDataURL('image/webp',.9);
   const guns=l.map(u=>{const q=u.at==='window'?P1:P2,own=DRAWN.has(u.n),v=new X.Vector3(q[0]+(own?.32*f:f<0?.06:.24),q[1]+(u.at==='window'?.28:.48),q[2]+(own?.36:.5)).applyMatrix4(all.matrixWorld).project(S.c);return[(v.x+1)*50,(1-v.y)*50]});S.s.remove(all);return{back,men,guns}})()}
-return{INK,VIEWS,view,mixView,shift,spin,sun,fogAt,at3,HGT,open,size,light,set,edges,ghost,crowd,frame,art,kind,face,rest,reletter,pose,bossPose,carPose,motor,drive,zone,hover,placePose,cops,CREW}})();
+return{INK,VIEWS,view,mixView,shift,spin,sun,fogAt,at3,HGT,open,size,light,set,edges,ghost,crowd,frame,art,kind,face,rest,reletter,pose,bossPose,carPose,motor,drive,zone,hover,placePose,cops,focus,CREW}})();
 </script>
 <script>
 {
-const $=i=>document.getElementById(i),{INK,VIEWS,view,mixView,shift,spin,sun,fogAt,at3,HGT,open,size,light,set,edges,ghost,crowd,frame,art,kind,face,rest,reletter,pose,bossPose,carPose,motor,drive,zone:aura,hover,placePose,CREW,cops}=TOWN,BLD=[...WALL].filter(p=>!WATER.has(p)),SMALL=matchMedia('(max-width:959px),(max-height:619px)').matches;
+const $=i=>document.getElementById(i),{INK,VIEWS,view,mixView,shift,spin,sun,fogAt,at3,HGT,open,size,light,set,edges,ghost,crowd,frame,art,kind,face,rest,reletter,pose,bossPose,carPose,motor,drive,zone:aura,hover,placePose,CREW,cops,focus}=TOWN,BLD=[...WALL].filter(p=>!WATER.has(p)),SMALL=matchMedia('(max-width:959px),(max-height:619px)').matches;
 const ctr=p=>at3(...p.split(',').map(Number));
 // One street tile as the camera sees it, for tapping. k scales it.
 const tile=(p,k,f,x='')=>{const[c,r]=p.split(',').map(Number),h=k/2;return`<path d="M${[[h,h],[h,-h],[-h,-h],[-h,h]].map(([a,b])=>at3(c+a,r+b).map(v=>v.toFixed(1)).join(' ')).join('L')}z" fill="${f}" ${x}/>`};
@@ -5279,7 +5285,7 @@ function fit(){if(swing)return;const s=$('view'),w=s.clientWidth,h=s.clientHeigh
 function hour(){const q=Math.round(Math.min(1,Math.max(0,(S.clock-60)/(T.start-60)))*20)/20;if(q===dusk)return false;dusk=q;if(live3)light(q);return true}
 {$('p0').style.setProperty('--b',`url(${face(0)})`);$('p1').style.setProperty('--b',`url(${face(1)})`)}
 let sel=null,old=null,busyAI=false,gen=0,flash=null,hov=null; // sel: {k:'unit'|'card'|'power'|'look', …}
-emit=(p,t,ex)=>{if(!$('fx')||!started)return;if(t==='plug')return;if(t==='card'){if(ex.o){const d=document.createElement('div');d.className='jplay';d.setAttribute('role','status');d.innerHTML=`${art(ex.n)}<b>El Jefe plays ${ex.n}</b><small>${C[ex.n].d}</small>`;$('app').append(d);setTimeout(()=>d.remove(),3200)}return}if(t==='ride'||t==='drive'){if(live3&&slow<2&&!calm.matches)drive(ex.car.id,ex.path,t==='ride');return}if(t==='jail'&&live3&&slow<2&&!calm.matches)cops(p,PAVED);if(t==='wreck')t='−Wrecked';const[x,y]=stand(p),mk=(n,a)=>{const g=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)g.setAttribute(k,a[k]);$('fx').append(g);setTimeout(()=>g.remove(),1100);return g};
+emit=(p,t,ex)=>{if(!$('fx')||!started)return;if(scene?.hold)return void scene.late.push([p,t,ex]);if(t==='plug')return;if(t==='card'){if(ex.o){const d=document.createElement('div');d.className='jplay';d.setAttribute('role','status');d.innerHTML=`${art(ex.n)}<b>El Jefe plays ${ex.n}</b><small>${C[ex.n].d}</small>`;$('app').append(d);setTimeout(()=>d.remove(),3200)}return}if(t==='ride'||t==='drive'){if(live3&&slow<2&&!calm.matches)drive(ex.car.id,ex.path,t==='ride');return}if(t==='jail'&&live3&&slow<2&&!calm.matches)cops(p,PAVED);if(t==='wreck')t='−Wrecked';const[x,y]=stand(p),mk=(n,a)=>{const g=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)g.setAttribute(k,a[k]);$('fx').append(g);setTimeout(()=>g.remove(),1100);return g};
   if(/^−(\d+$|W)/.test(t))mk('path',{class:'bang',fill:'#ffe37a',stroke:'#ff7a1f','stroke-width':3,d:'M'+Array.from({length:18},(_,i)=>{const q=i%2?11:30+i%4*3,a=i*Math.PI/9;return[(x+q*Math.cos(a)).toFixed(1),(y-24+q*Math.sin(a)*.85).toFixed(1)]}).join('L')+'z'});
   mk('text',{x,y:y-34-14*$('fx').childElementCount%40,'text-anchor':'middle','font-size':24,fill:'#fff',stroke:INK,'stroke-width':5,'paint-order':'stroke',class:'fx'}).textContent=t==='−Wrecked'?'Wrecked':t};
 $('ch0').textContent=T.ch;let started=false,left=T.turn;
@@ -5287,7 +5293,28 @@ $('ch0').textContent=T.ch;let started=false,left=T.turn;
 // Anyone fighting from a business is seen at that business: earners shoot from the window and the porch, a unit standing there shoots from the porch.
 const porch=x=>{const q=placePose(x.biz,x.o,x.crew?x.crew.map((n,k)=>({n,at:k?'porch':'window'})):[{n:x.n,k:x.k||0,fit:fitOf(x),at:'porch'}]);return`<div class="pl"><img src="${q.back}" alt=""><img class="men" src="${q.men}" alt="">${q.guns.map(([a,b],i)=>`<span class="fl" style="left:${a.toFixed(1)}%;top:${b.toFixed(1)}%;animation-delay:${i*.14}s"></span>`).join('')}</div>`};
 let scene=null;const LAST={};
-fight=f=>{if(!started)return;const me=f.a.o,sides=me?[f.b,f.a]:[f.a,f.b],who=(x,i)=>`<div class="du ${x.o===i?'':''}" id="du${i}"><b class="dn">${x.n}</b><span class="dh"><i style="width:${Math.max(0,x.hp)/x.max*100}%"></i></span>${x.biz&&!x.boss&&!x.car?porch(x):`<img class="${x.boss?'big':''}" src="${x.boss?bossPose(x.o):x.car?carPose(x.o):pose(x.n,x.o,x.k||0,fitOf(x))}" alt=""><span class="fl"></span>`}<strong class="dd"></strong></div>`;
+// Who attacks whom: a curved arrow in the crew's color from the attacker to the target, with both tiles lit and everyone else dimmed.
+// It shows while you aim, and again on the map for a moment before the shootout starts.
+let aimed='',locked=null;
+const mid=(p,h)=>{if(BIZ[p]||HQ.includes(p)){const[c,r]=p.split(',').map(Number),[a,b]=FRONT();return at3(c+a*.5,r+b*.5,.22)}return carAt(p)&&!at(p)?at3(...p.split(',').map(Number),.35):stand(p,h)};
+function arrow(from,to,o,txt,k=0){const[x0,y0]=mid(from,.3),[x1,y1]=mid(to,.34),L=Math.hypot(x1-x0,y1-y0)||1,up=Math.min(70,22+L*.22),steep=Math.abs(x1-x0)<Math.abs(y1-y0)*.8,cx=(x0+x1)/2+(steep?L*.55+14:0),cy=steep?(y0+y1)/2-10:Math.min(y0,y1)-up+Math.abs(y1-y0)*.25,a=Math.atan2(y1-cy,x1-cx),X=Math.cos(a),Y=Math.sin(a),s=16,bx=x1-X*s,by=y1-Y*s,
+  d=`M${x0.toFixed(1)} ${y0.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`,head=`M${x1.toFixed(1)} ${y1.toFixed(1)}L${(bx-X*4-Y*12).toFixed(1)} ${(by-Y*4+X*12).toFixed(1)}L${bx.toFixed(1)} ${by.toFixed(1)}L${(bx-X*4+Y*12).toFixed(1)} ${(by-Y*4-X*12).toFixed(1)}z`;
+  return`<g class="arw" style="--w:${k*.12}s"><path class="ln" pathLength="1" d="${d}" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path class="ln" pathLength="1" d="${d}" fill="none" stroke="${GLOW[o]}" stroke-width="7.500" stroke-linecap="round"/><path class="hd" d="${head}" fill="${GLOW[o]}" stroke="${INK}" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>${txt?`<text class="hd" x="${(steep?(x0+x1)/4+cx/2+26:cx).toFixed(1)}" y="${((y0+y1)/4+cy/2+(steep?6:-8)).toFixed(1)}" font-size="20" text-anchor="middle" fill="#fff" stroke="${INK}" stroke-width="5" paint-order="stroke">${txt}</text>`:''}</g>`}
+// l: [target tile, label] pairs. shot is true just before the shootout, when the arrow flies across.
+function point(from,o,l,shot){const key=from+o+JSON.stringify(l)+shot+turned;if(!shot&&key===aimed)return;aimed=key;$('cam').classList.add('aiming');
+  $('aim').innerHTML=`<g class="${shot?'shot':'plan'}">${tile(from,.94,GLOW[o]+'22',`stroke="${GLOW[o]}" stroke-width="4"`)}${[...new Set(l.map(q=>q[0]))].map(p=>tile(p,.94,'#ff3a3a2e','class="tg" stroke="#ff4a40" stroke-width="4"')).join('')}${l.map(([p,t],i)=>arrow(from,p,o,t,i)).join('')}</g>`;
+  if(live3){const a=S.units.find(u=>u.p===from&&!u.car),ids=new Set(a?[a.id]:[]),F=[],P=p=>p.split(',').map(Number),A=P(from);for(const[p]of l){const v=at(p),B=P(p);if(v&&v!==a){ids.add(v.id);if(shot)F.push([v.id,A[0]-B[0],B[1]-A[1]])}}if(a&&l[0]){const B=P(l[0][0]);F.push([a.id,B[0]-A[0],A[1]-B[1]])}focus(ids,F);fresh3=1}}
+const unpoint=()=>{if(!aimed)return;aimed='';$('cam').classList.remove('aiming');$('aim').innerHTML='';if(live3){focus(null);fresh3=1}};
+// While you aim: the target under the pointer, or the one tapped first on a touch screen.
+function aimNow(op){if(scene?.hold)return;const p=drag?null:locked||hov,a=p&&(op||options())[p];if(!a||!(a.h||a.s))return unpoint();
+  if(a.r)return point(ride0().p,0,a.r.shots.map(s=>[s.v.p,'−'+s.dm]),false);
+  const u=unit()||S.units.find(u=>u.id===sel?.id);if(u)point(u.p,0,[[p,a.s?'Raid':'−'+a.h.dm]],false)}
+// Hold the map as it was, show the arrow, then let next run. Whatever the rules report meanwhile is shown afterwards.
+function hold(from,o,l,next){if(scene)stop();const keep=sel;sel=null;locked=null;draw();sel=keep;$('tips').innerHTML='';const my=scene={hold:true,late:[]};point(from,o,l,true);
+  my.go=()=>{if(scene!==my)return;clearTimeout(my.t);my.hold=false;unpoint();draw();for(const q of my.late)emit(...q);next(my)};my.t=setTimeout(()=>my.go(),o?1150:650)}
+volley=f=>{if(started)hold(f.from,f.o,f.shots.map(s=>[s.to,'−'+s.dm]),()=>{scene=null;draw()})};
+fight=f=>{if(!started)return;const u=f.u,p=u.p;u.p=f.from;hold(f.from,u.o,[[f.to,f.raid?'Raid':'−'+f.dm]],()=>duel(f));u.p=p};
+const duel=f=>{const me=f.a.o,sides=me?[f.b,f.a]:[f.a,f.b],who=(x,i)=>`<div class="du ${x.o===i?'':''}" id="du${i}"><b class="dn">${x.n}</b><span class="dh"><i style="width:${Math.max(0,x.hp)/x.max*100}%"></i></span>${x.biz&&!x.boss&&!x.car?porch(x):`<img class="${x.boss?'big':''}" src="${x.boss?bossPose(x.o):x.car?carPose(x.o):pose(x.n,x.o,x.k||0,fitOf(x))}" alt=""><span class="fl"></span>`}<strong class="dd"></strong></div>`;
   clearTimeout(scene?.t);const d=$('duel');d.innerHTML=who(sides[0],0)+who(sides[1],1);d.hidden=false;
   const A=$('du'+me),B=$('du'+(1-me)),bar=(el,x,k)=>el.querySelector('i').style.width=Math.max(0,x.hp-k)/x.max*100+'%',num=(el,t)=>{const q=el.querySelector('.dd');q.textContent=t;q.classList.add('go2')};
   const steps=[[260,()=>{A.classList.add('fire')}],[380,()=>{B.classList.add('hurt');num(B,'−'+f.dm);bar(B,f.b,f.dm);if(f.kill)B.classList.add('down')}]];
@@ -5295,7 +5322,7 @@ fight=f=>{if(!started)return;const me=f.a.o,sides=me?[f.b,f.a]:[f.a,f.b],who=(x,
   // storming a business: the people inside shoot first, then the raider clears the room
   if(f.raid){steps.length=0;let t=260;if(f.ret){steps.push([t,()=>B.classList.add('fire')],[t+120,()=>{A.classList.add('hurt');num(A,'−'+f.ret);bar(A,f.a,f.ret);if(!f.kill)A.classList.add('down')}]);t+=640}if(f.kill)steps.push([t,()=>A.classList.add('fire')],[t+120,()=>{B.classList.add('hurt','down');num(B,'Busted');B.querySelector('.dd').classList.add('word');bar(B,f.b,1)}])}
   const my=scene={};let i=0,t0=0;const next=()=>{if(scene!==my)return;if(i<steps.length){const[t,g]=steps[i++];my.t=setTimeout(()=>{if(scene===my){g();t0=t;next()}},t-t0)}else my.t=setTimeout(stop,850)};next()};
-const stop=()=>{if(!scene)return;clearTimeout(scene.t);scene=null;$('duel').hidden=true;draw()};
+const stop=()=>{if(!scene)return;const was=scene;clearTimeout(was.t);scene=null;unpoint();if(was.hold)for(const q of was.late)emit(...q);$('duel').hidden=true;draw()};
 const mmss=t=>`${t/60|0}:${String(t%60|0).padStart(2,'0')}`;
 function tick(){$('rnd').innerHTML=`${mmss(S.clock)}<small ${S.clock>=T.start?'style="color:var(--hot)"':''}>${S.clock>=T.start?'Legal fees on':`Round ${S.round}, fees at ${mmss(T.start)}`}</small>`;
   $('end').textContent=started&&S.t%2===0&&!S.over&&$('timed').checked?`End turn, ${left}s left`:'End turn'}
@@ -5353,13 +5380,13 @@ function tip(p){const u=at(p),cr=carAt(p),[x]=stand(p);let a,b,y=stand(p,.75)[1]
   else if(ALLEY.has(p)){a='Cover';b='Take 1 less, cool off faster'}else return'';
   const w=Math.max(a.length*7.6,b.length*6)+18,X=Math.min(VW.w-w/2,Math.max(w/2,x));y=Math.max(18,y);
   return`<g pointer-events="none"><rect x="${X-w/2}" y="${y-17}" width="${w}" height="35" rx="5" fill="#101116f2" stroke="${u?GLOW[u.o]:'#8a8172'}" stroke-width="1.500"/><text x="${X}" y="${y-2}" font-size="15" text-anchor="middle" fill="#fff">${a}</text><text x="${X}" y="${y+12.500}" font-size="13" text-anchor="middle" fill="#cfc6b6">${b}</text></g>`}
-const tips=()=>{if(drag?.far)return $('tips').innerHTML='';const u=unit(),a=new Set;if(u)a.add(u.p);if(sel?.k==='look')a.add(sel.p);if(hov)a.add(hov);$('tips').innerHTML=[...a].map(tip).join('')};
+const tips=op=>{if(scene?.hold)return;aimNow(op);if(drag?.far)return $('tips').innerHTML='';const u=unit(),a=new Set;if(u)a.add(u.p);if(sel?.k==='look')a.add(sel.p);if(hov)a.add(hov);if(locked)a.add(locked);$('tips').innerHTML=[...a].map(tip).join('')};
 const flag=(x,y,o,h=26)=>`<path d="M${x} ${y}v${-h}" stroke="${INK}" stroke-width="3"/><path d="M${x-9} ${y-h}h18v17l-9 7-9-7z" fill="${o==null?'#8d8a84':COL[o]}" stroke="${o==null?'#d3cec4':GLOW[o]}" stroke-width="2"/><path d="M${x} ${y-h+4}l1.800 4 4.200.3-3.200 2.800 1 4.200-3.800-2.300-3.800 2.300 1-4.200-3.200-2.800 4.200-.3z" fill="#fff"/>`;
 // Business name plate with one slot per worker.
 function plate(p,x,y){const n=BIZ[p],o=S.own[p],w=inside(p),tw=n.length*8.7+10,W=tw+T.room*17+3;let s=`<rect x="${x-W/2}" y="${y}" width="${W}" height="19" rx="4" fill="#101116ee" stroke="${o==null?'#8d8a84':GLOW[o]}" stroke-width="1.500"/><text x="${x-W/2+tw/2+1}" y="${y+15}" font-size="16" text-anchor="middle" fill="#fff">${n}</text>`;
   for(let i=0;i<T.room;i++)s+=seat(x-W/2+tw+8+i*17,y,w[i],o);
   return s}
-function draw(){
+function draw(){if(scene?.hold)return; // the map waits while the arrow shows who attacks whom
   hour();
   const R=new Set([...turf(0),HQ[0]]),G=new Set([...turf(1),HQ[1]]),Z=TILES.filter(circle),op=options(),u=unit(),pick=Object.values(op).some(a=>a.c);
   const foot3=S.units.filter(v=>!v.car);let top='';const someone=p=>busy(p)&&!HQ.includes(p),step=(p,a,b)=>{const[c,r]=p.split(',').map(Number);return c+a+','+(r+b)};
@@ -5378,7 +5405,7 @@ function draw(){
   const zone=TILES.filter(p=>!WALL.has(p)&&(busy(p)||BIZ[p]||ALLEY.has(p))).sort((a,b)=>ctr(a)[1]-ctr(b)[1]).map(p=>{const[x]=stand(p),y=feet(p),b=at(p)||carAt(p)||S.civ.includes(p)||S.npc?.p===p,[bx,by]=BIZ[p]?at3(...p.split(',').map(Number),HGT[p]):[];return`<g class="spot" data-h="${p}">${tile(p,.9,'#0000')}${b?`<rect x="${x-15}" y="${y-52}" width="30" height="52" fill="#0000"/>`:''}${BIZ[p]?`<rect x="${bx-16}" y="${by-22}" width="32" height="32" fill="#0000"/>`:''}</g>`}).join('');
   let s=top;
   s+=zone+Object.entries(op).sort((a,b)=>ctr(a[0])[1]-ctr(b[0])[1]).map(([p,a])=>{const[x]=stand(p);return`<g class="hit" data-p="${p}" data-h="${p}" role="button" tabindex="0" aria-label="${a.l}">${tile(p,.94,'#0000','class="ring"')}${at(p)?`<rect x="${x-15}" y="${feet(p)-52}" width="30" height="52" fill="#0000"/>`:''}${a.g?label(x,stand(p,at(p)?.62:.08)[1],a.g,a.h?27:17,a.h?'#ff9d92':'#c9eeff'):''}</g>`}).join('');
-  $('things').innerHTML=s;tips();fresh3=1;if(live3&&!started)frame(0,true);
+  if(locked&&!(op[locked]?.h||op[locked]?.s))locked=null;$('things').innerHTML=s;tips(op);fresh3=1;if(live3&&!started)frame(0,true);
   for(const o of[0,1]){const f=fee(o);$('h'+o).innerHTML=`<b>${Math.max(0,S.cr[o])} CR</b> <span style="color:${GLOW[o]}">+${income(o)}${f?` −${f}`:''}<span class="pt"> a turn</span></span>`;
     $('hp'+o).setAttribute('aria-label',`${S.ch[o]} of ${T.ch} health`);$('hp'+o).innerHTML=`<b>${Math.max(0,S.ch[o])}</b><span><i style="width:${Math.max(0,S.ch[o])/T.ch*100}%"></i></span>`}
   tick();info(op);
@@ -5392,7 +5419,8 @@ function draw(){
   $('buy').innerHTML=`<span>Buyout<br><span class="dim">${S.cd[1]?`Ready in ${S.cd[1]}`:'Ready'}</span></span><span class="lite ${S.cd[1]?'':'on'}"></span>`;
   if(S.over&&started&&!scene&&!$('over').open){$('ot').textContent=S.over.win?'El Jefe takes the block':'The block is yours';$('om').textContent=`${S.over.why} The match ran ${mmss(S.clock)}, ${S.round} rounds.`;$('over').showModal()}
 }
-function info(op){const u=unit(),v=sel?.k==='look'&&(at(sel.p)||(S.civ.includes(sel.p)?{n:'Civilian',civ:1}:0)),any=Object.values(op).some(a=>a.c);let h;const cr=ride0()||sel?.k==='look'&&carAt(sel.p);
+function info(op){if(locked){const a=op[locked];$('info').innerHTML=`<h3>Tap again to ${a.s?'raid':a.r?'shoot':'attack'}</h3><p>${a.r?a.r.shots.map(s=>`${s.u.n} hits ${s.v.n} for ${s.dm}, +${s.heat} heat${s.u.heat+s.heat>=5?' (jail)':''}`).join('<br>'):a.s?`They shoot back for ${a.s.ret}${a.s.falls?', and that drops your unit':''}. +${a.s.heat} heat.`:`Deal ${a.h.dm}, take ${a.h.ret}, +${a.h.heat} heat${(unit()?.heat||0)+a.h.heat>=5?' (jail)':''}.`}</p><p class="dim">Tap anywhere else to pick another target.</p>`;return}
+  const u=unit(),v=sel?.k==='look'&&(at(sel.p)||(S.civ.includes(sel.p)?{n:'Civilian',civ:1}:0)),any=Object.values(op).some(a=>a.c);let h;const cr=ride0()||sel?.k==='look'&&carAt(sel.p);
   const st=(a,b,m,t)=>!a?`<p>No gun, ${b} health, move ${m}</p>`:`<p>${a} attack, ${b} health, move ${m}, +${t} heat per attack</p>`,on=`${gang(0).length} of ${T.crew} on the street`;
   if(S.t%2)h='<h3>El Jefe is moving</h3><p class="dim">Watch the gold outline.</p>';
   else if(u||v&&!v.civ){const q=u||v,c=C[q.n],hits=u?Object.values(op).filter(a=>a.h):[];h=`<h3>${q.n}${u?'':', El Jefe'}</h3>${st(ap(q),hp(q),mv(q),hg(q))}<p>${q.heat} of 5 heat${q.heat>=5?': jail at the end of the turn':''}</p><p class="dim">${c.d}${u?'':q.charm?" Distracted: can't attack on his next turn.":''}${q.k?` ${q.k} stripe${q.k>1?'s':''}: +${q.k} attack, kept through jail.`:''}${q.gb?' Get Back: +1 attack and +2 health until '+(q.o?'his crew':'your')+' next turn.':''}</p>`+(q.eq?`<p><b>${q.up?'Gold ':''}${q.eq}:</b> ${C[q.eq].d}${q.up?' Upgraded: +1 attack.':''}</p>`:'')+(q.gear?`<p><b>${q.gear}:</b> ${C[q.gear].d}${q.gear==='Double Tap'?q.twice?' Can attack again now.':q.cdt?` Ready in ${q.cdt}.`:' Ready.':''}</p>`:'')+
@@ -5411,7 +5439,10 @@ function info(op){const u=unit(),v=sel?.k==='look'&&(at(sel.p)||(S.civ.includes(
   $('info').innerHTML=h}
 $('map').onpointermove=e=>{if(e.pointerType==='touch')return;const p=e.target.closest('[data-h]')?.dataset.h||null;if(p!==hov){hov=p;tips()}};
 $('map').onpointerleave=()=>{if(hov){hov=null;tips()}};
-$('map').onclick=e=>{const p=e.target.closest('.hit')?.dataset.p,q=e.target.closest('.spot')?.dataset.h;if(p)options()[p]?.f();else sel=q&&started?{k:'look',p:q}:null;draw()};
+$('map').onfocusin=e=>{const p=e.target.dataset?.p;if(p&&e.target.matches(':focus-visible')&&p!==hov){hov=p;tips()}};
+$('map').onclick=e=>{if(scene?.hold)return scene.go();const p=e.target.closest('.hit')?.dataset.p,q=e.target.closest('.spot')?.dataset.h,a=p&&options()[p];
+  if(!mouse&&a&&(a.h||a.s)&&locked!==p){locked=p;hov=null;return draw()}locked=null; // on a touch screen the first tap aims and the second one attacks
+  if(p)a?.f();else sel=q&&started?{k:'look',p:q}:null;draw()};
 $('map').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const p=e.target.dataset?.p;if(p){e.preventDefault();options()[p]?.f();draw()}}};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&started&&scene)stop();else if(e.key==='Escape'&&started){if(box.classList.contains('open'))shopOpen(false);if(sel){drag=null;sel=null;draw()}}});
 // Cards are dragged onto the map. A click only shows what a card does. From the keyboard, Enter picks a card and then a tile.
@@ -5500,7 +5531,7 @@ $('cards').onclick=e=>{const b=e.target.closest('[data-n]');if(b){deck[b.dataset
 if(live3){let last=0,n=0,sum=0;const loop=t=>{requestAnimationFrame(loop);if(!started||document.hidden){last=0;return}if(t-last<30)return;const gap=t-last;if(last&&gap<2000&&slow<2){sum+=gap;if(++n===25){if(sum/n>75){slow++;fit()}n=sum=0}}last=t;if(swing)return;if(slow<2)frame(t/1000,calm.matches);else if(fresh3){fresh3=0;frame(0,true)}};requestAnimationFrame(loop)}
 document.fonts?.load('700 54px "Barlow Condensed"').then(()=>{reletter();if(live3)frame(0,true)}).catch(()=>{});
 fit();const ro=new ResizeObserver(fit);ro.observe($('view'));
-const setup=()=>{turnTo(0,true);started=false;gen++;busyAI=false;flash=sel=old=null;clearTimeout(scene?.t);scene=null;$('duel').hidden=true;newGame(deck,PRE.money);builder();draw();$('start').showModal()};
+const setup=()=>{turnTo(0,true);started=false;gen++;busyAI=false;flash=sel=old=null;clearTimeout(scene?.t);scene=null;locked=null;unpoint();$('duel').hidden=true;newGame(deck,PRE.money);builder();draw();$('start').showModal()};
 $('start').oncancel=$('over').oncancel=e=>e.preventDefault();
 $('play').onclick=()=>{try{localStorage.setItem('streets-deck12',JSON.stringify(deck))}catch{}try{localStorage.setItem('streets-easy',easy?'1':'0')}catch{}$('start').close();newGame(deck,same('money')?PRE.muscle:PRE.money,easy);left=T.turn;started=true;draw()};
 $('again').onclick=()=>{$('over').close();setup()};
