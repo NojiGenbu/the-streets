@@ -4590,7 +4590,7 @@ Silencer:{c:4,k:'gun',d:'2 less heat per attack.'},
 Trackhawk:{c:7,k:'car',max:1,hp:10,d:'Seats two. Drives 6 tiles of street or back alley, then does a drive-by: each rider shoots someone on the way and the car comes back. Nobody shoots back, but enemies can wreck the car.'},
 Snitch:{c:4,k:'once',max:2,on:'an enemy on the street',d:'+2 heat on an enemy. At 5 he goes to jail when his turn ends.'},
 Rapper:{c:3,k:'once',max:2,on:'your own HQ',d:'Bails out up to 3 of your people, the most expensive first, as far as there is room.'},
-'Get Back':{c:4,k:'once',max:2,on:'a unit of yours',d:'A unit and your crew on the 4 tiles next to it get +1 attack and +2 health until your next turn.'}};
+'Get Back':{c:4,k:'once',max:2,on:'a unit of yours',d:'A unit and your crew on the 4 tiles next to it get +1 attack and 2 extra health until your next turn. The extra health takes damage first, then runs out.'}};
 // The map, one character per square tile, far row first. _ is off the map, # a building, ~ the river, = a bridge, c cover, . open ground. Both crews get the same layout, mirrored left to right.
 // Three lanes: the boulevard through the middle, the alley behind the houses with a back lot, and the far bank across the river.
 const MAP=['____#..._...#____','__..c..c.c..c..__','__..D.......S..__','_...~~~~=~~~~..._','~~~=~..c.c..~=~~~','_.L...........A._','.H.............G.','.......cXc.......','_c#Tc..#.#..cP#c_','_..............._','__.._.Q.c.B._..__','___.Z.......N.___'];
@@ -4599,7 +4599,7 @@ const KEY={T:'TACOS',L:'LAUNDRY',A:'AUTO',P:'PAWN',X:'STRIP CLUB',Q:'LIQUOR',S:'
 MAP.forEach((l,i)=>[...l].forEach((k,c)=>{if(k==='_')return;const p=c+','+(MAP.length-1-i);TILES.push(p);if(k==='H')HQ[0]=p;if(k==='G')HQ[1]=p;if(KEY[k])BIZ[p]=KEY[k];if(k==='c')ALLEY.add(p);if(k==='#'||k==='~')WALL.add(p);if(k==='~')WATER.add(p);if(k==='=')BRIDGE.add(p)}));
 const SHOPS={TACOS:'taco stand',LAUNDRY:'laundromat',AUTO:'auto shop',PAWN:'pawn shop','STRIP CLUB':'strip club',LIQUOR:'liquor store',SMOKES:'smoke shop',DONUTS:'donut shop',BARBER:'barber shop',PIZZA:'pizza place',TATTOO:'tattoo shop'},bn=b=>SHOPS[BIZ[b]]; // plate names and what sentences call them
 // Every business gives its owner a perk on top of the credits.
-const PERK={TACOS:'Heals your most hurt unit by 1 each turn.',LAUNDRY:'Cuts your legal fees in half.',AUTO:'Repairs your car by 3 each turn, and a new car costs 2 less.',PAWN:'Guns, gear and upgrades cost 1 less at The Plug.','STRIP CLUB':'Pays 4 CR instead of 2, and you draw an extra card each turn.',LIQUOR:'Everyone working inside earns 1 more.',SMOKES:'One-time cards cost 1 less.',DONUTS:'Your crew cools off 1 heat faster each turn.',BARBER:'Bail costs 2 less.',PIZZA:'The first unit you deploy each turn costs 1 less.',TATTOO:'A unit that takes someone out also heals 2.'};
+const PERK={TACOS:'Your units that start on the tiles around it move 1 further.',LAUNDRY:'Cuts your legal fees in half.',AUTO:'Repairs your car by 3 each turn, and a new car costs 2 less.',PAWN:'Guns, gear and upgrades cost 1 less at The Plug.','STRIP CLUB':'Pays 4 CR instead of 2, and you draw an extra card each turn.',LIQUOR:'Everyone working inside earns 1 more.',SMOKES:'One-time cards cost 1 less.',DONUTS:'Your crew cools off 1 heat faster each turn.',BARBER:'Bail costs 2 less.',PIZZA:'The first unit you deploy each turn costs 1 less.',TATTOO:'Every time your crew takes someone out, you get 3 CR.'};
 const XY=Object.fromEntries(TILES.map(p=>[p,p.split(',').map(Number)])),dx=(a,b)=>Math.abs(XY[a][0]-XY[b][0]),dy=(a,b)=>Math.abs(XY[a][1]-XY[b][1]),D=(a,b)=>dx(a,b)+dy(a,b),beside=(a,b)=>dx(a,b)<2&&dy(a,b)<2; // tiles are "column,row"
 const NB=Object.fromEntries(TILES.map(p=>[p,TILES.filter(q=>D(p,q)===1&&!WALL.has(q))]));
 // Paved streets, where a car can drive: everything from the boulevard up, plus the back alley and the two passages to it, except cover, buildings, shops and HQs.
@@ -4610,7 +4610,7 @@ const WALK={};for(const p of TILES){const d=WALK[p]={[p]:0},q=[p];for(const a of
 const cardable=n=>!C[n].k||C[n].k==='work'||C[n].k==='once';
 const PRE={muscle:{YN:3,'Gang Member':3,'Real One':3,Capo:3,Slime:2,Escort:2,Dealer:3,Trapper:3,Dancer:1,Lawyer:1,Snitch:2,Rapper:2,'Get Back':2},
 money:{YN:2,'Gang Member':3,'Real One':3,Slime:3,Capo:3,Escort:2,Dealer:3,Trapper:3,Dancer:1,Lawyer:1,Snitch:2,Rapper:2,'Get Back':2}};
-const T={cr:[12,19],ch:9,cap:4,start:660,step:2,open:7,draw:2,floor:6,max:9,turn:60,crew:6,room:2,deck:30,copies:3,base:2,up:4,seats:2,drive:6,ride:5,crash:2,tap:3,tip:2,rideHeat:2,stripes:2,pay:2,club:4,clubCards:1,npcEvery:4,npcStay:2,npcR:1,granny:2,guard:3,prize:3,save:3,nerve:2,hop:11,slip:13,idle:.22,}; // pacing: starting credits, commander health, when legal fees begin, CR per minute, hand sizes, turn seconds, most units on the street, workers per business, deck size, copies of a card, longest drive, visitors
+const T={cr:[12,19],ch:9,cap:4,start:660,step:2,open:7,draw:2,floor:6,max:9,turn:60,crew:6,room:2,deck:30,copies:3,base:2,up:4,seats:2,drive:6,ride:5,crash:2,tap:3,tip:2,rideHeat:2,stripes:2,pay:2,ink:3,club:4,clubCards:1,npcEvery:4,npcStay:2,npcR:1,granny:2,guard:3,prize:3,save:3,nerve:2,hop:11,slip:13,idle:.22,}; // pacing: starting credits, commander health, when legal fees begin, CR per minute, hand sizes, turn seconds, most units on the street, workers per business, deck size, copies of a card, longest drive, visitors
 const most=n=>C[n].max||T.copies;
 const NAME=['The Big Boss','El Jefe'];
 let S,emit=()=>{},fight=()=>{}; // the page listens in on these
@@ -4636,7 +4636,7 @@ const busy=p=>HQ.includes(p)||S.civ.includes(p)||S.npc?.p===p||!!at(p)||!!carAt(
 const blocked=p=>HQ.includes(p)||S.npc?.p===p||!!at(p)||!!carAt(p),quiet=p=>!BIZ[p]&&!HQ.some(h=>beside(h,p));
 function aside(p){const i=S.civ.indexOf(p);if(i<0)return;const q=[p];for(const a of q)for(const b of NB[a]){if(!busy(b)&&quiet(b)){S.civ[i]=b;return}if(!q.includes(b))q.push(b)}}
 const turf=o=>TILES.filter(p=>!WALL.has(p)&&!HQ.includes(p)&&(beside(p,HQ[o])||Object.keys(BIZ).some(b=>S.own[b]===o&&beside(p,b)))); // the block of 3 by 3 around your HQ and each business
-const armed=u=>C[u.n].s?.[0]>0,ap=u=>!armed(u)?0:C[u.n].s[0]+({'Automatic Glock':1,'Mini AK':2}[u.eq]||0)+(u.up?1:0)+(u.gear==='Hollow Points'?1:0)+(u.k||0)+(u.gb||0),hp=u=>u.hp,mv=u=>C[u.n].s[2],hg=u=>Math.max(0,C[u.n].s[3]+(u.eq==='Mini AK'?1:0)-(u.eq==='Silencer'?2:0)-(u.gear==='Ski Mask'?1:0)),rng=u=>u.eq==='Mini AK'?2:1;
+const armed=u=>C[u.n].s?.[0]>0,ap=u=>!armed(u)?0:C[u.n].s[0]+({'Automatic Glock':1,'Mini AK':2}[u.eq]||0)+(u.up?1:0)+(u.gear==='Hollow Points'?1:0)+(u.k||0)+(u.gb||0),hp=u=>u.hp,mv=u=>C[u.n].s[2]+(S.own[SPOT.TACOS]===u.o&&beside(u.p,SPOT.TACOS)?1:0),hg=u=>Math.max(0,C[u.n].s[3]+(u.eq==='Mini AK'?1:0)-(u.eq==='Silencer'?2:0)-(u.gear==='Ski Mask'?1:0)),rng=u=>u.eq==='Mini AK'?2:1;
 const vest=u=>u?.gear==='Bulletproof Vest'?1:0;
 const inside=p=>S.work[p]||[],shops=o=>Object.keys(BIZ).filter(b=>S.own[b]===o),room=(o,n)=>shops(o).filter(b=>inside(b).length<T.room&&(!C[n]?.only||BIZ[b]===C[n].only)),full=o=>gang(o).length>=T.crew;
 const staff=o=>shops(o).flatMap(inside),works=(o,n)=>staff(o).some(j=>j.n===n);
@@ -4659,8 +4659,8 @@ function earn(u,n=1){if(!u||u.hp<=0)return;const k=Math.min(T.stripes,(u.k||0)+n
 // A wrecked car throws its riders out onto the nearest free tiles, hurt.
 function wrecks(){for(const c of S.cars.filter(c=>c.hp<=0)){const l=riders(c);S.cars=S.cars.filter(x=>x!==c);say(`${NAME[c.o]}'s Trackhawk is wrecked.`,c.o);emit(c.p,'wreck');
   for(const u of l){delete u.car;const q=[c.p];for(const a of q){if(!blocked(a)&&!BIZ[a]){aside(a);u.p=a;break}for(const b of NB[a])if(!q.includes(b)&&!HQ.includes(b))q.push(b)}u.hp-=T.crash;emit(u.p,'−'+T.crash)}}}
-const mend=(u,n)=>{const k=Math.min(n,C[u.n].s[1]-u.hp);if(k>0){u.hp+=k;emit(u.p,'+'+k+' health')}return k>0?k:0};
-const downed=(u,v)=>{wrecks();const k=S.units.filter(x=>x.o!==u.o&&x.hp<=0).length;if(k){earn(u,k);if(u.hp>0&&perk(u.o,'TATTOO'))mend(u,2)}else if(u.hp<=0&&v?.n in C&&v.hp>0)earn(v);sweep()};
+const ink=(o,k)=>{if(!perk(o,'TATTOO'))return;S.cr[o]+=T.ink*k;say(`The tattoo shop pays ${NAME[o]} ${T.ink*k} CR for the takedown.`,o);emit(SPOT.TATTOO,'+'+T.ink*k+' CR')};
+const downed=(u,v)=>{wrecks();const k=S.units.filter(x=>x.o!==u.o&&x.hp<=0).length;if(k){earn(u,k);ink(u.o,k)}else if(u.hp<=0&&v?.n in C&&v.hp>0){earn(v);ink(v.o,1)}sweep()};
 function sweep(){for(const u of S.units.filter(u=>u.hp<=0)){S.units=S.units.filter(v=>v!==u);say(`${u.n} is out of the match.`,u.o);emit(u.p,'out')}}
 // Granny and the OG: now and then one of them walks the middle of the map, with the block of 3 by 3 tiles around them.
 const circle=p=>S.npc&&dx(S.npc.p,p)<=T.npcR&&dy(S.npc.p,p)<=T.npcR?S.npc.n:null;
@@ -4670,10 +4670,9 @@ function visit(){const v=S.npc;if(v){if(S.round>=v.until){say(`${v.n} heads home
   else if(S.round%T.npcEvery===3){const f=TILES.filter(p=>!WALL.has(p)&&!BIZ[p]&&!busy(p)&&XY[p][0]>5&&XY[p][0]<11);S.last=S.last==null?Math.random()*2|0:1-S.last;const n=['Granny','Religious OG'][S.last];S.npc={n,p:f[Math.random()*f.length|0],until:S.round+T.npcStay};say(n==='Granny'?`Granny is out for a walk. Shooting near her adds ${T.granny} heat.`:'Religious OG is out preaching. Nobody can shoot near him.');emit(S.npc.p,n)}}
 function startTurn(){
   S.t++;const o=me();if(!o){S.round++;visit()}
-  for(const u of gang(o)){if(u.gb){u.gb=0;u.hp=Math.min(u.hp,C[u.n].s[1])}u.fresh=u.moved=u.acted=u.shot=u.twice=false;u.held=!!u.charm;u.charm=false;if(u.cdt)u.cdt--}
+  for(const u of gang(o)){if(u.gb){u.gb=0;u.hp=Math.min(u.hp,u.was??C[u.n].s[1])}u.fresh=u.moved=u.acted=u.shot=u.twice=false;u.held=!!u.charm;u.charm=false;if(u.cdt)u.cdt--}
   for(const c of cars(o))c.fresh=c.moved=c.acted=false;
   if(S.cd[o])S.cd[o]--;S.fed[o]=false;
-  if(perk(o,'TACOS')){const u=crew(o).filter(u=>u.hp<C[u.n].s[1]).sort((a,b)=>(C[b.n].s[1]-b.hp)-(C[a.n].s[1]-a.hp))[0];if(u)mend(u,1)}
   if(perk(o,'AUTO'))for(const c of cars(o))c.hp=Math.min(C[c.n].hp,c.hp+3);
   const g=income(o);S.cr[o]+=g;say(`${NAME[o]} collects ${g} CR.`);
   const f=fee(o);if(f){S.cr[o]-=f;say(`${NAME[o]} pays ${f} CR in legal fees.`)}
@@ -4777,7 +4776,7 @@ const marks=(o,n)=>n==='Snitch'?crew(1-o).filter(u=>u.heat<5).map(u=>u.p):n==='G
 const dear=(o,l=S.jail[o])=>[...l].sort((a,b)=>C[b.n].c-C[a.n].c||(b.k||0)-(a.k||0)); // who the Rapper bails out first
 function once(o,n,p){const u=at(p);emit(p,'card',{n,o});
   if(n==='Snitch'){u.heat=Math.min(5,u.heat+2);say(`Someone snitches on ${u.n}: ${u.heat} heat.`);emit(p,'+2 heat')}
-  else if(n==='Get Back'){const l=near(o,p).filter(v=>!v.gb);for(const v of l){v.gb=1;v.hp+=2;emit(v.p,armed(v)?'+1 attack, +2 health':'+2 health')}say(`${l.map(v=>v.n).join(', ')} get${l.length>1?'':'s'} ready to get back.`)}
+  else if(n==='Get Back'){const l=near(o,p).filter(v=>!v.gb);for(const v of l){v.gb=1;v.was=v.hp;v.hp+=2;emit(v.p,armed(v)?'+1 attack, +2 health':'+2 health')}say(`${l.map(v=>v.n).join(', ')} get${l.length>1?'':'s'} ready to get back.`)}
   else{let k=0;for(const j of dear(o)){const q=k<3&&bailTo(o,j);if(!q)continue;k++;S.jail[o].splice(S.jail[o].indexOf(j),1);free(o,j,q);say(`${j.n} is bailed out by the Rapper.`);emit(q,'Bailed out')}}}
 const bailCost=(j,o)=>{const k=Math.ceil(C[j.n].c/2)+j.b;return Math.max(1,(works(o,'Lawyer')?Math.ceil(k/2):k)-(perk(o,'BARBER')?2:0))};
 const freeTurf=o=>turf(o).filter(p=>!blocked(p)&&(!BIZ[p]||S.own[p]===o)); // enemy and unclaimed businesses have to be walked onto
@@ -4798,7 +4797,7 @@ function aiCar(o,easy){const e=1-o;for(const c of cars(o)){if(c.fresh||!riders(c
   if(!c.moved&&out.length&&goals.length){const R=roads(c),f=p=>Math.min(...goals.map(g=>WALK[p][g]-(g===CLUB?T.prize:0)))+risk(p)*.5,d=Object.keys(R).sort((a,b)=>f(a)-f(b))[0];if(f(d)<=f(c.p)-2){drive(c,d);return d}}
   const u=out.find(u=>u.heat>1||!c.moved)||(goals.some(g=>WALK[c.p][g]<=3)?out[0]:null);if(u){const p=shuf(exits(u).filter(p=>!staffed(o,p))).sort((a,b)=>WALK[a][HQ[e]]-WALK[b][HQ[e]])[0];if(p){leave(u,p);return p}}}return null}
 // How much a business is worth to a crew beyond its credits, right now.
-const lure=(o,b)=>({'STRIP CLUB':T.prize,TACOS:crew(o).some(u=>u.hp<C[u.n].s[1])?1:.3,LAUNDRY:S.clock>T.start-120&&biz(o)<=biz(1-o)?2:.2,AUTO:cars(o).length?1:.4,PAWN:1,LIQUOR:.6,SMOKES:S.hand[o].filter(n=>C[n].k==='once').length*.5,DONUTS:crew(o).filter(u=>u.heat>1).length*.5,BARBER:S.jail[o].length?1.5:.4,PIZZA:.9,TATTOO:.7}[BIZ[b]]);
+const lure=(o,b)=>({'STRIP CLUB':T.prize,TACOS:.8,LAUNDRY:S.clock>T.start-120&&biz(o)<=biz(1-o)?2:.2,AUTO:cars(o).length?1:.4,PAWN:1,LIQUOR:.6,SMOKES:S.hand[o].filter(n=>C[n].k==='once').length*.5,DONUTS:crew(o).filter(u=>u.heat>1).length*.5,BARBER:S.jail[o].length?1.5:.4,PIZZA:.9,TATTOO:.7}[BIZ[b]]);
 // The computer keeps a one-time card until it does real good: [how much, card, tile].
 function trick(o,ok){let b=null;for(const[i,n]of S.hand[o].entries()){if(C[n].k!=='once'||!ok(cost(o,n)))continue;
   for(const p of marks(o,n)){const u=at(p),w=n==='Snitch'?(u.heat>=3?4+C[u.n].c+(u.k||0)*2:0):n==='Get Back'?near(o,p).filter(v=>!v.gb).reduce((a,v)=>{const l=[...crew(1-o),...cars(1-o)].map(f=>D(f.p,v.p)),m=Math.min(D(HQ[1-o],v.p),...l);return a+(armed(v)&&!v.acted&&!v.fresh&&v.heat<4&&m<=mv(v)+rng(v)?3:m<=4?1.5:0)},0):dear(o).filter(j=>bailTo(o,j)).slice(0,3).reduce((a,j)=>a+bailCost(j,o),0)*1.6;
