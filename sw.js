@@ -1,5 +1,5 @@
 // Online: always the newest game. Offline, or on a very slow connection: the copy saved last time.
-const NAME='streets-d00d29b21a',FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','fonts/barlow-500.woff2','fonts/barlow-600.woff2','fonts/barlow-700.woff2','fonts/pirata.woff2'];
+const NAME='streets-c7c897a67f',FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','fonts/barlow-500.woff2','fonts/barlow-600.woff2','fonts/barlow-700.woff2','fonts/pirata.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(NAME).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('streets-')&&k!==NAME).map(k=>caches.delete(k)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||!r.url.startsWith(self.registration.scope))return;

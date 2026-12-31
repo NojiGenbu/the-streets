@@ -25,6 +25,11 @@ window.claude={hot:{data:data?.d,snapshot:f=>{take=f}}};
 const save=()=>{if(off||!take)return;try{const d=take(),t=d.S&&!d.S.over?JSON.stringify({d,timed:document.getElementById('timed').checked}):'';if(t===last)return;last=t;t?localStorage.setItem(KEY,t):localStorage.removeItem(KEY)}catch{}};
 window.APP={timed:data?.timed,quit(){off=true;try{localStorage.removeItem(KEY)}catch{}location.reload()}};
 setInterval(save,2000);addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()})}
+// iOS stops the sound when the app is left or a call comes in, in a state the game doesn't know ('interrupted'). Wake it on return and on the next tap.
+// 'ambient': your own music keeps playing, and the silent switch mutes the game.
+{const A=window.AudioContext||window.webkitAudioContext,L=window.APP.audio=[];try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}
+if(A){window.AudioContext=class extends A{constructor(...a){super(...a);L.push(this)}};
+const up=()=>{if(!document.hidden)for(const c of L)if(c.state!=='running'&&c.state!=='closed')c.resume().catch(()=>{})};addEventListener('pointerup',up);document.addEventListener('visibilitychange',up);addEventListener('pageshow',up)}}
 </script>
 
 <style>
@@ -86,7 +91,7 @@ h2,h3,p{margin:0}h3{font-size:19px;font-weight:700;line-height:1.1}
 .du .pl{position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:460/420;translate:-50% 0;animation:in0 .22s ease-out}#du1 .pl{animation-name:in1}.du:has(.pl)::after{content:'';position:absolute;inset:0 0 auto;height:74px;background:linear-gradient(#0b0a0ee6 35%,#0b0a0e00);z-index:1}.du .pl img,#du1 .pl img{left:0;bottom:0;width:100%;height:100%;translate:none;scale:none;animation:none}.pl .fl,#du1 .pl .fl{right:auto;translate:-50% -50%}.hurt .pl img:not(.men){animation:none!important}.down .pl img:not(.men){opacity:1;rotate:none}.hurt .pl .men{animation:hurt2 .1s 3!important}.down .pl .men{opacity:0;rotate:none;translate:0 9%}@keyframes hurt2{50%{translate:3% 0}}
 .dn{position:absolute;left:12px;top:7px;font-size:21px;z-index:2;text-shadow:0 1px 3px #000}#du1 .dn{left:auto;right:12px}.dh{position:absolute;left:12px;right:12px;top:36px;height:11px;background:#0a0a0c;border-radius:3px;overflow:hidden;z-index:2}.dh i{display:block;height:100%;background:#7fc25a;transition:width .3s}
 .dd{position:absolute;left:50%;top:26%;translate:-50% 0;font-size:62px;line-height:1;color:#fff;-webkit-text-stroke:7px #14151b;paint-order:stroke fill;opacity:0;z-index:3}.dd.go2{opacity:1;animation:pop .25s ease-out}@keyframes pop{from{scale:2.2;opacity:0}}
-.fl{position:absolute;width:90px;height:90px;top:46%;left:64%;opacity:0;z-index:2;background:radial-gradient(circle,#fff 0 12%,#ffd25a 24%,#ff7a2a88 45%,#0000 68%)}#du1 .fl{left:auto;right:64%}.fire .fl{animation:fl .12s 3}@keyframes fl{0%{opacity:1;scale:1.2}70%{opacity:.9;scale:.7}100%{opacity:0}}
+.fl{position:absolute;width:90px;height:90px;top:46%;left:64%;opacity:0;z-index:2;background:radial-gradient(circle,#fff 0 12%,#ffd25a 24%,#ff7a2a88 45%,#0000 68%)}#du1 .fl{left:auto;right:64%}.fire .fl{animation:fl .12s 3}.hush .fl{scale:.45}.hush.fire .fl{animation:flq .11s 2}@keyframes flq{0%{opacity:.7;scale:.5}100%{opacity:0;scale:.3}}@keyframes fl{0%{opacity:1;scale:1.2}70%{opacity:.9;scale:.7}100%{opacity:0}}
 .dd.word{font-size:46px}.hurt img{animation:hurt .1s 3!important;filter:brightness(1.7)}.hurt img{transition:filter .4s .25s;filter:none}@keyframes hurt{50%{translate:-46% 0}}.down img{opacity:.35;rotate:12deg;transition:all .35s .15s}
 .dc{position:absolute;left:50%;bottom:8px;translate:-50% 0;background:#a3212a;border:2px solid #ffd9c0;border-radius:4px;padding:2px 16px;font-size:21px;font-weight:700;z-index:4;white-space:nowrap}
 #info button{font-size:15px;padding:4px 9px}
@@ -143,7 +148,7 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjus
 body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:#0000;touch-action:manipulation}
 @media(display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh}}
 dialog{max-height:calc(100% - 20px - var(--st) - var(--sb));max-width:min(720px,calc(100% - 24px - var(--sl) - var(--sr)));overscroll-behavior:contain}
-#newm{margin:0 12px 10px;font-size:15px;padding:4px 10px}
+#snd{margin:0 12px 10px 0}#newm{margin:0 8px 10px 12px}#newm,#snd{font-size:15px;padding:4px 10px}
 #a2hs{margin:12px 0 0;padding:8px 12px;border:2px solid var(--gold);border-radius:6px;font-size:17px}
 /* El Jefe's one-time card notice: under the two leader panels upright, at the very top sideways */
 .jplay{top:calc(var(--lead,84px) + 6px + var(--n,0)*88px)}
@@ -184,7 +189,7 @@ body{overflow:hidden}
 }
 @media(max-width:640px) and (max-height:750px){#side{height:66px}#side:has(.row){height:196px;margin-top:-130px}.card{height:118px}.card>span{height:116px}#plug{height:116px}}
 </style></head><body><div id="app">
-<main id="stage"><div id="view"><canvas id="gl"></canvas><div id="haze"></div><p id="no3d" hidden>This map needs 3D graphics, which are turned off in this browser. You can still play by tapping the tiles.</p><svg id="map" role="group" aria-label="City map"><g id="cam"><g id="things"></g><g id="tips"></g><g id="aim" pointer-events="none"></g><g id="fx" pointer-events="none"></g></g></svg></div></main>
+<main id="stage"><div id="view"><canvas id="gl"></canvas><div id="haze"></div><p id="no3d" hidden>This map needs 3D graphics, which are turned off in this browser. You can still play by tapping the tiles.</p><svg id="map" role="group" aria-label="City map"><g id="cam"><g id="things"></g><g id="tips"></g><g id="aim" pointer-events="none"></g><g id="fx" pointer-events="none"></g><g id="names" pointer-events="none"></g></g></svg></div></main>
 <section class="lead" id="boss" aria-label="Gotti" style="--e:#d8353a;--p:#ff4a45;--gl:#ff2f3a66"><div class="pic" id="p0"></div><div class="plate">Gotti</div><div class="pips" id="hp0" role="img"></div><div class="eco" id="h0"></div><div class="feds" id="f0" role="status" hidden></div><button class="abil" id="power"></button></section>
 <section class="lead" id="jefe" aria-label="Hector" style="--e:#c9962a;--p:#ffcf4a;--gl:#ffc83a55"><div class="pic" id="p1"></div><div class="plate">Hector</div><div class="pips" id="hp1" role="img"></div><div class="eco" id="h1"></div><div class="feds" id="f1" role="status" hidden></div><div class="abil" id="buy"></div></section>
 <details class="box" id="hist"><summary>History</summary><div id="log" tabindex="0" aria-label="What happened"></div></details>
@@ -195,7 +200,7 @@ body{overflow:hidden}
 <p>Drop Hector from <span id="ch0"></span> health, or leave him with no credits.</p>
 <ul><li>Take businesses. Each pays 2 credits a turn, lets you deploy on the tiles around it and has its own perk. Tap one to see it.</li><li>Dealer, Trapper and Lex work inside your businesses, two in each. Spice earns the most, but only at the strip club. Taking a business with people inside starts a shootout, then everyone inside goes to jail.</li><li>Up to 6 units fight on the street. They move and hit in straight lines, never diagonally.</li><li>Guns, gear and cars come only from Dada, next to your cards. Drag an item onto a unit. Each unit holds one gun and one piece of gear, and keeps both if you bail it out of jail.</li><li>Bbaby has no gun. She distracts an enemy next to her, so he can't attack on his next turn, and takes 2 credits. Protect her.</li><li>Dada also upgrades guns for 4 credits.</li><li>One-time cards turn a fight. A Snitch adds heat to an enemy, a Rapper bails out 3 of your people, and Get Back makes units next to each other stronger until your next turn. Each is gone once you play it.</li><li>A Trackhawk seats two. Drive it along the streets and the back alley, or do a drive-by: each rider shoots and nobody shoots back. Its back is the weak spot: hits from right behind do double damage, so mind where you park.</li><li>Every attack adds heat. At 5, a unit goes to jail when your turn ends.</li><li>Staying cool pays. A unit at 0 heat, marked +1, does 1 more damage on its next attack.</li><li>Bail brings a unit back with its gun and gear, at 2 heat, and it can act right away.</li><li>A commander can lose at most 5 health in one turn, and every hit on him steals 3 credits.</li><li>The feds come for hot crews. End your turn with 3 units at 3 heat or more and they start watching you, or 2 if you hold more businesses than Hector. Still too hot a turn later, and they jail all of those units and you pay 2 credits for each. Units cool off by not attacking, and faster in cover.</li><li>Don't sit on the strip club. It gains 1 heat each turn you hold it. At 5, walk away before your turn ends, or the police bust it: everyone inside goes to jail and you pay 6 credits. Tap the club to take workers out or walk away. It cools by 1 each turn you stay out.</li><li>Rob the register. Every business fills with cash while one crew holds it, and whoever takes it grabs that cash. The crew with more businesses fills up four times as fast, and the strip club fills twice as fast, up to 15.</li><li>Twist two fingers on the map to turn your view. On a keyboard, press Q or E.</li><li>Granny and the Religious OG sometimes walk by. Shooting near her adds 2 heat, and nobody can shoot near him.</li><li>From 11:00 on the match clock, both crews pay legal fees that climb every minute. Each time the police arrest one of yours, every bill goes up by 3 credits.</li></ul>
 <div class="row"><button id="pm">Muscle deck</button><button id="pe">Money deck</button><button id="ed" aria-expanded="false">Edit cards</button><span id="cnt"></span></div>
-<div id="cards" hidden></div><div class="row" role="group" aria-label="Difficulty" style="margin-top:10px"><button id="de">Easy</button><button id="dn">Normal</button><span id="dt"></span></div><div class="row" style="margin-top:14px"><button class="go" id="play">Start match</button><label class="row"><input type="checkbox" id="timed" checked> 60-second turns</label></div></dialog>
+<div id="cards" hidden></div><div class="row" role="group" aria-label="Difficulty" style="margin-top:10px"><button id="de">Easy</button><button id="dn">Normal</button><span id="dt"></span></div><div class="row" style="margin-top:14px"><button class="go" id="play">Start match</button><label class="row"><input type="checkbox" id="timed" checked> 60-second turns</label><label class="row"><input type="checkbox" id="loud" checked> Sound</label></div></dialog>
 <dialog id="cells"><h2>In jail</h2><p>Bail costs half the card, and more each time. A unit comes back on your turf or right beside it, as close as it can to where it was arrested. It keeps its gun and gear, has 2 heat, and can act right away.</p><div id="jail" class="goods"></div><button id="shut2">Close</button></dialog>
 <dialog id="over"><h2 id="ot"></h2><p id="om" style="margin-bottom:14px"></p><button class="go" id="again">Play again</button></dialog>
 <script id="three">/* three.js r188, MIT license, threejs.org */
@@ -4797,7 +4802,7 @@ function rides(c,from=c.p){const out={},gun=riders(c).filter(u=>!u.acted&&!u.fre
     for(const u of gun){const v=[...left].filter(([,h])=>h>0).sort(([p,h],[q,g])=>(dmg(u,q)>=g)-(dmg(u,p)>=h)||C[q.n].c-C[p.n].c)[0]?.[0];if(!v)break;left.set(v,left.get(v)-dmg(u,v));shots.push({u,v,dm:dmg(u,v),heat:Math.max(0,T.rideHeat-(u.eq==='Silencer'?2:0)-(u.gear==='Ski Mask'?1:0))+extra(u,v.p,v.p)})}
     const key=shots.map(s=>s.v.id).sort().join();if(key!==was){was=key;out[p]={path:[...path],shots,kills:near.filter(v=>left.get(v)<=0)}}}}
   return out}
-function ride(c,p){const f=rides(c)[p];if(!f)return false;volley({o:c.o,from:c.p,shots:f.shots.map(s=>({to:s.v.p,dm:s.dm}))});c.acted=c.moved=true; // it backs up to where it stood, still pointing the same way
+function ride(c,p){const f=rides(c)[p];if(!f)return false;volley({o:c.o,from:c.p,shots:f.shots.map(s=>({to:s.v.p,dm:s.dm,eq:s.u.eq}))});c.acted=c.moved=true; // it backs up to where it stood, still pointing the same way
   say(`Drive-by: ${f.shots.map(s=>`${s.u.n} hits ${s.v.n} for ${s.dm}`).join(', ')}.`);emit(p,'ride',{path:[...f.path,...f.path.slice(0,-1).reverse()],car:c});
   for(const s of f.shots){s.u.moved=s.u.acted=s.u.shot=true;s.u.heat+=s.heat;s.v.hp-=s.dm;emit(s.v.p,'−'+s.dm);downed(s.u)}check(1-c.o);return true}
 const take=(o,k)=>{k=Math.max(0,Math.min(k,S.cr[o]-(S.clock<T.start?1:0)));S.cr[o]-=k;return k}; // theft spares the last credit until fees begin
@@ -4965,7 +4970,7 @@ const TINT={};function use(n,o=0,paint=null,wear=0){const m=part(n),id=o+'/'+(pa
   for(let j=0;j<m.i.length;j+=3){const a=m.i[j],q=P[C[m.k[a]][0]].i;flip?q.push(at[a],at[m.i[j+2]],at[m.i[j+1]]):q.push(at[a],at[m.i[j+1]],at[m.i[j+2]])}}
 
 // ---- the five people Rachid drew: ten stiff parts on a small skeleton, posed and then baked into one piece.
-const JN='Body Head ArmR HandR ArmL HandL LegR FootR LegL FootL'.split(' '),JP=[-1,0,0,2,0,4,-1,6,-1,8],DRAWN=new Set(Object.keys(PACK.piv));let HI=false,AIM=false,SEAT=false; // SEAT: leaning out of a car, so no legs
+const JN='Body Head ArmR HandR ArmL HandL LegR FootR LegL FootL'.split(' '),JP=[-1,0,0,2,0,4,-1,6,-1,8],DRAWN=new Set(Object.keys(PACK.piv));let HI=false,AIM=false,SEAT=false,STEP=0; // SEAT: leaning out of a car, so no legs
 
 const lod=n=>HI&&PLACES[n+' hi']?n+' hi':n,limb=(n,j)=>(HI?n+' hi':n)+'~'+j,goldGun=function goldGun(h){const q=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),l=Math.min(1,.38+1.05*(.3*q[0]+.6*q[1]+.1*q[2]));return'#'+[255*l,205*l,60*l].map(v=>Math.round(v).toString(16).padStart(2,'0')).join('')};
 const gunModel=(n,up)=>use(lod('gun '+n),0,up?goldGun:null),BIG=()=>HI?1:1.4; // on the map a gun is drawn larger, so it reads from above
@@ -4984,7 +4989,8 @@ const WIDE={Capo:[1.35,1,1.3],'Real One':[1.42,1,1.16]};
 const dressed=(n,o)=>o===1&&PACK.piv['h '+n]?'h '+n:n;
 const paler=function paler(h){return{'#a1653f':'#efb995','#7c4a2d':'#c78a68'}[h]||h}; // the ski mask is YN's, with the skin of whoever wears it
 function figure(n,o){const f=FIT||{},own=dressed(n,o),pv=PACK.piv[own],gear=f.gear,twin=gear==='Double Tap',gun=f.eq||(AIM&&n!=='Bbaby'||twin||n==='YN'||n==='Gang Member'?'Pistol':null),rifle=gun==='Mini AK',idle=gun?(rifle?'rifle':'carry'):n==='Real One'?'fold':n==='Slime'?'count':'stand';
-  const A={...REST,...POSES[AIM&&gun?(rifle?'aimRifle':twin?'aimTwin':'aim'):KNEEL?'kneel':idle]};if(twin&&!AIM&&!KNEEL){A.ArmL=[14,0,10];A.HandL=[50,0,0]}
+  const A={...REST,...POSES[AIM&&gun?(rifle?'aimRifle':twin?'aimTwin':'aim'):KNEEL?'kneel':STEP&&idle!=='rifle'&&idle!=='carry'?'stand':idle]};if(twin&&!AIM&&!KNEEL){A.ArmL=[14,0,10];A.HandL=[50,0,0]}
+  if(STEP){const[a,b]=STEP>0?'RL':'LR';A['Leg'+a]=[34,0,0];A['Foot'+a]=[-10,0,0];A['Leg'+b]=[-24,0,0];A['Foot'+b]=[-34,0,0];A.Body=[5,0,0];A.Head=[-3,0,0];if(!rifle){if(!twin){A.ArmL=[STEP>0?34:-26,0,9];A.HandL=[24,0,0]}if(!gun){A.ArmR=[STEP>0?-26:34,0,-9];A.HandR=[24,0,0]}}}
   const B=A.Body?.[0]||0,h=A.hips||[0,0,0],D=Math.PI/180,kids=i=>{const j=JN[i],a=A[j]||[0,0,0],p=JP[i],q=pv[i],b=p<0?[0,0,0]:pv[p],rx=(i<2?a[0]:j.startsWith('Arm')?-(a[0]+2*B):-a[0])*D;
     at(q[0]-b[0]+(p<0?h[0]:0),q[1]-b[1]+(p<0?h[1]:0),q[2]-b[2]+(p<0?h[2]:0),()=>{const ski=i===1&&gear==='Ski Mask';use(limb(ski?'YN':own,j),o,ski&&own!==n?paler:null);
       if(ski){const H=HULLS.mask??=hull(['YN~Head']);band(H,.258,.016,.02,'#a3a7b2',24,.12);band(H,.01,.022,.024,'#3e414b',24,.12)}
@@ -5208,25 +5214,44 @@ function edges(n,S){const E=[];for(const p of S){const[c,r]=p.split(',').map(Num
 // See-through buildings: faint copies of the shared materials.
 let FAINT;const ghost=(p,on)=>{const g=ghosts[p];if(!g||g.userData.f===on)return;g.userData.f=on;FAINT??=Object.fromEntries(Object.entries(MAT).map(([k,m])=>{const c=m.clone();c.transparent=true;c.opacity=.42;c.depthWrite=false;return[k,c]}));[...g.children].forEach(m=>{m.material=(on?FAINT:MAT)[m.userData.k];m.renderOrder=on?3:0})};
 // People: one shared model per kind of unit, moved and hopped into place.
-const MODEL={},PS=.56;const fitKey=q=>q?`${q.eq||''}/${q.up?1:0}/${q.gear||''}`:'';function model(n,o,k,r=0,q=null,seat=false){return MODEL[n+o+(k?'k':'')+(seat?'s':'')+r+fitKey(q)]??=(()=>{KNEEL=!!k;RANK=r;FIT=q;SEAT=AIM=seat;const g=make(()=>person(n,o));KNEEL=SEAT=AIM=false;RANK=0;FIT=null;return g})()}
+const MODEL={},PS=.56;const fitKey=q=>q?`${q.eq||''}/${q.up?1:0}/${q.gear||''}`:'';function model(n,o,k,r=0,q=null,seat=false){return MODEL[n+o+(k?k===true?'k':k:'')+(seat?'s':'')+r+fitKey(q)]??=(()=>{KNEEL=k===true;STEP=k==='a'?1:k==='b'?-1:0;RANK=r;FIT=q;SEAT=AIM=seat;if(k==='p')AIM=true;const g=make(()=>person(n,o));KNEEL=SEAT=AIM=false;STEP=0;RANK=0;FIT=null;return g})()}
 let SKIN=null;
 // Cars: a big lowrider in crew colors, with the riders out of sight inside. A drive follows the street. On a drive-by, out and back, they come up and hang out of it.
 const fleet=new Map,CARC=['#c2202b','#d99a1e'];
 function motor(L){const seen=new Set;for(const c of L){seen.add(c.id);let f=fleet.get(c.id);if(!f){const g=new X.Group,b=make(()=>ride(c.o)),d=make(()=>{tube(0,.004,0,.46,.46,.012,['#ff6a62','#ffdf5c'][c.o],26);tube(0,.012,0,.41,.41,.008,['#7a1820','#8a5a0e'][c.o],26)});b.children.forEach(m=>m.castShadow=false);d.children.forEach(m=>m.castShadow=false);g.add(d,b);g.position.set(c.x,0,c.z);SCN.add(g);f={g,b,a:c.o?Math.PI:0,way:null,k:0,s:null,l:null};f.b.rotation.y=f.a;fleet.set(c.id,f)}
     f.x=c.x;f.z=c.z;f.to=c.a;const s=c.l.map(u=>u.n+(u.k||0)+fitKey(u.fit)).join();if(f.s!==s){f.s=s;if(f.l)f.b.remove(f.l);f.l=new X.Group;SKIN??=MAT.m.clone();lift();c.l.forEach((u,i)=>{const p=model(u.n,u.o,false,u.k||0,u.fit,true).clone();p.children.forEach(m=>{m.castShadow=m.receiveShadow=false;if(m.userData.k==='m')m.material=SKIN});p.scale.setScalar(.54);p.position.set(i?-.21:.06,.15,.2);f.l.add(p)});f.b.add(f.l)}}
   for(const[id,f]of fleet)if(!seen.has(id)){SCN.remove(f.g);fleet.delete(id)}}
-function drive(id,path,show){const f=fleet.get(id);if(!f)return;f.show=show;const p=path.map(q=>{const[c,r]=q.split(',').map(Number);return[c,-r]});if(f.way)f.way.push(...p.slice(1));else{f.way=p;f.k=0}}
-function wheel(f,dt,still){if(f.way&&!still){f.k+=dt*7;const i=f.k|0;if(i>=f.way.length-1)f.way=null;else{const a=f.way[i],b=f.way[i+1],e=f.k-i;f.g.position.set(a[0]+(b[0]-a[0])*e,Math.abs(Math.sin(f.k*6))*.02,a[1]+(b[1]-a[1])*e);const w=Math.atan2(a[1]-b[1],b[0]-a[0]);let d=w-f.a;d=Math.atan2(Math.sin(d),Math.cos(d));f.a+=d*Math.min(1,dt*14)}}
+function drive(id,path,show,v=7,wait=0){const f=fleet.get(id);if(!f)return;f.show=show;f.v=v;const p=path.map(q=>{const[c,r]=q.split(',').map(Number);return[c,-r]});if(f.way)f.way.push(...p.slice(1));else{f.way=p;f.k=-wait*v}}
+function wheel(f,dt,still){if(f.way&&!still){f.k+=dt*f.v;const i=Math.max(0,Math.floor(f.k));if(i>=f.way.length-1)f.way=null;else{const a=f.way[i],b=f.way[i+1],e=Math.max(0,f.k-i);f.g.position.set(a[0]+(b[0]-a[0])*e,Math.abs(Math.sin(f.k*6))*.02,a[1]+(b[1]-a[1])*e);const w=Math.atan2(a[1]-b[1],b[0]-a[0]);let d=w-f.a;d=Math.atan2(Math.sin(d),Math.cos(d));f.a+=d*Math.min(1,dt*14)}}
   else f.way=null;if(!f.way){f.g.position.set(f.x,0,f.z);if(f.to!=null){let d=f.to-f.a;d=Math.atan2(Math.sin(d),Math.cos(d));f.a+=still?d:d*Math.min(1,dt*10)}}f.b.rotation.y=f.a;if(f.l)f.l.visible=!!(f.show&&f.way);if(f.l)for(const p of f.l.children){p.rotation.y=AZ+.2-f.a;p.position.z=Math.cos(AZ-f.a)<0?-.2:.2}}
 // An arrest: a police car pulls up on the nearest street, lights going, and leaves again.
-const COPS=[];let COPM=null;function cops(p,paved){const[c,w]=p.split(',').map(Number),q=[...paved].map(s=>s.split(',').map(Number)).sort((a,b)=>Math.hypot(a[0]-c,a[1]-w)-Math.hypot(b[0]-c,b[1]-w)).slice(0,3).map(s=>{const run=d=>{let n=0;while(n<4&&paved.has((s[0]+d*(n+1))+','+s[1]))n++;return n},a=run(1),b=run(-1);return{s,d:a>b?1:-1,n:Math.max(a,b)}}).sort((a,b)=>b.n-a.n)[0];if(!q?.n||COPS.length>1||COPS.some(k=>k.r===q.s[1]))return;
-  COPM??=['','g#4d8dff','g#ff4a4a'].map((l,i)=>make(()=>l?box(0,.36,(i-1.5)*.13,.1,.035,.12,l,.01):parked('Police car')));const g=new X.Group,m=COPM.map(k=>k.clone());m[0].children.forEach(k=>{k.castShadow=false;SKIN??=MAT.m.clone();if(k.userData.k==='m')k.material=SKIN});lift();g.add(...m);g.rotation.y=q.d>0?Math.PI:0;SCN.add(g);COPS.push({g,m,x:q.s[0],r:q.s[1],d:q.d,n:q.n,t:0});g.position.set(q.s[0]+q.d*q.n,0,-q.s[1])}
-function siren(dt,still){for(const k of[...COPS]){k.t+=dt;const E=e=>1-(1-e)**3,a=k.t<.8?1-E(k.t/.8):k.t<2.3?0:-E(Math.min(1,(k.t-2.3)/.9))*.6;k.g.position.x=k.x+k.d*k.n*a;const b=(k.t*6|0)%2;k.m[1].visible=!!b;k.m[2].visible=!b;if(still||k.t>3.1){SCN.remove(k.g);COPS.splice(COPS.indexOf(k),1)}}}
+const COPS=[];let COPM=null;function cops(p,paved){const[c,w]=p.split(',').map(Number),q=[...paved].map(s=>s.split(',').map(Number)).sort((a,b)=>Math.hypot(a[0]-c,a[1]-w)-Math.hypot(b[0]-c,b[1]-w)).slice(0,3).map(s=>{const run=d=>{let n=0;while(n<4&&paved.has((s[0]+d*(n+1))+','+s[1]))n++;return n},a=run(1),b=run(-1);return{s,d:a>b?1:-1,n:Math.max(a,b)}}).sort((a,b)=>b.n-a.n)[0];if(!q?.n||COPS.length>1||COPS.some(k=>k.r===q.s[1]))return;pull(q)}
+function pull(q,cab){
+  COPM??=['','g#4d8dff','g#ff4a4a'].map((l,i)=>make(()=>l?box(0,.36,(i-1.5)*.13,.1,.035,.12,l,.01):parked('Police car')));const g=new X.Group,m=(cab?[CAB??=make(()=>parked('Parked lowrider'))]:COPM).map(k=>k.clone());m[0].children.forEach(k=>{k.castShadow=false;SKIN??=MAT.m.clone();if(k.userData.k==='m')k.material=SKIN});lift();g.add(...m);g.rotation.y=q.d>0?Math.PI:0;SCN.add(g);const k={g,m,x:q.s[0],r:q.s[1],d:q.d,n:q.n,t:0,go:2.3};COPS.push(k);g.position.set(q.s[0]+q.d*q.n,0,-q.s[1]);if(cab){k.t0=now();k.go=1.6;k.k=0}return k}
+// Someone out on bail gets dropped off: a car pulls up on the nearest free piece of street and leaves again. Gives back where it stops and when its door opens.
+let CAB=null;function dropoff(p,paved,free){const[c,w]=p.split(',').map(Number),far=k=>Math.hypot(k.x-c,k.r-w),was=COPS.find(k=>k.t0&&k.k<3&&now()-k.t0<.5&&far(k)<4);if(was){was.k++;was.go+=.5;return{x:was.x,r:was.r,wait:.85+was.k*.5}}
+  const run=(s,d)=>{let n=0;while(n<4&&paved.has((s[0]+d*(n+1))+','+s[1]))n++;return n},q=free.map(s=>s.split(',').map(Number)).filter(s=>!COPS.some(k=>k.r===s[1])).map(s=>{const a=run(s,1),b=run(s,-1);return{s,d:a>b?1:-1,n:Math.max(a,b),far:Math.hypot(s[0]-c,s[1]-w)}}).filter(q=>q.n>1&&q.far<5).sort((a,b)=>a.far-b.far)[0];if(!q)return null;pull(q,true);return{x:q.s[0],r:q.s[1],wait:.85}}
+function siren(dt,still){for(const k of[...COPS]){k.t=k.t0?now()-k.t0:k.t+dt;const E=e=>1-(1-e)**3,a=k.t<.8?1-E(k.t/.8):k.t<k.go?0:-E(Math.min(1,(k.t-k.go)/.9))*.6;k.g.position.x=k.x+k.d*k.n*a;const b=(k.t*6|0)%2;if(k.m[1]){k.m[1].visible=!!b;k.m[2].visible=!b}if(still&&!k.t0||k.t>k.go+.8){SCN.remove(k.g);COPS.splice(COPS.indexOf(k),1)}}}
 // The block around Granny or the OG, on the same tiles as everything else.
 function zone(l,n){set('aura',l,.013);edges('aura',new Set(l));if(l.length)for(const k of['aura','auraE','auraG'])LAYER[k].material.color.set(n==='Granny'?'#a04dff':'#f4f6ff')}
+// Walks: the page gives a route of [column, row] points for someone, and they take real steps along it. It runs on the clock, so a slow device sees fewer steps but nobody arrives late.
+const WAY=new Map,now=()=>performance.now()/1000;
+function stroll(id,pts,{wait=0,pace=3.1,most=1.7,side=false,strut=0,gone=false}={}){const f=folk.get(id);if(f?.w&&f.g.visible)pts=[[f.g.position.x,-f.g.position.z],...pts.slice(1)];const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const len=L[L.length-1];if(len<.05)return;const dur=Math.max(.3,Math.min(most,len/pace));WAY.set(id,{pts,L,len,side,strut,gone,t0:now()+wait,dur});return wait+dur} // gives back when they get there
+const roam=()=>{const t=now();let m=0;for(const f of folk.values())if(f.w&&!f.w.side)m=Math.max(m,f.w.t0+f.w.dur+f.w.strut-t);return m*1000},settle=()=>{for(const f of folk.values())if(f.w)f.w.t0=-1e6;for(const f of fleet.values())if(!f.show)f.way=null;door()},where=()=>[...folk].filter(([,f])=>f.w).map(([id,f])=>[id,f.g.position.x,-f.g.position.z,f.g.visible]);
+let DOOR=null;function door(c,r,from,to){if(c==null){if(DOOR)DOOR.to=-1;return}if(!DOOR){DOOR={m:pool(0,0,.62,'#ffd48a',.035)};pools.pop()}DOOR.m.position.set(c,.035,-r);DOOR.from=now()+from;DOOR.to=now()+to}
+const glow=()=>{if(!DOOR)return;const t=now(),k=Math.max(0,Math.min(1,(t-DOOR.from)/.2,(DOOR.to-t)/.35));DOOR.m.visible=k>0;DOOR.m.material.opacity=k*.95};
+function legs(f,u){if(!DRAWN.has(u.n))return null;return['a',false,'b',...f.w.strut?['p']:[]].map(k=>{const b=model(u.n,u.m??u.o,k,u.k||0,u.fit).clone();b.children.forEach(m=>{m.castShadow=m.receiveShadow=false;if(m.userData.k==='m')m.material=SKIN});b.scale.setScalar(PS);b.visible=false;f.g.add(b);return b})}
+function start(f,u){const w=WAY.get(u.id);WAY.delete(u.id);unwalk(f);f.w=w;f.t=1;f.x=u.x;f.z=u.z;f.b.visible=true;w.legs=legs(f,u);if(w.legs)f.b.visible=false;w.a=null;step(f)}
+function unwalk(f){if(!f.w)return;f.w.legs?.forEach(b=>f.g.remove(b));f.w=null;f.b.visible=f.g.visible=true;f.b.rotation.y=AZ+f.ro}
+function step(f){const w=f.w,t=now()-w.t0,q=t/w.dur;if(q>=1){f.g.position.set(f.x,0,f.z);const s=t-w.dur;
+    if(s<w.strut){const P=w.legs?.[3]||f.b,big=1+.3*Math.min(1,s/.12)*Math.min(1,(w.strut-s)/.12);if(w.legs)for(const l of w.legs)l.visible=l===P;f.g.visible=true;P.rotation.y=AZ+(f.ro>0?.3:-.3);P.scale.setScalar(PS*big);f.g.position.y=s<.24?Math.sin(s/.24*Math.PI)*.14:0;return} // a hop, and the gun comes up
+    const hide=w.gone;unwalk(f);if(hide)f.g.visible=false;else if(f.kn)f.q=.4;f.b.scale.setScalar(PS);return}f.g.visible=q>=0;if(q<0)return;if(w.gone)f.g.scale.setScalar(Math.min(1,t/.2+.05));
+  const e=q<.85?q/.925:1-(1-q)**2/.15/.925*.5,d=e*w.len;let i=1;while(i<w.L.length-1&&w.L[i]<d)i++;const a=w.pts[i-1],b=w.pts[i],k=Math.min(1,(d-w.L[i-1])/(w.L[i]-w.L[i-1]||1));f.g.position.set(a[0]+(b[0]-a[0])*k,Math.abs(Math.sin(d*Math.PI*1.7))*.035,-(a[1]+(b[1]-a[1])*k));
+  const to=Math.atan2(b[0]-a[0],a[1]-b[1]),B=w.legs?w.legs[[0,1,2,1][(d*3.4|0)%4]]:f.b;let g=to-(w.a??to);g=Math.atan2(Math.sin(g),Math.cos(g));w.a=(w.a??to)+g*.45;if(w.legs)for(const l of w.legs)l.visible=l===B;B.rotation.y=w.a}
 function crowd(L){const seen=new Set;for(const u of L){seen.add(u.id);let f=folk.get(u.id);if(!f||f.n!==u.n){if(f)SCN.remove(f.g);const g=new X.Group,b=model(u.n,u.m??u.o,false,u.k||0,u.fit).clone();SKIN??=MAT.m.clone();lift();b.children.forEach(m=>{m.castShadow=m.receiveShadow=false;if(m.userData.k==='m')m.material=SKIN});b.scale.setScalar(u.o==null&&!u.v?PS*.92:PS);const d=make(()=>{if(u.o==null)tube(0,.004,0,.12,.12,.006,'#5a6480',14);else{tube(0,.004,0,.2,.2,.012,['#ff6a62','#ffdf5c'][u.o],20);tube(0,.012,0,.165,.165,.008,['#a82530','#b57a12'][u.o],20)}});d.children.forEach(m=>m.castShadow=false);g.add(d,b);const ro=u.o===0?.53:u.o===1?-.53:(u.x*7%3-1)*.5;b.rotation.y=AZ+ro;g.position.set(u.x,0,u.z);SCN.add(g);f={g,b,ro,n:u.n,k:u.k||0,fk:fitKey(u.fit),t:1,x:u.x,z:u.z,px:u.x,pz:u.z,s:.0};folk.set(u.id,f)}
-    if(f.x!==u.x||f.z!==u.z){f.px=f.g.position.x;f.pz=f.g.position.z;f.x=u.x;f.z=u.z;f.t=0}if(!!f.kn!==!!u.kn||f.k!==(u.k||0)||f.fk!==fitKey(u.fit)){f.fk=fitKey(u.fit);f.kn=!!u.kn;f.k=u.k||0;const b=model(u.n,u.o,f.kn,f.k,u.fit).clone();b.children.forEach(m=>{m.castShadow=m.receiveShadow=false;if(m.userData.k==='m')m.material=SKIN});b.scale.copy(f.b.scale);b.rotation.y=f.b.rotation.y;f.g.remove(f.b);f.g.add(b);f.b=b;f.q=f.kn?.4:-.3;f.dim=null}f.base=!!u.dim;shade(f,f.base)}
-  for(const[id,f]of folk)if(!seen.has(id)){SCN.remove(f.g);folk.delete(id)}}
+    if(WAY.has(u.id))start(f,u);else if(f.w){if(f.x!==u.x||f.z!==u.z){f.x=u.x;f.z=u.z;f.w.pts[f.w.pts.length-1]=[u.x,-u.z]}}
+    if(f.x!==u.x||f.z!==u.z){f.px=f.g.position.x;f.pz=f.g.position.z;f.x=u.x;f.z=u.z;f.t=0}if(!!f.kn!==!!u.kn||f.k!==(u.k||0)||f.fk!==fitKey(u.fit)){f.fk=fitKey(u.fit);f.kn=!!u.kn;f.k=u.k||0;const b=model(u.n,u.o,f.kn,f.k,u.fit).clone();b.children.forEach(m=>{m.castShadow=m.receiveShadow=false;if(m.userData.k==='m')m.material=SKIN});b.scale.copy(f.b.scale);b.rotation.y=f.b.rotation.y;f.g.remove(f.b);f.g.add(b);b.visible=f.b.visible;f.b=b;f.q=f.kn?.4:-.3;f.dim=null}f.base=!!u.dim;shade(f,f.base)}
+  for(const[id,f]of folk)if(!seen.has(id)){SCN.remove(f.g);folk.delete(id)}WAY.clear()}
 const shade=(f,d)=>{if(f.dim===d)return;f.dim=d;if(!FADE){FADE=MAT.m.clone();FAR=MAT.m.clone();lift()}f.b.children.forEach(m=>{if(m.userData.k==='m')m.material=d==='far'?FAR:d?FADE:SKIN})};
 // Aiming: everyone but the people in ids is dimmed, and whoever is in face ([id, dx, dz]) turns that way. Without ids, everything goes back to normal.
 function focus(ids,face=[]){for(const[id,f]of folk){shade(f,ids?!ids.has(id)&&'far':f.base);const t=ids&&face.find(q=>q[0]===id);f.b.rotation.y=t?Math.atan2(t[1],t[2]):AZ+f.ro}}
@@ -5234,7 +5259,7 @@ let FADE,FAR;const lift=()=>{if(SKIN)SKIN.color.setScalar(1.25+1.35*DUSK);if(FAD
 // The card in your hand, floating over the tile it is held above.
 let HV=null;const cars3={};function hover(n,p,o=0){const key=n&&p?n+p:null;if((HV?.key??null)===key)return;if(HV)SCN.remove(HV.g);HV=null;if(!key)return;const[c,r]=p.split(',').map(Number),g=new X.Group,car=n==='Trackhawk',m=(car?cars3[o]??=make(()=>ride(o)):model(n,o)).clone();SKIN??=MAT.m.clone();lift();
   m.children.forEach(q=>{q.castShadow=q.receiveShadow=false;if(q.userData.k==='m')q.material=SKIN});m.scale.setScalar(car?1.15:PS*1.6);m.rotation.y=AZ+.5;g.add(m);m.children.forEach(q=>q.layers.set(1));SUN.layers.enable(1);SKYL.layers.enable(1);const y=(HGT[p]||0)+.34;g.position.set(c,y,-r);SCN.add(g);HV={key,g,m,y}}
-let LAST=0;function frame(t,still){let i=0;const dt=still?0:Math.min(.1,Math.max(.01,t-(LAST||t)));LAST=still?0:t;for(const f of fleet.values())wheel(f,dt,still);siren(dt,still);if(!still)WATERM.map.offset.x=t*.02;for(const f of folk.values()){i++;if(f.t<1){f.t=still?1:Math.min(1,f.t+.09);const e=f.t*f.t*(3-2*f.t);f.g.position.set(f.px+(f.x-f.px)*e,Math.abs(Math.sin(f.t*Math.PI*2))*.12,f.pz+(f.z-f.pz)*e)}const w=still||f.dim?0:Math.sin(t*3.2+i*1.7);const k=f.b.scale.x;if(f.q)f.q=still||Math.abs(f.q)<.02?0:f.q*.72;f.b.scale.y=k*(1+w*.025+(f.q||0));f.b.scale.z=k}
+let LAST=0;function frame(t,still){let i=0;const dt=still?0:Math.min(.1,Math.max(.01,t-(LAST||t)));LAST=still?0:t;for(const f of fleet.values())wheel(f,dt,still);siren(dt,still);glow();if(!still)WATERM.map.offset.x=t*.02;for(const f of folk.values()){i++;if(f.w)step(f);if(f.t<1){f.t=still?1:Math.min(1,f.t+.09);const e=f.t*f.t*(3-2*f.t);f.g.position.set(f.px+(f.x-f.px)*e,Math.abs(Math.sin(f.t*Math.PI*2))*.12,f.pz+(f.z-f.pz)*e)}const w=still||f.dim?0:Math.sin(t*3.2+i*1.7);const k=f.b.scale.x;if(f.q)f.q=still||Math.abs(f.q)<.02?0:f.q*.72;f.b.scale.y=k*(1+w*.025+(f.q||0));f.b.scale.z=k}
   if(HV)HV.g.position.y=HV.y+(still?0:Math.sin(t*4)*.05);
   GL.render(SCN,CAM);if(HV){const sky=SCN.background;SCN.background=null;GL.autoClear=false;GL.clearDepth();CAM.layers.set(1);GL.render(SCN,CAM);CAM.layers.set(0);GL.autoClear=true;SCN.background=sky}} // drawn last, so trees and buildings never hide it
 // ---- card pictures and leader portraits, taken with the same models in a small photo studio
@@ -5293,7 +5318,7 @@ function placePose(biz,o,l){const key=[biz,o,...l.map(u=>u.n+(u.k||0)+fitKey(u.f
   const all=new X.Group;all.add(house,...folk);all.rotation.y=.5*f;S.g.setSize(W,H,false);S.c.aspect=W/H;S.c.position.set(.1*f,1.05,5.1);S.c.lookAt(.1*f,.86,0);S.c.updateProjectionMatrix();S.s.add(all);S.g.setClearColor(0,0);
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),shot=(a,b)=>{folk[0].visible=a;folk[1].visible=b;S.g.clippingPlanes=a&&!van?[{normal:new X.Vector3(0,1,0),constant:-SILL}]:[];S.g.render(S.s,S.c);S.g.clippingPlanes=[];x.drawImage(S.cv,0,0)};shot(false,false);const back=cv.toDataURL('image/webp',.9);x.clearRect(0,0,W,H);VOID??=new X.MeshBasicMaterial({colorWrite:false});house.children.forEach(m=>m.material=VOID);shot(true,false);shot(false,true);const men=cv.toDataURL('image/webp',.9);
   const guns=l.map(u=>{const win=u.at==='window',q=win?P1:P2,t=win&&!van?.5:.6,k=win?K1:1,R=(u.fit?.eq==='Mini AK'?.55:u.fit?.eq==='Silencer'?.58:.47)*k,v=new X.Vector3(q[0]+Math.sin(t)*R*f,q[1]+.56*k,q[2]+Math.cos(t)*R).applyMatrix4(all.matrixWorld).project(S.c);return[(v.x+1)*50,(1-v.y)*50]});S.s.remove(all);return{back,men,guns}})()}
-return{INK,VIEWS,view,mixView,shift,spin,sun,fogAt,at3,HGT,open,size,light,set,edges,ghost,crowd,frame,art,kind,face,rest,reletter,pose,bossPose,carPose,motor,drive,zone,hover,placePose,cops,focus,CREW}})();
+return{INK,VIEWS,view,mixView,shift,spin,sun,fogAt,at3,HGT,open,size,light,set,edges,ghost,crowd,frame,art,kind,face,rest,reletter,pose,bossPose,carPose,motor,drive,zone,hover,placePose,cops,focus,CREW,stroll,roam,settle,where,dropoff,door}})();
 </script>
 <script>
 {
@@ -5361,13 +5386,23 @@ function clubNote(t,ex){const o=ex?.o??1-(S.t%2?0:1),who=o?"Hector's club":'your
   else if(S.t%2)note(`${COP}<b>Hector walks away from the club</b><small>It is open to anyone${reg(CLUB)?`, with ${reg(CLUB)} CR in the register`:''}.</small>`,'fed',4600)}
 const clubStrip=o=>S.own[CLUB]!==o||S.over?null:clubHot(o)&&o===0&&S.t%2===0?['Club bust if you end now: walk away','bad']:vice(o)===T.bust-1?['Club almost too hot','warn']:null;
 emit=(p,t,ex)=>{if(!$('fx')||!started)return;if(scene?.hold)return void scene.late.push([p,t,ex]);if(t==='plug')return;if(t==='card'){if(ex.o){note(`${art(ex.n)}<b>Hector plays ${ex.n}</b><small>${C[ex.n].d}</small>`)}return}
-  if(t==='feds'||t==='sweep'||t==='feds off'){fedNote(t,ex,p);return}if(t==='club hot'||t==='bust'||t==='walked'){clubNote(t,ex);if(t==='bust'&&live3&&slow<2&&!calm.matches)cops(p,PAVED);return}if(t==='ride'||t==='drive'){if(live3&&slow<2&&!calm.matches)drive(ex.car.id,ex.path,t==='ride');return}if(t==='jail'&&live3&&slow<2&&!calm.matches)cops(p,PAVED);if(t==='wreck')t='−Wrecked';const[x,y]=stand(p),mk=(n,a)=>{const g=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)g.setAttribute(k,a[k]);$('fx').append(g);setTimeout(()=>g.remove(),1100);return g};
+  if(t==='feds'||t==='sweep'||t==='feds off'){fedNote(t,ex,p);return}if(t==='club hot'||t==='bust'||t==='walked'){clubNote(t,ex);if(t==='bust'&&live3&&slow<2&&!calm.matches)cops(p,PAVED);return}if(t==='ride'||t==='drive'){if(live3&&slow<2&&!calm.matches)drive(ex.car.id,ex.path,t==='ride');return}if(t==='jail'&&live3&&slow<2&&!calm.matches)cops(p,PAVED);if(lively()&&(t==='Trackhawk'||worker(t)))return;if(t==='wreck')t='−Wrecked';const[x,y]=stand(p),mk=(n,a)=>{const g=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)g.setAttribute(k,a[k]);$('fx').append(g);setTimeout(()=>g.remove(),1100);return g};
   if(/^−(\d+$|W)/.test(t))mk('path',{class:'bang',fill:'#ffe37a',stroke:'#ff7a1f','stroke-width':3,d:'M'+Array.from({length:18},(_,i)=>{const q=i%2?11:30+i%4*3,a=i*Math.PI/9;return[(x+q*Math.cos(a)).toFixed(1),(y-24+q*Math.sin(a)*.85).toFixed(1)]}).join('L')+'z'});
   mk('text',{x,y:y-34-14*$('fx').childElementCount%40,'text-anchor':'middle','font-size':24,fill:'#fff',stroke:INK,'stroke-width':5,'paint-order':'stroke',class:'fx'}).textContent=t==='−Wrecked'?'Wrecked':t};
 $('ch0').textContent=T.ch;let started=false,left=T.turn;
 // The shootout scene: both shooters face off, the first shot lands, then the answer. A tap skips it.
 // Anyone fighting from a business is seen at that business: earners shoot from the window and the porch, a unit standing there shoots from the porch.
 const porch=x=>{const q=placePose(x.biz,x.o,x.crew?x.crew.map((n,k)=>({n,at:k?'porch':'window'})):[{n:x.n,k:x.k||0,fit:fitOf(x),at:'porch'}]);return`<div class="pl"><img src="${q.back}" alt=""><img class="men" src="${q.men}" alt="">${q.guns.map(([a,b],i)=>`<span class="fl" style="left:${a.toFixed(1)}%;top:${b.toFixed(1)}%;animation-delay:${i*.14}s"></span>`).join('')}</div>`};
+// Gunshots, made on the spot from filtered noise. A silencer turns the bang into two soft bursts: psh psh.
+let AC=null,HISS=null,loud=true;try{loud=localStorage.getItem('streets-sound')!=='0'}catch{}
+$('loud').checked=loud;$('loud').onchange=e=>{loud=e.target.checked;try{localStorage.setItem('streets-sound',loud?'1':'0')}catch{}};
+const wakeSound=()=>{if(!loud)return;try{AC??=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume().catch(()=>{})}catch{}};addEventListener('pointerup',wakeSound,true);addEventListener('keydown',wakeSound,true); // browsers only allow sound after a tap or a key
+const GUNS={Pistol:[2,.15,1],'Automatic Glock':[4,.075,.85],'Mini AK':[4,.095,1.15],Silencer:[2,.11]},heard=[]; // shots, seconds apart, loudness
+function bang(eq,delay=0){const g=GUNS[eq]?eq:'Pistol',[n,gap,vol]=GUNS[g];heard.push(g);if(!loud||!AC||AC.state!=='running')return;
+  if(!HISS){HISS=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate);const d=HISS.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  const puff=(t,type,f0,f1,q,v,len,up=.002)=>{const s=AC.createBufferSource(),b=AC.createBiquadFilter(),a=AC.createGain();s.buffer=HISS;b.type=type;b.Q.value=q;b.frequency.setValueAtTime(f0,t);b.frequency.exponentialRampToValueAtTime(f1,t+len);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(v,t+up);a.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(b).connect(a).connect(AC.destination);s.start(t,Math.random()*.2,len+.02)};
+  for(let i=0;i<n;i++){const t=AC.currentTime+.01+delay+i*gap;if(g==='Silencer'){puff(t,'bandpass',3400,1500,.8,.36,.1,.01);continue}
+    puff(t,'lowpass',5200,380,.4,.34*vol,.2);const o=AC.createOscillator(),a=AC.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(48,t+.12);a.gain.setValueAtTime(.38*vol,t);a.gain.exponentialRampToValueAtTime(.0001,t+.15);o.connect(a).connect(AC.destination);o.start(t);o.stop(t+.16)}}
 let scene=null;const LAST={};
 // Who attacks whom: a curved arrow in the crew's color from the attacker to the target, with both tiles lit and everyone else dimmed.
 // It shows while you aim, and again on the map for a moment before the shootout starts.
@@ -5394,24 +5429,25 @@ function aimNow(op){if(scene?.hold)return;const p=drag?null:locked||hov,a=p&&(op
   if(a.r)return point(ride0().p,0,a.r.shots.map(s=>[s.v.p,'−'+s.dm]),false);
   const u=unit()||S.units.find(u=>u.id===sel?.id);if(u)point(u.p,0,[[p,a.s?'Raid'+loot(p):'−'+a.h.dm]],false)}
 // Hold the map as it was, show the arrow, then let next run. Whatever the rules report meanwhile is shown afterwards.
-function hold(from,o,l,next){if(scene)stop();const keep=sel;sel=null;locked=null;draw();sel=keep;$('tips').innerHTML='';const my=scene={hold:true,late:[]};point(from,o,l,true);
-  my.go=()=>{if(scene!==my)return;clearTimeout(my.t);my.hold=false;unpoint();draw();for(const q of my.late)emit(...q);next(my)};my.t=setTimeout(()=>my.go(),o?1150:650)}
-volley=f=>{if(started)hold(f.from,f.o,f.shots.map(s=>[s.to,'−'+s.dm]),()=>{scene=null;draw()})};
+function hold(from,o,l,next){if(scene)stop();const keep=sel;sel=null;locked=null;draw();sel=keep;$('tips').innerHTML='';const my=scene={hold:true,late:[]},aim=()=>{if(scene!==my)return;const w=roaming();if(w>0)return void(my.t=setTimeout(aim,Math.min(w+20,90)));point(from,o,l,true);my.t=setTimeout(()=>my.go(),o?1150:650)}; // whoever is still walking gets there first
+  my.go=()=>{if(scene!==my)return;clearTimeout(my.t);my.hold=false;if(live3)TOWN.settle();unpoint();draw();for(const q of my.late)emit(...q);next(my)};aim()}
+volley=f=>{if(started)hold(f.from,f.o,f.shots.map(s=>[s.to,'−'+s.dm]),()=>{f.shots.forEach((s,i)=>bang(s.eq,i*.3));scene=null;draw()})};
 fight=f=>{if(!started)return;const u=f.u,p=u.p;u.p=f.from;hold(f.from,u.o,[[f.to,f.raid?'Raid':'−'+f.dm]],()=>duel(f));u.p=p};
 const duel=f=>{const me=f.a.o,sides=me?[f.b,f.a]:[f.a,f.b],who=(x,i)=>`<div class="du ${x.o===i?'':''}" id="du${i}"><b class="dn">${x.n}</b><span class="dh"><i style="width:${Math.max(0,x.hp)/x.max*100}%"></i></span>${x.biz&&!x.boss&&!x.car?porch(x):`<img class="${x.boss?'big':''}" src="${x.boss?bossPose(x.o):x.car?carPose(x.o):pose(x.n,x.o,x.k||0,fitOf(x))}" alt=""><span class="fl"></span>`}<strong class="dd"></strong></div>`;
   clearTimeout(scene?.t);const d=$('duel');d.innerHTML=who(sides[0],0)+who(sides[1],1);d.hidden=false;
   const A=$('du'+me),B=$('du'+(1-me)),bar=(el,x,k)=>el.querySelector('i').style.width=Math.max(0,x.hp-k)/x.max*100+'%',num=(el,t)=>{const q=el.querySelector('.dd');q.textContent=t;q.classList.add('go2')};
-  const steps=[[260,()=>{A.classList.add('fire')}],[380,()=>{B.classList.add('hurt');num(B,'−'+f.dm);bar(B,f.b,f.dm);if(f.kill)B.classList.add('down')}]];
-  if(f.ret)steps.push([820,()=>B.classList.add('fire')],[940,()=>{A.classList.add('hurt');num(A,'−'+f.ret);bar(A,f.a,f.ret);if(f.a.hp<=f.ret)A.classList.add('down')}]);
+  const shoot=(el,x)=>{el.classList.add('fire');(x.crew||[0]).forEach((_,i)=>bang(x.crew?'Pistol':x.eq,i*.14))};for(const[el,x]of[[A,f.a],[B,f.b]])if(x.eq==='Silencer')el.classList.add('hush');
+  const steps=[[260,()=>shoot(A,f.a)],[380,()=>{B.classList.add('hurt');num(B,'−'+f.dm);bar(B,f.b,f.dm);if(f.kill)B.classList.add('down')}]];
+  if(f.ret)steps.push([820,()=>shoot(B,f.b)],[940,()=>{A.classList.add('hurt');num(A,'−'+f.ret);bar(A,f.a,f.ret);if(f.a.hp<=f.ret)A.classList.add('down')}]);
   // storming a business: the people inside shoot first, then the raider clears the room
-  if(f.raid){steps.length=0;let t=260;if(f.ret){steps.push([t,()=>B.classList.add('fire')],[t+120,()=>{A.classList.add('hurt');num(A,'−'+f.ret);bar(A,f.a,f.ret);if(!f.kill)A.classList.add('down')}]);t+=640}if(f.kill)steps.push([t,()=>A.classList.add('fire')],[t+120,()=>{B.classList.add('hurt','down');num(B,'Busted');B.querySelector('.dd').classList.add('word');bar(B,f.b,1)}])}
+  if(f.raid){steps.length=0;let t=260;if(f.ret){steps.push([t,()=>shoot(B,f.b)],[t+120,()=>{A.classList.add('hurt');num(A,'−'+f.ret);bar(A,f.a,f.ret);if(!f.kill)A.classList.add('down')}]);t+=640}if(f.kill)steps.push([t,()=>shoot(A,f.a)],[t+120,()=>{B.classList.add('hurt','down');num(B,'Busted');B.querySelector('.dd').classList.add('word');bar(B,f.b,1)}])}
   const my=scene={};let i=0,t0=0;const next=()=>{if(scene!==my)return;if(i<steps.length){const[t,g]=steps[i++];my.t=setTimeout(()=>{if(scene===my){g();t0=t;next()}},t-t0)}else my.t=setTimeout(stop,850)};next()};
 const stop=()=>{if(!scene)return;const was=scene;clearTimeout(was.t);scene=null;unpoint();if(was.hold)for(const q of was.late)emit(...q);$('duel').hidden=true;draw()};
 const mmss=t=>`${t/60|0}:${String(t%60|0).padStart(2,'0')}`;
 function tick(){$('rnd').innerHTML=`${mmss(S.clock)}<small ${S.clock>=T.start?'style="color:var(--hot)"':''}>${S.clock>=T.start?'Legal fees on':`Round ${S.round}, fees at ${mmss(T.start)}`}</small>`;
   $('end').textContent=started&&S.t%2===0&&!S.over&&$('timed').checked?`End turn, ${left}s left`:'End turn'}
-setInterval(()=>{if(!started||S.over||document.hidden||scene)return;S.clock++;
-  if(S.t%2===0&&$('timed').checked&&--left<=0)return $('end').click();
+setInterval(()=>{if(!started||S.over||document.hidden||scene)return;S.clock++; // the match clock keeps running during entrances, but nobody loses turn time to them
+  if(S.t%2===0&&$('timed').checked&&!roaming()&&--left<=0)return $('end').click();
   if(hour()&&live3)frame(0,true);if(S.clock===T.start)draw();else tick()},1000);
 const unit=()=>sel?.k==='unit'&&S.units.find(u=>u.id===sel.id&&!u.car),ride0=()=>sel?.k==='car'&&S.cars.find(c=>c.id===sel.id);
 const loot=p=>BIZ[p]&&prey(0,p)?` +${prey(0,p)} CR`:'';
@@ -5480,6 +5516,41 @@ const siren=u=>{const[x,y]=stand(u.p,.62);return`<g class="siren"><rect x="${x-1
 function plate(p,x,y){const n=BIZ[p],o=S.own[p],w=inside(p),tw=n.length*8.7+10,W=tw+T.room*17+3;let s=`<rect x="${x-W/2}" y="${y}" width="${W}" height="19" rx="4" fill="#101116ee" stroke="${o==null?'#8d8a84':GLOW[o]}" stroke-width="1.500"/><text x="${x-W/2+tw/2+1}" y="${y+15}" font-size="16" text-anchor="middle" fill="#fff">${n}</text>`;
   for(let i=0;i<T.room;i++)s+=seat(x-W/2+tw+8+i*17,y,w[i],o);
   return s}
+// Nobody just appears. A new unit comes out of the door of the HQ or business whose turf it lands on and walks to its tile, someone out on bail is dropped off by a car, and everyone else walks their route.
+let seen={};const lively=()=>started&&live3&&slow<2&&!calm.matches,roaming=()=>lively()?Math.max(TOWN.roam(),show?(show.end+show.V.out)*1000-performance.now()+show.t0:0):0;
+function route(a,b,o,no){const q=[[0,a]],D0={[a]:0},from={};while(q.length){q.sort((x,y)=>x[0]-y[0]);const[d,p]=q.shift();if(p===b)break;if(d>D0[p])continue;for(const z of NB[p]){if(p===a&&z===no)continue;const v=at(z)||carAt(z),c=d+1+(z===b?0:HQ.includes(z)?60:(BIZ[z]?4:0)+(v?v.o===o?1.5:30:S.npc?.p===z||S.civ.includes(z)?.8:0));if(c<(D0[z]??1e9)){D0[z]=c;from[z]=p;q.push([c,z])}}}
+  const l=[b];while(l[0]!==a){const p=from[l[0]];if(!p)return null;l.unshift(p)}return{l,d:D0[b]}}
+function doorway(u){const p=u.p,o=u.o,l=[HQ[o],...shops(o)].filter(b=>b===p||beside(b,p)).map(b=>{if(b===p)return{b,d:-1,l:[]};const[c,r]=XY[b],R=route(b,p,o,c+','+(r+1))||route(b,p,o);return R&&{b,d:R.d,l:R.l.slice(1)}}).filter(Boolean).sort((a,b)=>a.d-b.d)[0];if(!l)return null;
+  const[c,r]=XY[l.b],out=[[c,r-.12],[c,r-.62]],end=spot(p);if(!l.l.length){if((turned%4+4)%4===2)out.push([c+.62,r-.6],[c+.62,r+.5]);return[...out,end]}return[...out,...l.l.slice(0,-1).map(spot),end]}
+// An entrance: the view eases in, the door lights up, the unit walks out to its tile and strikes a pose under its name. The first time a crew plays a card it gets the long version, later a short one. Any tap or key skips it.
+let show=null;const met=new Set,LONG={z:2.1,ease:.5,wait:.4,pace:2.6,most:1.2,strut:.7,out:.4},QUICK={z:1.35,ease:.25,wait:.15,pace:3.8,most:.8,strut:.35,out:.25};
+function strollers(){const fresh=seen.S!==S||!started,go=!fresh&&lively(),m=new Map,civ=[...S.civ],jobs=new Map(Object.entries(S.work).flatMap(([b,l])=>l.map(j=>[j,b]))),guests=[],items=[],at0=[];let end=0,V=null;
+  const news=go?[...S.units.filter(u=>!u.car&&!seen.m.has(u.id)),...[...jobs.keys()].filter(j=>!seen.jobs.has(j)),...S.cars.filter(c=>!seen.cars.has(c.id))]:[];
+  if(news.length){endShow();const key=x=>(x.o??S.t%2)+x.n;V=news.some(x=>!x.b&&!met.has(key(x)))?LONG:QUICK;for(const x of news)met.add(key(x))}
+  for(const u of S.units){m.set(u.id,{p:u.p,car:u.car});if(!go||u.car)continue;const q=seen.m.get(u.id);if(q&&q.p===u.p&&!q.car)continue;
+    if(q){const R=q.p===u.p?null:route(q.p,u.p,u.o);if(R)TOWN.stroll(u.id,R.l.map(spot));continue}
+    let t=0;const k=u.b&&TOWN.dropoff(u.p,PAVED,[...PAVED].filter(z=>!busy(z))),R=k&&route(k.x+','+k.r,u.p,u.o);
+    if(R){const l=R.l.map(spot),[a,b]=l[1];t=TOWN.stroll(u.id,[[k.x+(a-k.x)*.3,k.r+(b-k.r)*.3],...l.slice(1)],{...V,wait:k.wait});at0.push([k.x,k.r])}
+    else{const l=doorway(u);if(l){t=TOWN.stroll(u.id,l,V);at0.push(l[0]);TOWN.door(l[0][0],l[0][1]-.5,V.wait-.1,V.wait+.75)}}
+    if(t){items.push({id:u.id,n:u.n,o:u.o,t,c:spot(u.p)});end=Math.max(end,t+V.strut);at0.push(spot(u.p))}}
+  // someone starting a job walks up to the door and goes in
+  if(go)for(const[j,b]of jobs)if(!seen.jobs.has(j)){const o=S.own[b],[c,r]=XY[b],R=route(b,HQ[o],o,c+','+(r+1));if(!R)continue;let l=[[c,r-.15],[c,r-.62],...R.l.slice(1).map(spot)],k=0,left=2.3;while(k<l.length-1){const[a,e]=l[k],[f,g]=l[k+1],d=Math.hypot(f-a,g-e);if(d>=left){l=[...l.slice(0,k+1),[a+(f-a)*left/d,e+(g-e)*left/d]];break}left-=d;k++}
+    const id='job'+(S.id+guests.length)+j.n,t=TOWN.stroll(id,l.reverse(),{...V,strut:0,gone:true,wait:V.wait/2});guests.push({id,n:j.n,o,k:j.k||0,x:c,z:-r+.15});items.push({id,n:j.n,o,t:V.wait/2+.1,c:[c,r-.62]});at0.push([c,r-.3]);TOWN.door(c,r-.65,t-.5,t+.3);end=Math.max(end,t+.3)}
+  // a new car comes driving down the street
+  if(go)for(const c of S.cars)if(!seen.cars.has(c.id)){const[x,r]=XY[c.p],run=([a,b])=>{const l=[c.p];while(l.length<5){const z=(x+a*l.length)+','+(r+b*l.length);if(!PAVED.has(z)||carAt(z))break;l.push(z)}return l},l=[[-1,0],[1,0],[0,1],[0,-1]].map(run).sort((a,b)=>b.length-a.length)[0],v=V===LONG?3.6:5;
+    if(l.length>1)TOWN.drive(c.id,l.reverse(),false,v,V.wait/2);const t=V.wait/2+(l.length-1)/v;items.push({car:c.id,n:c.n,o:c.o,t,c:[x,r],up:.7});at0.push([x,r]);end=Math.max(end,t+V.strut)}
+  if(go)civ.forEach((p,i)=>{const q=seen.civ[i];if(q&&q!==p&&NB[q].includes(p))TOWN.stroll('c'+i,[spot(q),spot(p)],{pace:1.3,side:true})});
+  if(items.length)show={V,items,guests,t0:performance.now(),end,c:at0.reduce((a,p)=>[a[0]+p[0]/at0.length,a[1]+p[1]/at0.length],[0,0])};
+  seen={S,m,civ,jobs,cars:new Set(S.cars.map(c=>c.id))}}
+const camAt=(k,x,y)=>{$('cam').setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(4)})`);shift(k,x,y)};
+function endShow(){if(!show)return false;show=null;TOWN.settle();$('names').innerHTML='';if(!swing){camAt(K,TX,TY);frame(0,true);follow()}return true}
+function pan(){if(!show||swing)return;const{V,items,end,c}=show,t=(performance.now()-show.t0)/1000,S1=x=>(x=Math.min(1,Math.max(0,x)),x*x*(3-2*x));if(t>=end+V.out)return void endShow();
+  const e=S1(t/V.ease)*(1-S1((t-end)/V.out)),z=1+(V.z-1)*e,s=$('stage'),P=at3(c[0],c[1],.2),x=TX+P[0]*K,y=TY+P[1]*K,g=e*(V===LONG?.8:.3),X=x+(s.scrollLeft+s.clientWidth/2-x)*g,Y=y+(s.clientHeight*.44-y)*g,k=K*z;camAt(k,X-P[0]*k,Y-P[1]*k);
+  const W=new Map(TOWN.where().map(w=>[w[0],w])),size=(V===LONG?(SMALL?24:34):SMALL?17:23)/k;
+  $('names').innerHTML=items.map(i=>{const q=t-i.t;if(q<0||t>end+V.out*.5)return'';const w=W.get(i.id),[a,b]=w?at3(w[1],w[2],i.up||1.02):at3(...i.c,i.up||1.02),pop=q<.14?.6+q/.14*.55:q<.22?1.15-(q-.14)/.08*.15:1;return`<text x="${a.toFixed(1)}" y="${b.toFixed(1)}" font-size="${(size*pop).toFixed(1)}" text-anchor="middle" fill="${['#ff8a80','#ffd84a'][i.o]}" stroke="${INK}" stroke-width="${(size*.22).toFixed(1)}" stroke-linejoin="round" paint-order="stroke">${i.n}</text>`}).join('')}
+// Health bars and lights go along with whoever is walking.
+function follow(){if(!live3)return;const W=new Map(TOWN.where().map(w=>[String(w[0]),w]));for(const g of $('things').querySelectorAll('[data-w]')){const w=W.get(g.dataset.w);if(!w){if(g.hasAttribute('transform')){g.removeAttribute('transform');g.style.visibility=''}continue}const u=S.units.find(u=>String(u.id)===g.dataset.w);if(!u)continue;const a=at3(w[1],w[2]),b=stand(u.p);g.setAttribute('transform',`translate(${(a[0]-b[0]).toFixed(1)} ${(a[1]-b[1]).toFixed(1)})`);g.style.visibility=w[3]?'':'hidden'}
+  for(const g of $('things').querySelectorAll('[data-c]')){const i=show?.items.find(i=>i.car===+g.dataset.c);g.style.visibility=i&&performance.now()-show.t0<i.t*1000?'hidden':''}}
 function draw(){if(scene?.hold)return; // the map waits while the arrow shows who attacks whom
   hour();
   const R=new Set([...turf(0),HQ[0]]),G=new Set([...turf(1),HQ[1]]),Z=TILES.filter(circle),op=options(),u=unit(),pick=Object.values(op).some(a=>a.c);
@@ -5488,19 +5559,19 @@ function draw(){if(scene?.hold)return; // the map waits while the arrow shows wh
     const go=[],hit=[],pk=[];for(const p in op){const a=op[p];if(a.c)(a.h||a.s?hit:a.c==='#fff'||a.on?go:pk).push(p)}for(const[n,l]of[['go',go],['hit',hit],['pick',pk],['sel',u?[u.p]:[]],['flash',flash?[flash]:[]]]){set(n,l,.02);set(n+'R',l,.026)}
     const tall=[...BLD,...HQ,...Object.keys(BIZ)];for(const p of tall){const[a,b]=FRONT(),q=step(p,-a,-b);ghost(p,someone(q)||!!op[q]?.c)}
     motor(S.cars.map(c=>{const[x,r]=c.p.split(',').map(Number);return{id:c.id,o:c.o,x,z:-r,a:Math.atan2(nose(c)[1],nose(c)[0]),l:riders(c).map(u=>({n:u.n,o:u.o,k:u.k,fit:fitOf(u)}))}}));
-    crowd([...foot3.map(v=>{const[c,r]=spot(v.p);return{id:v.id,n:v.n,o:v.o,x:c,z:-r,dim:spent(v),kn:down(v),k:v.k||0,fit:fitOf(v)}}),...(S.npc?[(()=>{const[c,r]=S.npc.p.split(',').map(Number);return{id:'npc'+S.npc.n,n:S.npc.n,o:null,v:1,m:S.npc.n==='Granny'?3:4,x:c,z:-r}})()]:[]),...S.civ.map((p,i)=>{const[c,r]=spot(p);return{id:'c'+i,n:'Civilian',o:null,x:c,z:-r}})])}
+    strollers();crowd([...foot3.map(v=>{const[c,r]=spot(v.p);return{id:v.id,n:v.n,o:v.o,x:c,z:-r,dim:spent(v),kn:down(v),k:v.k||0,fit:fitOf(v)}}),...(S.npc?[(()=>{const[c,r]=S.npc.p.split(',').map(Number);return{id:'npc'+S.npc.n,n:S.npc.n,o:null,v:1,m:S.npc.n==='Granny'?3:4,x:c,z:-r}})()]:[]),...(show?.guests||[]),...S.civ.map((p,i)=>{const[c,r]=spot(p);return{id:'c'+i,n:'Civilian',o:null,x:c,z:-r}})])}
   if(live3)aura(Z,S.npc?.n);
   // name plates go wherever they hide the fewest people
   const laid=[],small=p=>!inside(p).length&&!op[p]?.c&&hov!==p&&!(sel?.k==='look'&&sel.p===p),foot=[...foot3,...S.cars].map(v=>stand(v.p)),room=(p,W,ys)=>{const x=ctr(p)[0];return ys.map((v,i)=>[v,i*.1+foot.reduce((n,[a,b])=>n+(Math.abs(a-x)<W/2+18?(b+22>v&&b+9<v+19?3:0)+(b>v&&b-38<v+19?2:0):0),0)+laid.reduce((n,[a,b,w])=>n+(Math.abs(a-x)<(W+w)/2&&Math.abs(b-v)<20?6:0),0)]).sort((a,b)=>a[1]-b[1])[0][0]};
   for(const p of ALLEY){const[c,r]=p.split(',').map(Number),v=at(p);if(v)top+=shield(stand(p)[0]-27,feet(p)+15,.72,1);else{const[x,y]=at3(c+(LEFT()[0]+FRONT()[0])*.3,r+(LEFT()[1]+FRONT()[1])*.3);top+=shield(x,y)}}
-  for(const v of foot3)top+=bar(v);for(const c of S.cars)top+=carBar(c)+rear(c);if(S.npc){const[x,y]=ctr(S.npc.p);top+=label(x,y+20,S.npc.n==='Granny'?'GRANNY':'RELIGIOUS OG',15,S.npc.n==='Granny'?'#dcb4ff':'#fff')}
+  for(const v of foot3)top+=`<g data-w="${v.id}">${bar(v)}</g>`;for(const c of S.cars)top+=`<g data-c="${c.id}">${carBar(c)}${rear(c)}</g>`;if(S.npc){const[x,y]=ctr(S.npc.p);top+=label(x,y+20,S.npc.n==='Granny'?'GRANNY':'RELIGIOUS OG',15,S.npc.n==='Granny'?'#dcb4ff':'#fff')}
   for(const p in BIZ){const[c,r]=p.split(',').map(Number),x=ctr(p)[0],y=at3(c,r+.04,HGT[p])[1],yy=room(p,BIZ[p].length*8.7+50,[y-14,ctr(p)[1]+17,ctr(p)[1]+36]);if(small(p)){top+=flag(x,y-1,S.own[p],17)+cash(x,y-1,p)+(p===CLUB?clubBar(x,y-32):'');continue}laid.push([x,yy,BIZ[p].length*8.7+50,p]);if(yy===y-14)top+=flag(x,y-7,S.own[p],20);top+=plate(p,x,yy)+cash(x+BIZ[p].length*4.35+16,yy+8,p)+(p===CLUB?clubBar(x,yy===y-14?y-38:yy-12):'')}
-  for(const o of[0,1])if(watched(o))for(const v of hots(o))if(!v.car)top+=siren(v);
+  for(const o of[0,1])if(watched(o))for(const v of hots(o))if(!v.car)top+=`<g data-w="${v.id}">${siren(v)}</g>`;
   HQ.forEach((p,o)=>{const[c,r]=p.split(',').map(Number),[x,y]=at3(c,r,HGT[p]);top+=label(x,y-3,`HQ ${Math.max(0,S.ch[o])}${left5(o)<1?' SAFE':''}`,18)});
   const zone=TILES.filter(p=>!WALL.has(p)&&(busy(p)||BIZ[p]||ALLEY.has(p))).sort((a,b)=>ctr(a)[1]-ctr(b)[1]).map(p=>{const[x]=stand(p),y=feet(p),b=at(p)||carAt(p)||S.civ.includes(p)||S.npc?.p===p,[bx,by]=BIZ[p]?at3(...p.split(',').map(Number),HGT[p]):[];return`<g class="spot" data-h="${p}">${tile(p,.9,'#0000')}${b?`<rect x="${x-15}" y="${y-52}" width="30" height="52" fill="#0000"/>`:''}${BIZ[p]?`<rect x="${bx-16}" y="${by-22}" width="32" height="32" fill="#0000"/>`:''}</g>`}).join('');
   let s=top;
   s+=zone+Object.entries(op).sort((a,b)=>ctr(a[0])[1]-ctr(b[0])[1]).map(([p,a])=>{const[x]=stand(p);return`<g class="hit" data-p="${p}" data-h="${p}" role="button" tabindex="0" aria-label="${a.l}">${tile(p,.94,'#0000','class="ring"')}${at(p)?`<rect x="${x-15}" y="${feet(p)-52}" width="30" height="52" fill="#0000"/>`:''}${a.g?label(x,BIZ[p]&&!at(p)&&laid.find(l=>l[3]===p)?.[1]+36||stand(p,at(p)?.62:.08)[1],a.g,a.h?27:17,a.h?'#ff9d92':'#c9eeff'):''}</g>`}).join('');
-  if(locked&&!(op[locked]?.h||op[locked]?.s))locked=null;$('things').innerHTML=s;tips(op);fresh3=1;if(live3&&!started)frame(0,true);
+  if(locked&&!(op[locked]?.h||op[locked]?.s))locked=null;$('things').innerHTML=s;follow();tips(op);fresh3=1;if(live3&&!started)frame(0,true);
   for(const o of[0,1]){const f=fee(o);$('h'+o).innerHTML=`<b>${Math.max(0,S.cr[o])} CR</b> <span style="color:${GLOW[o]}">+${income(o)}${f?` −${f}`:''}<span class="pt"> a turn</span></span>${rap(o)?`<div class="rap">${rap(o)} arrest${rap(o)>1?'s':''}: +${Math.ceil(T.rap*rap(o)/(perk(o,'LAUNDRY')?2:1))} fees</div>`:''}`;
     {const q=[clubStrip(o),fedStrip(o)].filter(Boolean),e=$('f'+o);e.hidden=!q.length;e.className='feds '+(['bad','warn','ok'].find(k=>q.some(x=>x[1]===k))||'');e.innerHTML=q.map(x=>`<div>${x[0]}</div>`).join('')}$('hp'+o).setAttribute('aria-label',`${S.ch[o]} of ${T.ch} health`);$('hp'+o).innerHTML=`<b>${Math.max(0,S.ch[o])}</b><span><i style="width:${Math.max(0,S.ch[o])/T.ch*100}%"></i></span>`}
   tick();info(op);
@@ -5537,17 +5608,17 @@ function info(op){if(locked){const a=op[locked];$('info').innerHTML=`<h3>Tap aga
 $('map').onpointermove=e=>{if(e.pointerType==='touch')return;const p=e.target.closest('[data-h]')?.dataset.h||null;if(p!==hov){hov=p;tips()}};
 $('map').onpointerleave=()=>{if(hov){hov=null;tips()}};
 $('map').onfocusin=e=>{const p=e.target.dataset?.p;if(p&&e.target.matches(':focus-visible')&&p!==hov){hov=p;tips()}};
-$('map').onclick=e=>{if(scene?.hold)return scene.go();const p=e.target.closest('.hit')?.dataset.p,q=e.target.closest('.spot')?.dataset.h,a=p&&options()[p];
+$('map').onclick=e=>{const m=meant;meant=null;if(m&&S.t%2)return;if(scene?.hold)return scene.go();const p=m?m.p:e.target.closest('.hit')?.dataset.p,q=m?m.q:e.target.closest('.spot')?.dataset.h,a=p&&options()[p];if(live3&&(S.t%2||!a))TOWN.settle(); // a tap skips the walking
   if(!mouse&&a&&(a.h||a.s)&&locked!==p){locked=p;hov=null;return draw()}locked=null; // on a touch screen the first tap aims and the second one attacks
   if(p)a?.f();else sel=q&&started?{k:'look',p:q}:null;draw()};
 $('map').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const p=e.target.dataset?.p;if(p){e.preventDefault();options()[p]?.f();draw()}}};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&started&&scene)stop();else if(e.key==='Escape'&&started){if(box.classList.contains('open'))shopOpen(false);if(sel){drag=null;sel=null;draw()}}});
+addEventListener('keydown',e=>{if(show&&!/^(Shift|Control|Alt|Meta|Tab)$/.test(e.key)&&endShow()&&e.key==='Escape')return;if(e.key==='Escape'&&started&&scene)stop();else if(e.key==='Escape'&&started){if(box.classList.contains('open'))shopOpen(false);if(sel){drag=null;sel=null;draw()}}});
 // Cards are dragged onto the map. A click only shows what a card does. From the keyboard, Enter picks a card and then a tile.
 $('hand').onpointerdown=e=>{const b=e.target.closest('[data-i]');if(!b||b.disabled||e.button||drag)return;const i=+b.dataset.i;grab(e,{k:'card',i},S.hand[0][i],b)};
 $('hand').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||e.detail)return;const i=+b.dataset.i;sel=sel?.k==='card'&&!sel.look&&sel.i===i?null:{k:'card',i};draw();if(sel)document.querySelector('.hit .ring')?.closest('.hit').focus({preventScroll:true})};
 $('hand').ondragstart=e=>e.preventDefault();
 // Two fingers twisted on the map turn the view a quarter at a time, and a longer twist keeps turning. Q and E do the same on a keyboard.
-function turnTo(k,now){const from=VIEWS[(turned%4+4)%4],to=VIEWS[(k%4+4)%4],a=swing?swing.at:{...from,az:-turned*Math.PI/2,K,TX,TY},s=$('stage');if(k===turned&&!swing)return;turned=k;hov=null;VW=to;swing=null;view(k);fit();
+function turnTo(k,now){if(show)endShow();const from=VIEWS[(turned%4+4)%4],to=VIEWS[(k%4+4)%4],a=swing?swing.at:{...from,az:-turned*Math.PI/2,K,TX,TY},s=$('stage');if(k===turned&&!swing)return;turned=k;hov=null;VW=to;swing=null;view(k);fit();
   const end=()=>{swing=null;view(k);fogAt();spin(-k*Math.PI/2);sun();fit();document.body.classList.remove('turning');if(S)draw();fresh3=1;if(live3)frame(0,true);if(s.scrollWidth>s.clientWidth)s.scrollLeft=[0,.5,1,.5][(k%4+4)%4]*(s.scrollWidth-s.clientWidth)};
   if(now||!live3||calm.matches||slow>1)return end();
   const b={...to,az:-k*Math.PI/2,K,TX,TY},my=swing={at:a},t0=performance.now();document.body.classList.add('turning');
@@ -5585,7 +5656,8 @@ $('stock').onpointerdown=e=>{const b=e.target.closest('[data-n]');if(!b||b.disab
 $('stock').ondragstart=e=>e.preventDefault();
 $('stock').onclick=e=>{const b=e.target.closest('[data-n]');if(b&&!e.detail){sel={k:'buy',n:b.dataset.n};draw();shopOpen(false);document.querySelector('.hit .ring')?.closest('.hit').focus({preventScroll:true})}};
 addEventListener('click',e=>{if(skip&&e.detail){skip=false;e.stopPropagation()}},true); // the click that ends a drag or a pick is not a click on the map under it
-addEventListener('pointerdown',e=>{skip=false;mouse=e.pointerType==='mouse';if(!box.contains(e.target))shopOpen(false)},true);
+let meant=null; // a tap that cuts an entrance short still counts for whatever was under the finger before the view jumped back
+addEventListener('pointerdown',e=>{const g=show&&e.target.closest?.('.hit,.spot');skip=false;meant=endShow()&&e.target.closest?.('#map')?{p:g?.dataset.p,q:g?.dataset.h}:null;mouse=e.pointerType==='mouse';if(!box.contains(e.target))shopOpen(false)},true);
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mouse=true;if(!drag||e.pointerId!==drag.id)return;drag.X=e.clientX;drag.Y=e.clientY;carry(e.clientX,e.clientY);
   if(!drag.far){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<14)return;drag.far=true;held.hidden=false;drag.b.classList.add('gone');shopOpen(false);tips()}aim(target(e.clientX,e.clientY))});
 addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id||e.button)return;const far=drag.far;drag=null;skip=true;
@@ -5597,8 +5669,8 @@ addEventListener('mousedown',e=>{if(e.button===2&&drag)drop()},true);
 $('app').oncontextmenu=e=>{if(!started)return;e.preventDefault();if(mouse){drag=null;if(sel){sel=null;draw()}}};
 $('undo').onclick=()=>{const c=S.clock;S=JSON.parse(old);S.clock=c;old=null;draw()};
 $('end').onclick=()=>{stop();shopOpen(false);drag=null;$('cells').close();sel=old=null;endTurn();draw();ai()};
-async function ai(){const g=gen;if(busyAI||S.over||!(S.t%2))return;busyAI=true;const wait=ms=>new Promise(r=>setTimeout(r,ms));draw();await wait(700);
-  for(let n=0;n<60&&g===gen&&!S.over;n++){const p=aiStep();if(!p)break;flash=p;draw();await wait(650);while(scene&&g===gen)await wait(120)}
+async function ai(){const g=gen;if(busyAI||S.over||!(S.t%2))return;busyAI=true;const wait=ms=>new Promise(r=>setTimeout(r,ms)),still=async()=>{let w=false;while((scene||roaming())&&g===gen){w=true;await wait(60)}if(w)await wait(220)};draw();await wait(700);await still();
+  for(let n=0;n<60&&g===gen&&!S.over;n++){const p=aiStep();if(!p)break;flash=p;draw();await wait(650);await still()}
   if(g!==gen)return;flash=null;busyAI=false;if(!S.over)endTurn();left=T.turn;draw()}
 
 // deck builder
@@ -5628,10 +5700,10 @@ const level=v=>{easy=v;$('de').setAttribute('aria-pressed',v);$('dn').setAttribu
 $('ed').onclick=()=>{const c=$('cards');c.hidden=!c.hidden;$('ed').setAttribute('aria-expanded',!c.hidden)};
 $('cards').onclick=e=>{const b=e.target.closest('[data-n]');if(b){deck[b.dataset.n]=(deck[b.dataset.n]||0)+ +b.dataset.d;builder()}};
 // About 30 pictures a second. A slow device drops to a coarser picture, then stops the idle movement and only redraws on changes.
-if(live3){let last=0,n=0,sum=0;const loop=t=>{requestAnimationFrame(loop);if(!started||document.hidden){last=0;return}if(t-last<30)return;const gap=t-last;if(last&&gap<2000&&slow<2){sum+=gap;if(++n===25){if(sum/n>75){slow++;fit()}n=sum=0}}last=t;if(swing)return;if(slow<2)frame(t/1000,calm.matches);else if(fresh3){fresh3=0;frame(0,true)}};requestAnimationFrame(loop)}
+if(live3){let last=0,n=0,sum=0;const loop=t=>{requestAnimationFrame(loop);if(!started||document.hidden){last=0;return}if(t-last<30)return;const gap=t-last;if(last&&gap<2000&&slow<2){sum+=gap;if(++n===25){if(sum/n>75){slow++;if(slow>1){endShow();TOWN.settle();fresh3=1}fit();follow()}n=sum=0}}last=t;if(swing)return;if(slow<2){pan();frame(t/1000,calm.matches);follow()}else if(fresh3){fresh3=0;frame(0,true);follow()}};requestAnimationFrame(loop)}
 document.fonts?.load('700 54px "Barlow Condensed"').then(()=>{reletter();if(live3)frame(0,true)}).catch(()=>{});
 fit();const ro=new ResizeObserver(fit);ro.observe($('view'));
-const setup=()=>{turnTo(0,true);started=false;gen++;busyAI=false;flash=sel=old=null;clearTimeout(scene?.t);scene=null;locked=null;unpoint();$('duel').hidden=true;newGame(deck,PRE.money);builder();draw();$('start').showModal()};
+const setup=()=>{endShow();met.clear();turnTo(0,true);started=false;gen++;busyAI=false;flash=sel=old=null;clearTimeout(scene?.t);scene=null;locked=null;unpoint();$('duel').hidden=true;newGame(deck,PRE.money);builder();draw();$('start').showModal()};
 $('start').oncancel=$('over').oncancel=e=>e.preventDefault();
 $('play').onclick=()=>{try{localStorage.setItem('streets-deck12',JSON.stringify(deck))}catch{}try{localStorage.setItem('streets-easy',easy?'1':'0')}catch{}$('start').close();newGame(deck,same('money')?PRE.muscle:PRE.money,easy);left=T.turn;started=true;draw()};
 $('again').onclick=()=>{$('over').close();setup()};
@@ -5649,6 +5721,8 @@ new ResizeObserver(()=>$('app').style.setProperty('--lead',Math.max($('boss').ge
 if(APP.timed!=null)$('timed').checked=APP.timed;
 // A kept match needs a way out.
 const b=document.createElement('button');b.id='newm';b.textContent='New match';let t;b.onclick=()=>{if(t)return APP.quit();b.textContent='Tap again to quit this match';t=setTimeout(()=>{t=0;b.textContent='New match'},5000)};$('hist').append(b);
+// A kept match skips the start window, so the sound switch is here too.
+const l=$('loud');if(l){const q=document.createElement('button'),show=()=>q.textContent=l.checked?'Sound on':'Sound off';q.id='snd';q.onclick=()=>{l.click();show()};l.addEventListener('change',show);show();$('hist').append(q)}
 const app=navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
 if(!app&&/iPhone|iPad|iPod/.test(navigator.userAgent)){const p=document.createElement('p');p.id='a2hs';p.innerHTML='<b>To play fullscreen:</b> tap Share, then Add to Home Screen, and open The Streets from its icon.';$('play').parentNode.before(p);$('start').scrollTop=9999}
 // Keep the screen on while the game is open.
