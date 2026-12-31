@@ -50,7 +50,7 @@ h2,h3,p{margin:0}h3{font-size:19px;font-weight:700;line-height:1.1}
 #stage{position:absolute;inset:0;overflow:hidden}
 #view{position:relative;width:100%;height:100%;overflow:hidden}#gl{position:absolute;inset:0;width:100%;height:100%;display:block}#haze{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,#0000 52%,#07070ab8 100%)}#no3d{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 30%}#no3d[hidden]{display:none}
 #map{position:relative;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
-.turning #cam{opacity:0}.turning #map{pointer-events:none}#cam{transition:opacity .12s}#stage{touch-action:pan-x pan-y}
+.turning #cam{opacity:0}.turning #map{pointer-events:none}#cam{transition:opacity .12s}#app{touch-action:none}#side,#log,dialog,dialog *{touch-action:pan-y}.panning,.panning *{cursor:grabbing!important}
 #map text{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700}
 .hit,.spot{cursor:pointer}.hit:focus-visible{outline:none}.hit:focus-visible .ring{stroke:#fff;stroke-width:5}
 .fx{animation:up 1.1s ease-out forwards}@keyframes up{to{transform:translateY(-34px);opacity:0}}
@@ -74,16 +74,15 @@ h2,h3,p{margin:0}h3{font-size:19px;font-weight:700;line-height:1.1}
 #deal{display:flex;gap:6px}#deal #undo{flex:1}#bail{flex:none;padding:4px 9px;font-size:15px;border-color:#5f7fae}#bail:disabled{border-color:#3f4650}#bail i{font-style:normal;background:#5f8fd8;color:#0d1420;border-radius:9px;padding:0 6px;margin-left:5px}#cells{max-width:560px}#jail em{font-style:normal;color:#ffd34d;white-space:nowrap}
 #acts{position:absolute;right:14px;bottom:14px;width:204px;display:grid;gap:8px;z-index:3}
 /* hand */
-#tray{display:contents}#hand{position:absolute;left:186px;right:344px;bottom:12px;height:180px;display:flex;justify-content:center;align-items:flex-end;padding:0 10px 0 36px;pointer-events:none}
-.card{--m:calc(var(--i) - (var(--n) - 1)/2);flex:0 1 128px;width:128px;overflow:visible;min-width:0;height:176px;padding:0;border:0;background:none;position:relative;pointer-events:auto;transform:translateY(calc(var(--m)*var(--m)*.7px)) rotate(calc(var(--m)*1.6deg));transform-origin:50% 130%;transition:transform .15s}
+#tray{display:contents}#hand{position:absolute;left:186px;right:344px;bottom:14px;height:142px;display:flex;justify-content:center;align-items:flex-end;padding:0 10px 0 36px;pointer-events:none}
+.card{--m:calc(var(--i) - (var(--n) - 1)/2);flex:0 1 103px;width:103px;overflow:visible;min-width:0;height:142px;padding:0;border:0;background:none;position:relative;pointer-events:auto;transition:transform .15s}
 .card{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.card img{pointer-events:none}
-.card>span{position:absolute;left:50%;margin-left:-60px;top:0;width:120px;height:172px;border:3px solid #cfc4ad;border-radius:7px;background:var(--k2);box-shadow:0 0 0 2px #0003,0 4px 10px #0004;padding:4px 5px;display:flex;flex-direction:column;text-align:left;color:#fff}
-.card strong{font-size:17px;letter-spacing:0;line-height:1.1;font-weight:800;text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 2px #0007}
-.card .c{display:flex;align-items:center;gap:2px;font-size:17px;font-weight:800;line-height:1;margin:1px 0 3px}.card .c b{margin-right:3px}.card .c i{width:8px;height:8px;border-radius:50%;background:#ffd34d;border:1px solid #7b4b08}
-.card img{width:100%;flex:1;min-height:0;object-fit:cover;object-position:50% 20%;border-radius:3px;display:block}
-.card img{outline:1px solid #0009;outline-offset:-1px}.card small{background:#ddd2bb;color:#1a1613;font-size:15px;font-weight:700;line-height:1.15;border-radius:3px;margin-top:4px;padding:2px 5px;text-align:center}
-.card:disabled{opacity:1}.card:disabled>span{filter:brightness(.55) saturate(.7);box-shadow:none;border-color:#59697a}
-.card:hover:not(:disabled),.card.on{transform:translateY(-12px) scale(1.04);z-index:5}.card.on>span{border-color:#fff;box-shadow:0 0 0 3px var(--cy),0 0 26px var(--cy)}
+.card>span,#plug>span{position:absolute;left:50%;margin-left:-50px;top:0;width:100px;height:142px;border:1.5px solid #000;border-radius:5px;background:var(--k2);box-shadow:0 3px 8px #0008;overflow:hidden;display:block;text-align:left;color:#fff}
+.card img,#plug img{position:absolute;left:0;top:0;width:100%;height:calc(100% - 35px);object-fit:cover;object-position:50% 18%;display:block}
+.card .c{position:absolute;left:4px;top:4px;min-width:25px;height:25px;padding:0 4px;border-radius:13px;background:#ffd34d;border:1.5px solid #000;color:#17120a;font-size:17px;font-weight:800;line-height:22px;text-align:center}.card .c.less{background:#8dff9a}
+.nm{position:absolute;left:0;right:0;bottom:0;height:36px;padding:2px 5px 0;background:var(--k2);border-top:1.5px solid #000}.nm strong,.nm small{display:block;white-space:nowrap}.nm strong{font-size:15px;line-height:16px;font-weight:800;text-transform:uppercase}.nm small{font-size:14px;line-height:15px;font-weight:600;color:#f3e6cd}
+.card:disabled{opacity:1}.card:disabled>span{filter:brightness(.55) saturate(.7);box-shadow:none}
+.card:hover:not(:disabled),.card.on{transform:translateY(-12px) scale(1.04);z-index:5}.card.on>span{box-shadow:0 0 0 2px var(--cy),0 0 22px var(--cy)}
 /* shootout scene */
 #duel{position:absolute;left:50%;top:46%;width:min(660px,94%);height:min(300px,62%);transform:translate(-50%,-50%);z-index:8;display:flex;border:3px solid #cfc4ad;border-radius:8px;overflow:hidden;background:#121317;box-shadow:0 10px 50px #000c;cursor:pointer}#duel[hidden]{display:none}
 .du{flex:1;position:relative;overflow:hidden;background:linear-gradient(#0000 62%,#1c1a1c 62%),radial-gradient(circle at 40% 45%,#8f2c26,#2a0e12)}#du1{background:linear-gradient(#0000 62%,#1c1a1c 62%),radial-gradient(circle at 60% 45%,#a5782a,#2c1e0b);border-left:4px solid #cfc4ad}
@@ -98,10 +97,9 @@ h2,h3,p{margin:0}h3{font-size:19px;font-weight:700;line-height:1.1}
 #stock,.goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:9px;margin:12px 0}#stock button,.goods button{display:grid;grid-template-columns:62px 1fr;gap:1px 9px;align-items:center;text-align:left;padding:6px;font-size:16px;line-height:1.15}#stock img,.goods img{width:62px;height:54px;object-fit:cover;border-radius:3px;grid-row:1/3}#stock b,.goods b{display:flex;justify-content:space-between;gap:6px}#stock i{font-style:normal;color:#ffd34d;white-space:nowrap}#stock small,.goods small{font-size:14px;font-weight:500;color:var(--dim)}#stock button:disabled img,.goods button:disabled img{filter:brightness(.5)}
 #stock i.poor{color:#ff8d84}
 /* The Plug, beside the hand */
-#plugbox{position:absolute;right:232px;bottom:14px;width:112px;z-index:6}
-#plug{display:block;width:112px;height:172px;padding:0;border:3px solid #9a7bd0;border-radius:7px;background:#2c2140;box-shadow:0 4px 10px #0006}#plug span{display:flex;flex-direction:column;height:100%;padding:4px 5px}#plug strong{font-size:17px;line-height:1.1;text-transform:uppercase;text-align:left;padding-bottom:4px}#plug img{width:100%;flex:1;min-height:0;object-fit:cover;object-position:50% 20%;border-radius:3px}#plug small{background:#ddd2bb;color:#1a1613;font-size:15px;line-height:1.15;border-radius:3px;margin-top:4px;padding:2px}
-#plug:hover,.open #plug,.on #plug{border-color:#d9c4ff;box-shadow:0 0 18px #9a7bd0aa}
-#shop{position:absolute;right:0;bottom:100%;width:640px;max-width:calc(100vw - 246px);padding:10px 12px 12px;background:var(--pan);border:2px solid #9a7bd0;border-radius:8px;box-shadow:0 10px 40px #000a;opacity:0;visibility:hidden;pointer-events:none;transform:scale(.6);transform-origin:calc(100% - 56px) 100%;transition:transform .16s ease-out,opacity .12s,visibility .16s}
+#plugbox{position:absolute;right:232px;bottom:14px;width:100px;z-index:6}
+#plug{--k2:#3a2b56;display:block;position:relative;width:100px;height:142px;padding:0;border:0;background:none}#plug:hover>span,.open #plug>span,.on #plug>span{box-shadow:0 0 0 2px #b79cf0,0 0 18px #9a7bd0aa}
+#shop{position:absolute;right:0;bottom:100%;width:640px;max-width:calc(100vw - 246px);padding:10px 12px 12px;background:var(--pan);border:2px solid #9a7bd0;border-radius:8px;box-shadow:0 10px 40px #000a;opacity:0;visibility:hidden;pointer-events:none;transform:scale(.6);transform-origin:calc(100% - 50px) 100%;transition:transform .16s ease-out,opacity .12s,visibility .16s}
 .open #shop{opacity:1;visibility:visible;pointer-events:auto;transform:none}#shop p{color:var(--dim);font-size:16px}#shop #stock{grid-template-columns:repeat(3,1fr);gap:7px;margin:7px 0 0}#stock button:last-child{grid-column:1/-1}#stock button{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#stock button:disabled{cursor:default}#stock img{pointer-events:none}#stock button:hover:not(:disabled){border-color:#d9c4ff;background:#352b47}
 #held{position:fixed;z-index:20;pointer-events:none;translate:-50% -50%;width:70px;height:60px;border:2px solid #d9c4ff;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px #000b;opacity:.92}#held[hidden]{display:none}#held.up{opacity:0}#hand .gone{opacity:.3}#held img{display:block;width:100%;height:100%;object-fit:cover}
 .hit.over .ring{stroke:#fff;stroke-width:5;fill:#ffffff40}
@@ -116,45 +114,36 @@ dialog h2{font:400 46px/1 'Pirata One','Old English Text MT',serif;margin-bottom
 #cards div{display:flex;align-items:center;gap:6px}#cards span{flex:1}#cards button{width:44px;padding:0}#cards b{width:16px;text-align:center}
 [aria-pressed=true]{background:var(--ink);color:#17181d}
 /* phone held sideways, or a short window */
-@media(max-height:619px) and (min-width:641px),(max-width:959px) and (min-width:641px){
+@media(max-height:619px),(max-width:959px){
 #rnd{font-size:15px;padding:2px 7px;gap:4px}#rnd small{font-size:11px;letter-spacing:-.1px}.eco{font-size:13px;padding:0 6px 2px}.eco b{font-size:15px}.eco small{display:inline;margin-left:2px;font-size:11.5px}.pt{display:none}
 .pic,.plate{display:none}#hist{left:8px;top:6px;font-size:13px}#hist summary{padding:11px 10px}#log{width:170px;max-height:150px}#deal{gap:4px}#acts #bail{font-size:13px;padding:3px 6px}#acts #undo{font-size:13px}.lead{width:150px}#boss{left:8px;bottom:8px;width:118px}#jefe{top:6px;right:8px}#jefe .abil{display:none}.pips{border-top:2px solid var(--e)}
 #side{top:54px;bottom:auto;right:8px;width:150px;font-size:13px;line-height:1.2;max-height:calc(100% - 200px);overflow:auto}#side .box{padding:6px 8px}h3{font-size:15px}.abil{font-size:13px;padding:3px 7px}.lite{width:12px;height:12px}#acts button{font-size:15px;padding:4px}
 #acts{right:8px;bottom:8px;width:150px;gap:5px}
-#plugbox{right:166px;bottom:6px;width:62px}#plug{width:62px;height:84px;border-width:2px}#plug span{padding:3px}#plug strong{font-size:12px;text-align:center}#plug small{display:none}#shop{width:556px;max-width:calc(100vw - 180px);padding:7px}#shop p{display:none}#shop #stock{margin:0;gap:4px}#shop #stock button{font-size:13px;grid-template-columns:36px 1fr;padding:3px 5px;gap:0 6px;line-height:1.1;min-height:60px;align-content:center}#stock img{width:36px;height:40px}#stock small{font-size:12px;line-height:1.05}
-#hand{left:132px;right:232px;height:112px;padding:0 12px;bottom:-22px}.card{height:112px;flex-basis:84px}.card>span{width:82px;margin-left:-41px;height:116px;padding:3px}.card strong{font-size:11.5px;letter-spacing:-.2px}.card .c{font-size:13px}.card .c i{width:5px;height:5px}.card small{font-size:12px;padding:0 2px;margin-top:2px}}
-/* phone held upright */
-@media(max-width:640px){body{overflow:auto}
-#app{overflow:visible;display:flex;flex-direction:column;gap:8px;height:auto;padding-bottom:12px}
-#stage,.lead,#hist,#side,#acts,#hand{position:static;width:auto;translate:0;max-height:none}
-#stage{order:1;height:480px;overflow-x:auto}#view{width:900px}
-.pic{display:none}.lead{margin:0 10px}.plate{margin:0;font-size:21px}#boss{order:1}#jefe{order:0;margin-top:8px}#jefe .abil{display:none}.eco{display:flex;gap:8px;align-items:baseline}#rnd{grid-column:1/-1}
-#side{order:2;margin:0 10px}#acts{order:3;margin:0 10px;grid-template-columns:1fr 1fr}#tray{order:2;display:flex;align-items:flex-end;gap:8px;position:relative;padding-right:10px}#plugbox{position:static;flex:none;width:88px;padding-bottom:6px}#plug{width:88px;height:172px}#plug strong{font-size:15px}#shop{left:10px;right:10px;width:auto;max-width:none;bottom:calc(100% - 22px);transform-origin:90% 100%}#shop #stock{grid-template-columns:1fr 1fr;gap:5px}#stock button:last-child{grid-column:auto}#shop #stock button{font-size:14px;grid-template-columns:40px 1fr;padding:4px 6px;line-height:1.1}#stock img{width:40px;height:44px}#stock small{font-size:13px;line-height:1.1}
-#hand{flex:1;overflow-x:auto;justify-content:flex-start;padding:26px 12px 6px;height:auto;pointer-events:auto;gap:6px}.card{flex:0 0 122px;transform:none;touch-action:pan-x}.du .pl{height:auto;width:150%}.card:hover:not(:disabled),.card.on{transform:translateY(-12px)}
-#hist{order:5;margin:0 10px}#log{width:auto;max-height:200px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.du *{animation:none!important}.siren *,.feds.bad{animation:none}.fx,.bang,.neon,.rb{animation:none}.steam{display:none}.hop,.shot *{animation:none}}
-.card .c .less{color:#8dff9a}
+#plugbox{right:166px;bottom:6px;width:66px}#plug{width:66px;height:92px}#shop{width:556px;max-width:calc(100vw - 180px);padding:7px}#shop p{display:none}#shop #stock{margin:0;gap:4px}#shop #stock button{font-size:13px;grid-template-columns:36px 1fr;padding:3px 5px;gap:0 6px;line-height:1.1;min-height:60px;align-content:center}#stock img{width:36px;height:40px}#stock small{font-size:12px;line-height:1.05}
+#hand{left:132px;right:238px;height:92px;padding:0 4px 0 8px;bottom:6px}.card{height:92px;flex-basis:68px;width:68px}.card>span,#plug>span{width:66px;margin-left:-33px;height:92px;border-radius:4px}.card img,#plug img{height:calc(100% - 26px)}.card .c{left:3px;top:3px;min-width:19px;height:19px;padding:0 3px;font-size:13px;line-height:16px}.nm{height:27px;padding:1px 3px 0}.nm strong{font-size:11.5px;line-height:12.5px;letter-spacing:-.2px}.nm small{font-size:11px;line-height:12px;letter-spacing:-.1px}}
+/* a phone held upright: ask to turn it, and pause */
+#turn{display:none}@media(max-width:640px) and (orientation:portrait){#app>*{visibility:hidden}dialog[open],dialog::backdrop{display:none}#turn{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:var(--bg);font-size:19px}#turn b{font:400 40px/1 'Pirata One','Old English Text MT',serif;color:#e6d5b0}#turn p{max-width:280px;color:var(--dim)}#turn svg{animation:tilt 2.4s ease-in-out infinite}}
+@keyframes tilt{0%,25%{rotate:0deg}60%,100%{rotate:-90deg}}
+@media (prefers-reduced-motion:reduce){#turn svg{animation:none!important;rotate:-90deg}*,*::before,*::after{transition:none!important}.du *{animation:none!important}.siren *,.feds.bad{animation:none}.fx,.bang,.neon,.rb{animation:none}.steam{display:none}.hop,.shot *{animation:none}}
 .jplay.fed{border-color:#6f9bff;background:#101a33f5;width:min(380px,calc(100vw - 24px))}.jplay.fed.alarm{border-color:#ff5a5a}.jplay.fed.ok{border-color:#6fd394}.jplay .badge{width:58px;height:58px;grid-row:1/3}
 .jplay{position:absolute;left:50%;top:calc(64px + var(--n,0)*88px);transform:translateX(-50%);z-index:6;width:min(330px,calc(100vw - 24px));display:grid;grid-template-columns:64px 1fr;gap:0 10px;align-items:center;padding:8px 10px;background:#101116f2;border:2px solid #e8b844;border-radius:8px;color:#fff;pointer-events:none;animation:jp 3.2s both}
 .jplay img{width:64px;grid-row:1/3;border-radius:5px}.jplay b{font-size:17px;align-self:end}.jplay small{font-size:13.500px;line-height:1.2;color:#cfc6b6;align-self:start}
 @keyframes jp{0%{opacity:0;transform:translate(-50%,-14px)}8%,86%{opacity:1;transform:translate(-50%,0)}to{opacity:0}}
-@media(max-height:619px) and (min-width:641px),(max-width:959px) and (min-width:641px){.jplay{top:calc(6px + var(--n,0)*62px)}.jplay.fed{width:310px;padding:4px 8px;grid-template-columns:40px 1fr}.jplay .badge{width:40px;height:40px}.jplay.fed b{font-size:14px}.jplay.fed small{font-size:12px}#f1{font-size:12px;white-space:nowrap;padding:3px 5px}#app:has(#f1:not([hidden])) #side{top:78px;max-height:calc(100% - 224px)}}
+@media(max-height:619px),(max-width:959px){.jplay{top:calc(6px + var(--n,0)*62px)}.jplay.fed{width:310px;padding:4px 8px;grid-template-columns:40px 1fr}.jplay .badge{width:40px;height:40px}.jplay.fed b{font-size:14px}.jplay.fed small{font-size:12px}#f1{font-size:12px;white-space:nowrap;padding:3px 5px}#app:has(#f1:not([hidden])) #side{top:78px;max-height:calc(100% - 224px)}}
 #info .now{background:#a3242f;border-color:#ff6a6a;color:#fff}#f0{cursor:pointer}
-@media(max-height:619px) and (min-width:641px),(max-width:959px) and (min-width:641px){#app:has(#h1 .rap) #side{top:72px;max-height:calc(100% - 218px)}#app:has(#h1 .rap):has(#f1:not([hidden])) #side{top:96px;max-height:calc(100% - 242px)}}
+@media(max-height:619px),(max-width:959px){#app:has(#h1 .rap) #side{top:72px;max-height:calc(100% - 218px)}#app:has(#h1 .rap):has(#f1:not([hidden])) #side{top:96px;max-height:calc(100% - 242px)}}
 .rap{font-size:12.5px;line-height:1.15;color:#c9c2b4;font-weight:500}
 /* ---- phone app: fill the whole screen and stay clear of the notch, the rounded corners and the home bar */
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:#0000;touch-action:manipulation}
+body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:#0000;touch-action:pan-y}
 @media(display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh}}
 dialog{max-height:calc(100% - 20px - var(--st) - var(--sb));max-width:min(720px,calc(100% - 24px - var(--sl) - var(--sr)));overscroll-behavior:contain}
 #snd{margin:0 12px 10px 0}#newm{margin:0 8px 10px 12px}#newm,#snd{font-size:15px;padding:4px 10px}
 #a2hs{margin:12px 0 0;padding:8px 12px;border:2px solid var(--gold);border-radius:6px;font-size:17px}
-/* El Jefe's one-time card notice: under the two leader panels upright, at the very top sideways */
-.jplay{top:calc(var(--lead,84px) + 6px + var(--n,0)*88px)}
-@media(max-width:640px){.feds{font-size:13px;padding:2px 6px}.eco:has(.rap){flex-wrap:wrap;gap:0 8px}.eco .rap{flex-basis:100%}}
-/* held sideways */
-@media(max-height:619px) and (min-width:641px){
+/* the game is only played sideways; upright it asks to be turned */
+#turn #a2hs{max-width:300px}#turn #a2hs b{font:inherit;font-weight:700;color:#fff}
+@media(max-height:619px),(max-width:959px){
 #hist{left:max(8px,calc(var(--sl)*.55))}#boss{left:max(8px,calc(var(--sl)*.55));bottom:max(8px,calc(var(--sb)*.7))}
 #jefe,#side,#acts{right:max(8px,calc(var(--sr) - 8px))}#acts{bottom:max(8px,calc(var(--sb)*.7))}
 #hist[open]{left:max(8px,calc(var(--sl) - 6px))}
@@ -162,33 +151,13 @@ dialog{max-height:calc(100% - 20px - var(--st) - var(--sb));max-width:min(720px,
 /* buttons in the panel come right after its title, or they would need scrolling to */
 #info:has(.row){display:flex;flex-direction:column;padding:5px 7px}#info:has(.row)>*{order:2}#info:has(.row)>h3{order:0}#info>.row{order:1;gap:4px;margin-top:4px}#info .row button{flex:1 1 40%;font-size:13px;line-height:1.05;padding:2px 4px;min-height:42px}#info .row [data-walk]{order:-1;flex-basis:100%}
 .jplay{top:calc(max(8px,var(--st)) + var(--n,0)*62px)}#boss .feds{font-size:12px;padding:3px 5px}#app:has(#f0:not([hidden]),#h0 .rap) #boss{left:max(8px,calc(var(--sl) - 8px))}
-#hand{left:calc(134px + max(8px,calc(var(--sl)*.55)));right:calc(224px + max(8px,calc(var(--sr) - 8px)))}
+#hand{left:calc(124px + max(8px,calc(var(--sl)*.55)));right:calc(230px + max(8px,calc(var(--sr) - 8px)));bottom:max(6px,calc(var(--sb)*.7))}#app:has(#f0:not([hidden]),#h0 .rap) #hand{left:calc(124px + max(8px,calc(var(--sl) - 8px)))}
 #plugbox{right:calc(158px + max(8px,calc(var(--sr) - 8px)));bottom:max(6px,calc(var(--sb)*.7))}
 #shop{max-width:calc(100vw - 172px - max(8px,var(--sr)) - max(8px,var(--sl)))}
 }
-@media(max-height:385px) and (min-width:641px){#shop #stock button{min-height:0;padding:2px 5px}#shop #stock{gap:3px}#shop{padding:5px;max-height:calc(100vh - 96px);overflow:auto}#stock small{font-size:11.5px}}
-/* held upright: everything on one screen, only the map and the cards slide sideways */
-@media(max-width:640px){
-body{overflow:hidden}
-#app{display:grid;grid-template:auto minmax(0,1fr) auto auto auto/1fr 1fr;gap:6px 8px;height:100%;padding:calc(6px + var(--st)) 0 max(8px,calc(var(--sb) - 6px));overflow:hidden}
-#stage{grid-area:2/1/3/3;height:auto;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;scrollbar-width:none}
-#view{width:auto;height:100%;aspect-ratio:1120/660;min-width:100%}
-#boss,#jefe{margin:0}#boss{grid-area:1/1;padding-left:8px}#jefe{grid-area:1/2;padding-right:8px}
-.plate{font-size:18px}.pips{padding:1px 6px}.eco{font-size:14px;padding:0 6px 1px}.eco b{font-size:17px}
-#hist{position:absolute;grid-area:2/1/3/3;left:8px;top:8px;margin:0;z-index:3}#hist summary{padding:12px}#log{width:210px;max-height:170px}
-#side{grid-area:3/1/4/3;margin:0 8px;height:92px;overflow:auto;overscroll-behavior:contain}#info{min-height:100%;padding:6px 10px;font-size:16px;line-height:1.2}#info p{margin-top:2px}
-/* a panel with buttons grows up over the map, so the map itself keeps its size */
-#side:has(.row){height:212px;margin-top:-120px;z-index:4}
-#tray{grid-area:4/1/5/3;padding-right:8px;min-width:0}
-#hand{padding:14px 8px 4px;gap:5px;overscroll-behavior:contain;scrollbar-width:none}
-.card{flex-basis:98px;height:140px}.card>span{width:96px;margin-left:-48px;height:138px;padding:3px 4px}.card strong{font-size:14px;letter-spacing:-.2px}.card .c{font-size:14px;margin:0 0 2px}.card .c i{width:6px;height:6px}.card .c{gap:1px}.card small{font-size:13px;margin-top:3px;padding:1px 3px}
-#plugbox{width:78px;padding-bottom:4px}#plug{width:78px;height:138px}#plug strong{font-size:14px}#plug small{font-size:13px}
-#shop{left:8px;right:8px;bottom:calc(100% - 10px)}
-#acts{grid-area:5/1/6/3;margin:0 8px;grid-template-columns:1.05fr 1.15fr 1.1fr;gap:6px}#acts button{padding:4px 6px;font-size:15px;line-height:1.1}
-#rnd{padding:2px 9px;font-size:17px}#power{order:1;margin:0}#deal{order:2;gap:6px}#end{order:3}
-}
-@media(max-width:640px) and (max-height:750px){#side{height:66px}#side:has(.row){height:196px;margin-top:-130px}.card{height:118px}.card>span{height:116px}#plug{height:116px}}
-</style></head><body><div id="app">
+@media(max-width:740px){#hand{padding:0 12px 0 20px}}
+@media(max-height:385px){#shop #stock button{min-height:0;padding:2px 5px}#shop #stock{gap:3px}#shop{padding:5px;max-height:calc(100vh - 96px);overflow:auto}#stock small{font-size:11.5px}}
+</style></head><body><div id="turn"><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><rect x="24" y="6" width="36" height="72" rx="7" fill="#1c1c21" stroke="#e6d5b0" stroke-width="3"/><path d="M36 70h12" stroke="#e6d5b0" stroke-width="3" stroke-linecap="round"/></svg><b>Turn your phone sideways</b><p>The Streets is played sideways. If nothing happens, turn off your phone's rotation lock.</p></div><div id="app">
 <main id="stage"><div id="view"><canvas id="gl"></canvas><div id="haze"></div><p id="no3d" hidden>This map needs 3D graphics, which are turned off in this browser. You can still play by tapping the tiles.</p><svg id="map" role="group" aria-label="City map"><g id="cam"><g id="things"></g><g id="tips"></g><g id="aim" pointer-events="none"></g><g id="fx" pointer-events="none"></g><g id="names" pointer-events="none"></g></g></svg></div></main>
 <section class="lead" id="boss" aria-label="Gotti" style="--e:#d8353a;--p:#ff4a45;--gl:#ff2f3a66"><div class="pic" id="p0"></div><div class="plate">Gotti</div><div class="pips" id="hp0" role="img"></div><div class="eco" id="h0"></div><div class="feds" id="f0" role="status" hidden></div><button class="abil" id="power"></button></section>
 <section class="lead" id="jefe" aria-label="Hector" style="--e:#c9962a;--p:#ffcf4a;--gl:#ffc83a55"><div class="pic" id="p1"></div><div class="plate">Hector</div><div class="pips" id="hp1" role="img"></div><div class="eco" id="h1"></div><div class="feds" id="f1" role="status" hidden></div><div class="abil" id="buy"></div></section>
@@ -198,7 +167,7 @@ body{overflow:hidden}
 <div id="tray"><section id="hand" aria-label="Your hand"></section><div id="plugbox"><button id="plug" aria-expanded="false" aria-controls="shop" aria-label="Dada: guns, gear and cars"></button><div id="shop"><p>Drag an item onto a unit or tile.</p><div id="stock"></div></div></div></div><div id="held" hidden></div><div id="duel" hidden></div></div>
 <dialog id="start"><h2>Run the red crew</h2>
 <p>Drop Hector from <span id="ch0"></span> health, or leave him with no credits.</p>
-<ul><li>Take businesses. Each pays 2 credits a turn, lets you deploy on the tiles around it and has its own perk. Tap one to see it.</li><li>Dealer, Trapper and Lex work inside your businesses, two in each. Spice earns the most, but only at the strip club. Taking a business with people inside starts a shootout, then everyone inside goes to jail.</li><li>Up to 6 units fight on the street. They move and hit in straight lines, never diagonally.</li><li>Guns, gear and cars come only from Dada, next to your cards. Drag an item onto a unit. Each unit holds one gun and one piece of gear, and keeps both if you bail it out of jail.</li><li>Bbaby has no gun. She distracts an enemy next to her, so he can't attack on his next turn, and takes 2 credits. Protect her.</li><li>Dada also upgrades guns for 4 credits.</li><li>One-time cards turn a fight. A Snitch adds heat to an enemy, a Rapper bails out 3 of your people, and Get Back makes units next to each other stronger until your next turn. Each is gone once you play it.</li><li>A Trackhawk seats two. Drive it along the streets and the back alley, or do a drive-by: each rider shoots and nobody shoots back. Its back is the weak spot: hits from right behind do double damage, so mind where you park.</li><li>Every attack adds heat. At 5, a unit goes to jail when your turn ends.</li><li>Staying cool pays. A unit at 0 heat, marked +1, does 1 more damage on its next attack.</li><li>Bail brings a unit back with its gun and gear, at 2 heat, and it can act right away.</li><li>A commander can lose at most 5 health in one turn, and every hit on him steals 3 credits.</li><li>The feds come for hot crews. End your turn with 3 units at 3 heat or more and they start watching you, or 2 if you hold more businesses than Hector. Still too hot a turn later, and they jail all of those units and you pay 2 credits for each. Units cool off by not attacking, and faster in cover.</li><li>Don't sit on the strip club. It gains 1 heat each turn you hold it. At 5, walk away before your turn ends, or the police bust it: everyone inside goes to jail and you pay 6 credits. Tap the club to take workers out or walk away. It cools by 1 each turn you stay out.</li><li>Rob the register. Every business fills with cash while one crew holds it, and whoever takes it grabs that cash. The crew with more businesses fills up four times as fast, and the strip club fills twice as fast, up to 15.</li><li>Twist two fingers on the map to turn your view. On a keyboard, press Q or E.</li><li>Granny and the Religious OG sometimes walk by. Shooting near her adds 2 heat, and nobody can shoot near him.</li><li>From 11:00 on the match clock, both crews pay legal fees that climb every minute. Each time the police arrest one of yours, every bill goes up by 3 credits.</li></ul>
+<ul><li>Take businesses. Each pays 2 credits a turn, lets you deploy on the tiles around it and has its own perk. Tap one to see it.</li><li>Dealer, Trapper and Lex work inside your businesses, two in each. Spice earns the most, but only at the strip club. Taking a business with people inside starts a shootout, then everyone inside goes to jail.</li><li>Up to 6 units fight on the street. They move and hit in straight lines, never diagonally.</li><li>Guns, gear and cars come only from Dada, next to your cards. Drag an item onto a unit. Each unit holds one gun and one piece of gear, and keeps both if you bail it out of jail.</li><li>Bbaby has no gun. She distracts an enemy next to her, so he can't attack on his next turn, and takes 2 credits. Protect her.</li><li>Dada also upgrades guns for 4 credits.</li><li>One-time cards turn a fight. A Snitch adds heat to an enemy, a Rapper bails out 3 of your people, and Get Back makes units next to each other stronger until your next turn. Each is gone once you play it.</li><li>A Trackhawk seats two. Drive it along the streets and the back alley, or do a drive-by: each rider shoots and nobody shoots back. Its back is the weak spot: hits from right behind do double damage, so mind where you park.</li><li>Every attack adds heat. At 5, a unit goes to jail when your turn ends.</li><li>Staying cool pays. A unit at 0 heat, marked +1, does 1 more damage on its next attack.</li><li>Bail brings a unit back with its gun and gear, at 2 heat, and it can act right away.</li><li>A commander can lose at most 5 health in one turn, and every hit on him steals 3 credits.</li><li>The feds come for hot crews. End your turn with 3 units at 3 heat or more and they start watching you, or 2 if you hold more businesses than Hector. Still too hot a turn later, and they jail all of those units and you pay 2 credits for each. Units cool off by not attacking, and faster in cover.</li><li>Don't sit on the strip club. It gains 1 heat each turn you hold it. At 5, walk away before your turn ends, or the police bust it: everyone inside goes to jail and you pay 6 credits. Tap the club to take workers out or walk away. It cools by 1 each turn you stay out.</li><li>Rob the register. Every business fills with cash while one crew holds it, and whoever takes it grabs that cash. The crew with more businesses fills up four times as fast, and the strip club fills twice as fast, up to 15.</li><li>Zoom with the mouse wheel or by pinching. Move the map by holding the middle mouse button or sliding two fingers. Twist two fingers to turn it, or press Q or E.</li><li>Granny and the Religious OG sometimes walk by. Shooting near her adds 2 heat, and nobody can shoot near him.</li><li>From 11:00 on the match clock, both crews pay legal fees that climb every minute. Each time the police arrest one of yours, every bill goes up by 3 credits.</li></ul>
 <div class="row"><button id="pm">Muscle deck</button><button id="pe">Money deck</button><button id="ed" aria-expanded="false">Edit cards</button><span id="cnt"></span></div>
 <div id="cards" hidden></div><div class="row" role="group" aria-label="Difficulty" style="margin-top:10px"><button id="de">Easy</button><button id="dn">Normal</button><span id="dt"></span></div><div class="row" style="margin-top:14px"><button class="go" id="play">Start match</button><label class="row"><input type="checkbox" id="timed" checked> 60-second turns</label><label class="row"><input type="checkbox" id="loud" checked> Sound</label></div></dialog>
 <dialog id="cells"><h2>In jail</h2><p>Bail costs half the card, and more each time. A unit comes back on your turf or right beside it, as close as it can to where it was arrested. It keeps its gun and gear, has 2 heat, and can act right away.</p><div id="jail" class="goods"></div><button id="shut2">Close</button></dialog>
@@ -5325,7 +5294,7 @@ return{INK,VIEWS,view,mixView,shift,spin,sun,fogAt,at3,HGT,open,size,light,set,e
 </script>
 <script>
 {
-const $=i=>document.getElementById(i),{INK,VIEWS,view,mixView,shift,spin,sun,fogAt,at3,HGT,open,size,light,set,edges,ghost,crowd,frame,art,kind,face,rest,reletter,pose,bossPose,carPose,motor,drive,zone:aura,hover,placePose,CREW,cops,focus}=TOWN,BLD=[...WALL].filter(p=>!WATER.has(p)),SMALL=matchMedia('(max-width:959px),(max-height:619px)').matches;
+const $=i=>document.getElementById(i),{INK,VIEWS,view,mixView,shift,spin,sun,fogAt,at3,HGT,open,size,light,set,edges,ghost,crowd,frame,art,kind,face,rest,reletter,pose,bossPose,carPose,motor,drive,zone:aura,hover,placePose,CREW,cops,focus}=TOWN,BLD=[...WALL].filter(p=>!WATER.has(p)),UPRIGHT=matchMedia('(max-width:640px) and (orientation:portrait)'),SMALL=matchMedia('(max-width:959px),(max-height:619px)').matches;
 const ctr=p=>at3(...p.split(',').map(Number));
 // One street tile as the camera sees it, for tapping. k scales it.
 const tile=(p,k,f,x='')=>{const[c,r]=p.split(',').map(Number),h=k/2;return`<path d="M${[[h,h],[h,-h],[-h,-h],[-h,h]].map(([a,b])=>at3(c+a,r+b).map(v=>v.toFixed(1)).join(' ')).join('L')}z" fill="${f}" ${x}/>`};
@@ -5360,9 +5329,27 @@ const low=s=>s[0].toUpperCase()+s.slice(1).toLowerCase();
 let slow=0,fresh3=0,K=1,TX=0,TY=0,dusk=-1,later=0,live3=true;try{open($('gl'))}catch(e){live3=false;$('no3d').hidden=false}
 let VW=VIEWS[0],turned=0,swing=null; // the view on screen, quarter turns so far, and the turn in progress
 const FRONT=()=>[[0,-1],[-1,0],[0,1],[1,0]][(turned%4+4)%4],LEFT=()=>[[-1,0],[0,1],[1,0],[0,-1]][(turned%4+4)%4]; // toward the camera, and to the left of the screen
-function fit(){if(swing)return;const s=$('view'),w=s.clientWidth,h=s.clientHeight;if(!w||!h)return;const up=innerWidth<=640,small=!up&&(innerHeight<620||innerWidth<960);
-  const[l,r,t,b]=up?[6,6,24,6]:small?[Math.max(8,$('boss').getBoundingClientRect().left),innerWidth-$('acts').getBoundingClientRect().left+4,24,62]:[4,150,46,170];K=Math.min((w-l-r)/VW.w,(h-t-b)/VW.h);TX=l+(w-l-r-VW.w*K)/2;TY=t+(h-t-b-VW.h*K)/2;
+// Zoom and pan. Z is how far in, F the spot of the drawing in the middle of the screen; F is null while the whole map is shown.
+let Z=1,F=null,K0=1,BX=0,BY=0,moving=0;const ZMAX=3.6,inner=()=>[$('view').clientWidth,$('view').clientHeight];
+function fit(){if(swing)return;const[w,h]=inner();if(!w||!h)return;const small=innerHeight<620||innerWidth<960;
+  const[l,r,t,b]=small?[Math.max(8,$('boss').getBoundingClientRect().left),innerWidth-$('acts').getBoundingClientRect().left+4,24,62]:[4,150,46,150];K0=Math.min((w-l-r)/VW.w,(h-t-b)/VW.h);BX=l+(w-l-r-VW.w*K0)/2;BY=t+(h-t-b-VW.h*K0)/2;settle();
   $('cam').setAttribute('transform',`translate(${TX.toFixed(1)} ${TY.toFixed(1)}) scale(${K.toFixed(4)})`);if(live3){size(K,TX,TY,w,h,Math.min(slow?1:SMALL?1.75:2,devicePixelRatio||1));frame(0,true)}}
+// Where the map goes for this zoom and spot. It can't be pulled so far that the edge of the town shows.
+function settle(){K=K0*Z;TX=BX;TY=BY;if(!F)return;const[w,h]=inner(),lim=(v,lo,hi,base)=>{lo=Math.min(lo,base);hi=Math.max(hi,base);return Math.min(hi,Math.max(lo,v))};
+  const cx=Math.min(VW.w*.88,Math.max(VW.w*.12,F[0])),cy=Math.min(VW.h*.92,Math.max(VW.h*.16,F[1])),bx=w/2-(w/2-BX)*Z,by=h/2-(h/2-BY)*Z;
+  TX=lim(w/2-cx*K,w-(VW.w+400)*K,400*K,bx);TY=lim(h/2-cy*K,h-(VW.h+220)*K,130*K,by);F=[(w/2-TX)/K,(h/2-TY)/K]}
+// The board and its labels move in the same frame, however many wheel or finger events came in.
+const moved=()=>{if(moving)return;moving=requestAnimationFrame(()=>{moving=0;if(swing)return;camAt(K,TX,TY);if(live3){frame(performance.now()/1000,slow>1||calm.matches);follow()}})};
+// Zoom to z with the spot under (x, y) staying under it, and slide by (dx, dy).
+function zoomTo(z,x,y,dx=0,dy=0){if(swing||!started)return;if(show)endShow();const[w,h]=inner(),px=(x-TX)/K,py=(y-TY)/K;z=Math.min(ZMAX,Math.max(1,z));if(z===1&&Z>1){Z=1;F=null}else{Z=z;const k=K0*Z;F=[(w/2-x-dx)/k+px,(h/2-y-dy)/k+py]}hov=null;settle();moved()}
+const slide=(dx,dy)=>zoomTo(Z,0,0,dx,dy);
+// The spot on the ground under a point of the screen, found by a few steps of Newton's method.
+function ground(x,y){let c=8,r=5;const X=(x-TX)/K,Y=(y-TY)/K;for(let i=0;i<8;i++){const[a,b]=at3(c,r),[p,q]=at3(c+.01,r),[s,t]=at3(c,r+.01),A=(p-a)*100,B=(s-a)*100,C1=(q-b)*100,D=(t-b)*100,E=A*D-B*C1||1;c+=((X-a)*D-(Y-b)*B)/E;r+=((Y-b)*A-(X-a)*C1)/E}return[c,r]}
+// While zoomed in, the view goes to a fight that would otherwise happen out of sight.
+function lookAt(l){if(!F||swing)return;const[w,h]=inner(),S1=innerWidth<960||innerHeight<620,m=S1?[40,170,40,110]:[60,240,90,190],q=l.map(p=>at3(...p.split(',').map(Number),.3)),out=(k,x,y)=>q.some(([a,b])=>a*k+x<m[0]||a*k+x>w-m[1]||b*k+y<m[2]||b*k+y>h-m[3]);if(!out(K,TX,TY))return;
+  const X=q.map(a=>a[0]),Y=q.map(a=>a[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),k=Math.min(K,(w-m[0]-m[1])/(x1-x0+40),(h-m[2]-m[3])/(y1-y0+40)),z=Math.max(1,k/K0);if(z===1){Z=1;F=null}else{Z=z;const k=K0*z;F=[(x0+x1)/2+(w/2-(m[0]+w-m[1])/2)/k,(y0+y1)/2+(h/2-(m[2]+h-m[3])/2)/k]}
+  const f=[K,TX,TY],t0=performance.now();settle();const to=[K,TX,TY];if(calm.matches||!live3)return moved();const my=glide={},go=()=>{if(glide!==my||swing)return;const e=Math.min(1,(performance.now()-t0)/260),s=e*e*(3-2*e),[k,x,y]=f.map((v,i)=>v+(to[i]-v)*s);if(e<1&&K===to[0]&&TX===to[1]&&TY===to[2]){camAt(k,x,y);frame(performance.now()/1000,slow>1);follow();requestAnimationFrame(go)}else{glide=null;moved()}};go()}
+let glide=null;
 // Night falls between the first minute and legal fees, in small steps.
 function hour(){const q=Math.round(Math.min(1,Math.max(0,(S.clock-60)/(T.start-60)))*20)/20;if(q===dusk)return false;dusk=q;if(live3)light(q);return true}
 {$('p0').style.setProperty('--b',`url(${face(0)})`);$('p1').style.setProperty('--b',`url(${face(1)})`)}
@@ -5432,7 +5419,7 @@ function aimNow(op){if(scene?.hold)return;const p=drag?null:locked||hov,a=p&&(op
   if(a.r)return point(ride0().p,0,a.r.shots.map(s=>[s.v.p,'−'+s.dm]),false);
   const u=unit()||S.units.find(u=>u.id===sel?.id);if(u)point(u.p,0,[[p,a.s?'Raid'+loot(p):'−'+a.h.dm]],false)}
 // Hold the map as it was, show the arrow, then let next run. Whatever the rules report meanwhile is shown afterwards.
-function hold(from,o,l,next){if(scene)stop();const keep=sel;sel=null;locked=null;draw();sel=keep;$('tips').innerHTML='';const my=scene={hold:true,late:[]},aim=()=>{if(scene!==my)return;const w=roaming();if(w>0)return void(my.t=setTimeout(aim,Math.min(w+20,90)));point(from,o,l,true);my.t=setTimeout(()=>my.go(),o?1150:650)}; // whoever is still walking gets there first
+function hold(from,o,l,next){if(scene)stop();const keep=sel;sel=null;locked=null;draw();sel=keep;$('tips').innerHTML='';const my=scene={hold:true,late:[]},aim=()=>{if(scene!==my)return;const w=roaming();if(w>0)return void(my.t=setTimeout(aim,Math.min(w+20,90)));lookAt([from,...l.map(q=>q[0])]);point(from,o,l,true);my.t=setTimeout(()=>my.go(),o?1150:650)}; // whoever is still walking gets there first
   my.go=()=>{if(scene!==my)return;clearTimeout(my.t);my.hold=false;if(live3)TOWN.settle();unpoint();draw();for(const q of my.late)emit(...q);next(my)};aim()}
 volley=f=>{if(started)hold(f.from,f.o,f.shots.map(s=>[s.to,'−'+s.dm]),()=>{f.shots.forEach((s,i)=>bang(s.eq,i*.3));scene=null;draw()})};
 fight=f=>{if(!started)return;const u=f.u,p=u.p;u.p=f.from;hold(f.from,u.o,[[f.to,f.raid?'Raid':'−'+f.dm]],()=>duel(f));u.p=p};
@@ -5449,7 +5436,7 @@ const stop=()=>{if(!scene)return;const was=scene;clearTimeout(was.t);scene=null;
 const mmss=t=>`${t/60|0}:${String(t%60|0).padStart(2,'0')}`;
 function tick(){$('rnd').innerHTML=`${mmss(S.clock)}<small ${S.clock>=T.start?'style="color:var(--hot)"':''}>${S.clock>=T.start?'Legal fees on':`Round ${S.round}, fees at ${mmss(T.start)}`}</small>`;
   $('end').textContent=started&&S.t%2===0&&!S.over&&$('timed').checked?`End turn, ${left}s left`:'End turn'}
-setInterval(()=>{if(!started||S.over||document.hidden||scene)return;S.clock++; // the match clock keeps running during entrances, but nobody loses turn time to them
+setInterval(()=>{if(!started||S.over||document.hidden||scene||UPRIGHT.matches)return;S.clock++; // the match clock keeps running during entrances, but nobody loses turn time to them
   if(S.t%2===0&&$('timed').checked&&!roaming()&&--left<=0)return $('end').click();
   if(hour()&&live3)frame(0,true);if(S.clock===T.start)draw();else tick()},1000);
 const unit=()=>sel?.k==='unit'&&S.units.find(u=>u.id===sel.id&&!u.car),ride0=()=>sel?.k==='car'&&S.cars.find(c=>c.id===sel.id);
@@ -5548,7 +5535,7 @@ function strollers(){const fresh=seen.S!==S||!started,go=!fresh&&lively(),m=new 
 const camAt=(k,x,y)=>{$('cam').setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(4)})`);shift(k,x,y)};
 function endShow(){if(!show)return false;show=null;TOWN.settle();$('names').innerHTML='';if(!swing){camAt(K,TX,TY);frame(0,true);follow()}return true}
 function pan(){if(!show||swing)return;const{V,items,end,c}=show,t=(performance.now()-show.t0)/1000,S1=x=>(x=Math.min(1,Math.max(0,x)),x*x*(3-2*x));if(t>=end+V.out)return void endShow();
-  const e=S1(t/V.ease)*(1-S1((t-end)/V.out)),z=1+(V.z-1)*e,s=$('stage'),P=at3(c[0],c[1],.2),x=TX+P[0]*K,y=TY+P[1]*K,g=e*(V===LONG?.8:.3),X=x+(s.scrollLeft+s.clientWidth/2-x)*g,Y=y+(s.clientHeight*.44-y)*g,k=K*z;camAt(k,X-P[0]*k,Y-P[1]*k);
+  const e=S1(t/V.ease)*(1-S1((t-end)/V.out)),z=1+(Math.max(1,V.z/Z)-1)*e,s=$('stage'),P=at3(c[0],c[1],.2),x=TX+P[0]*K,y=TY+P[1]*K,g=e*(V===LONG?.8:.3),X=x+(s.scrollLeft+s.clientWidth/2-x)*g,Y=y+(s.clientHeight*.44-y)*g,k=K*z;camAt(k,X-P[0]*k,Y-P[1]*k);
   const W=new Map(TOWN.where().map(w=>[w[0],w])),size=(V===LONG?(SMALL?24:34):SMALL?17:23)/k;
   $('names').innerHTML=items.map(i=>{const q=t-i.t;if(q<0||t>end+V.out*.5)return'';const w=W.get(i.id),[a,b]=w?at3(w[1],w[2],i.up||1.02):at3(...i.c,i.up||1.02),pop=q<.14?.6+q/.14*.55:q<.22?1.15-(q-.14)/.08*.15:1;return`<text x="${a.toFixed(1)}" y="${b.toFixed(1)}" font-size="${(size*pop).toFixed(1)}" text-anchor="middle" fill="${['#ff8a80','#ffd84a'][i.o]}" stroke="${INK}" stroke-width="${(size*.22).toFixed(1)}" stroke-linejoin="round" paint-order="stroke">${i.n}</text>`}).join('')}
 // Health bars and lights go along with whoever is walking.
@@ -5581,7 +5568,7 @@ function draw(){if(scene?.hold)return; // the map waits while the arrow shows wh
   {const l=S.jail[0],b=$('bail');b.disabled=!l.length;b.innerHTML=`Bail${l.length?`<i>${l.length}</i>`:''}`;b.setAttribute('aria-label',l.length?`Bail, ${l.length} in jail`:'Bail, nobody in jail');
     $('jail').innerHTML=l.map((j,i)=>{const p=bailTo(0,j),k=bailCost(j,0),no=S.t%2||S.over?'Wait for your turn':!p?C[j.n].only?'Needs the strip club, with room':worker(j.n)?'No business with room':`Street crew is full`:!can(0,k)?'Not enough credits':'';return`<button data-b="${i}" ${no?'disabled':''}>${art(j.n)}<b><span>${j.n}${j.k?' '+'<i class="chev"></i>'.repeat(j.k):''}</span><em>${k} CR</em></b><small>${3-j.t} turn${j.t<2?'s':''} left. ${no||(worker(j.n)?`Back to work at the ${bn(p)}`:`Back near the arrest${j.q?` with the ${j.q}`:''}, ready to act`)}.</small></button>`}).join('')||'<p>Nobody is in jail.</p>'}
   $('log').innerHTML=S.log.map(l=>`<p class="${l.o?'y':'r'}">${l.t}</p>`).join('');
-  if(!drag)$('hand').innerHTML=S.hand[0].map((n,i)=>{const c=C[n],k=kind(c),q=cost(0,n);return`<button class="card ${sel?.k==='card'&&sel.i===i?'on':''}" data-i="${i}" style="--i:${i};--n:${S.hand[0].length};--k:${k[0]};--k2:${k[1]}" ${S.t%2||S.over||!can(0,q)?'disabled':''} aria-label="${n}, ${q} credits"><span><strong>${SHORT[n]||n}</strong><span class="c"><b ${q<c.c?'class="less"':''}>${q}</b>${'<i></i>'.repeat(q)}</span>${art(n)}<small>${c.s?`${c.s[0]?`${c.s[0]} AP, ${c.s[1]} HP`:'Distracts'}`:worker(n)?`Earns ${c.e}`:gear(n)}</small></span></button>`}).join('');
+  if(!drag)$('hand').innerHTML=S.hand[0].map((n,i)=>{const c=C[n],k=kind(c),q=cost(0,n);return`<button class="card ${sel?.k==='card'&&sel.i===i?'on':''}" data-i="${i}" style="--i:${i};--n:${S.hand[0].length};--k:${k[0]};--k2:${k[1]}" ${S.t%2||S.over||!can(0,q)?'disabled':''} aria-label="${n}, ${q} credits"><span>${art(n)}<b class="c ${q<c.c?'less':''}">${q}</b><span class="nm"><strong>${SHORT[n]||n}</strong><small>${c.s?`${c.s[0]?`${c.s[0]} AP, ${c.s[1]} HP`:'Distracts'}`:worker(n)?`Earns ${c.e}`:gear(n)}</small></span></span></button>`}).join('');
   const my=S.t%2===0&&!S.over;$('undo').disabled=!my||!old;$('end').disabled=!my;
   counter();
   const rdy=!S.cd[0]&&can(0,3)&&crew(0).length;$('power').disabled=!my||!rdy;$('power').innerHTML=`<span>Lay Low, 3 CR<br><span class="dim">${S.cd[0]?`Ready in ${S.cd[0]}`:rdy?'Ready':can(0,3)?'Needs a unit':'Needs credits'}</span></span><span class="lite ${rdy?'on':''}"></span>`;
@@ -5606,7 +5593,7 @@ function info(op){if(locked){const a=op[locked];$('info').innerHTML=`<h3>Tap aga
   else if(sel?.k==='look'&&HQ.includes(sel.p)){const o=HQ.indexOf(sel.p);h=`<h3>${NAME[o]}'s HQ</h3><p>${Math.max(0,S.ch[o])} of ${T.ch} health. One attack takes at most ${T.cap} off, all attacks together at most ${T.day} a turn, and he shoots back for ${T.guard}. Every hit on him steals ${T.rob} CR.</p>${left5(o)<1?'<p><b>Safe for the rest of this turn.</b></p>':''}<p class="dim">Cover and a Bulletproof Vest each take 1 off. With Quick Draw, he can't shoot back at the first attack.</p>`}
   else if(sel?.k==='card'){const n=S.hand[0][sel.i],c=C[n];h=`<h3>${n}, ${cost(0,n)} CR</h3>${c.s?st(...c.s):c.k==='work'?`<p>${`Earns ${c.e} CR a turn from inside a business.`}</p>`:''}<p class="dim">${c.d}</p>`+(c.s?`<p>${full(0)?`Your street crew is full, ${T.crew} of ${T.crew}.`:`${raid(0).length?'Your base is under attack: a unit dropped on a Backup tile can shoot right away.':'Drag it onto a blue tile on your turf.'} ${on}.`}</p>`:c.k==='work'?`<p>${any||sel.look&&room(0,n).length?'Drag it onto one of your businesses.':c.only?'You need the strip club, with room inside.':'No room: each business holds '+T.room+'.'}</p>`:c.k==='once'?`<p>${any||sel.look&&marks(0,n).length?`Drop it on ${c.on}.`:`Nothing to play it on now: it needs ${c.on}.`} You can use it once.</p>`:'')}
   else if(sel?.k==='power')h='<h3>Lay Low</h3><p>Pick a unit to drop to 0 heat.</p>';
-  else h=`<h3>Your move</h3><p>Drag a card onto the map, or pick a red unit to move. New units act next turn, unless an enemy is on your home block.</p><p class="dim">${on}, ${staff(0).length} working. Kneeling units are done. Five heat means jail, a few units at ${T.hot} bring the feds. A takedown earns +1 attack. Tap anything for details.</p>`;
+  else h=`<p><b>Your move.</b> Drag a card or pick a unit.</p><p class="dim">${on}</p>`;
   $('info').innerHTML=h}
 $('map').onpointermove=e=>{if(e.pointerType==='touch')return;const p=e.target.closest('[data-h]')?.dataset.h||null;if(p!==hov){hov=p;tips()}};
 $('map').onpointerleave=()=>{if(hov){hov=null;tips()}};
@@ -5620,17 +5607,26 @@ addEventListener('keydown',e=>{if(show&&!/^(Shift|Control|Alt|Meta|Tab)$/.test(e
 $('hand').onpointerdown=e=>{const b=e.target.closest('[data-i]');if(!b||b.disabled||e.button||drag)return;const i=+b.dataset.i;grab(e,{k:'card',i},S.hand[0][i],b)};
 $('hand').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||e.detail)return;const i=+b.dataset.i;sel=sel?.k==='card'&&!sel.look&&sel.i===i?null:{k:'card',i};draw();if(sel)document.querySelector('.hit .ring')?.closest('.hit').focus({preventScroll:true})};
 $('hand').ondragstart=e=>e.preventDefault();
-// Two fingers twisted on the map turn the view a quarter at a time, and a longer twist keeps turning. Q and E do the same on a keyboard.
-function turnTo(k,now){if(show)endShow();const from=VIEWS[(turned%4+4)%4],to=VIEWS[(k%4+4)%4],a=swing?swing.at:{...from,az:-turned*Math.PI/2,K,TX,TY},s=$('stage');if(k===turned&&!swing)return;turned=k;hov=null;VW=to;swing=null;view(k);fit();
-  const end=()=>{swing=null;view(k);fogAt();spin(-k*Math.PI/2);sun();fit();document.body.classList.remove('turning');if(S)draw();fresh3=1;if(live3)frame(0,true);if(s.scrollWidth>s.clientWidth)s.scrollLeft=[0,.5,1,.5][(k%4+4)%4]*(s.scrollWidth-s.clientWidth)};
+// Two fingers on the map: slide to pan, pinch to zoom, twist to turn a quarter at a time. The first clear move decides, so a pinch never turns the map. Q and E turn it on a keyboard.
+function turnTo(k,now){if(show)endShow();const from=VIEWS[(turned%4+4)%4],to=VIEWS[(k%4+4)%4],a=swing?swing.at:{...from,az:-turned*Math.PI/2,K,TX,TY};if(k===turned&&!swing)return;const mid=F&&!swing?ground(...inner().map(v=>v/2)):swing?.mid;turned=k;hov=null;VW=to;swing=null;view(k);if(F&&mid)F=at3(...mid);fit();
+  const end=()=>{swing=null;view(k);fogAt();spin(-k*Math.PI/2);sun();fit();document.body.classList.remove('turning');if(S)draw();fresh3=1;if(live3)frame(0,true)};
   if(now||!live3||calm.matches||slow>1)return end();
-  const b={...to,az:-k*Math.PI/2,K,TX,TY},my=swing={at:a},t0=performance.now();document.body.classList.add('turning');
+  const b={...to,az:-k*Math.PI/2,K,TX,TY},my=swing={at:a,mid},t0=performance.now();document.body.classList.add('turning');
   const go=()=>{if(swing!==my)return;const q=Math.min(1,(performance.now()-t0)/420),e=q*q*(3-2*q),m={};if(q===1)return end();for(const n in a)if(typeof a[n]==='number')m[n]=a[n]+(b[n]-a[n])*e;my.at=m;mixView(m,m,0);shift(m.K,m.TX,m.TY);frame(performance.now()/1000,true);requestAnimationFrame(go)};go()}
-{let base=null,sum=0;const app=$('app'),ang=e=>Math.atan2(e.touches[1].clientY-e.touches[0].clientY,e.touches[1].clientX-e.touches[0].clientX),off=e=>{if(e.touches.length<2)base=null};
-  app.addEventListener('touchstart',e=>{if(e.touches.length===2&&started&&!drag){base=ang(e);sum=0;if(e.cancelable)e.preventDefault()}else base=null},{passive:false});
-  app.addEventListener('touchmove',e=>{if(base==null||e.touches.length!==2)return;if(e.cancelable)e.preventDefault();const a=ang(e);sum+=Math.atan2(Math.sin(a-base),Math.cos(a-base));base=a;
-    const need=.42;if(Math.abs(sum)>need){const d=Math.sign(sum);sum-=d*.84;turnTo(turned-d)}},{passive:false}); // the map follows the fingers: twist left and your own turf swings to the front
-  app.addEventListener('touchend',off);app.addEventListener('touchcancel',off);for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.preventDefault())}
+{let g=null;const app=$('app'),two=e=>{const[a,b]=e.touches;return{x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2,d:Math.hypot(b.clientX-a.clientX,b.clientY-a.clientY)||1,a:Math.atan2(b.clientY-a.clientY,b.clientX-a.clientX)}},arc=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),off=e=>{if(e.touches.length<2)g=null};
+  app.addEventListener('touchstart',e=>{if(e.touches.length===2&&started&&!drag?.far){if(drag)drop();const t=two(e);g={at:t,last:t,sum:0,how:''};if(e.cancelable)e.preventDefault()}else g=null},{passive:false});
+  app.addEventListener('touchmove',e=>{if(!g||e.touches.length!==2)return;if(e.cancelable)e.preventDefault();const t=two(e),l=g.last;g.sum+=arc(t.a,l.a);
+    if(!g.how){const rot=Math.abs(g.sum)*(t.d+g.at.d)/2,go=Math.max(Math.abs(t.d-g.at.d),Math.hypot(t.x-g.at.x,t.y-g.at.y));if(Math.max(rot,go)>24)g.how=rot>go*1.2?'turn':'move'}
+    else if(g.how==='move')zoomTo(Z*t.d/l.d,l.x,l.y,t.x-l.x,t.y-l.y);
+    if(g.how==='turn'&&Math.abs(g.sum)>.42){const d=Math.sign(g.sum);g.sum-=d*.84;turnTo(turned-d)}g.last=t},{passive:false}); // the map follows the fingers: twist left and your own turf swings to the front
+  app.addEventListener('touchend',off);app.addEventListener('touchcancel',off);for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.preventDefault());
+  // the wheel zooms where the pointer is; panels that scroll keep their own wheel
+  const own=e=>{for(let n=e.target;n&&n!==app;n=n.parentElement)if(n.scrollHeight>n.clientHeight+2&&/auto|scroll/.test(getComputedStyle(n).overflowY))return true;return false};
+  app.addEventListener('wheel',e=>{if(!started||e.target.closest('dialog')||(own(e)&&!e.ctrlKey))return;e.preventDefault();const d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1)*(e.ctrlKey?6:1);if(d)zoomTo(Z*Math.exp(-Math.max(-240,Math.min(240,d))*.0016),e.clientX,e.clientY)},{passive:false});
+  let hold=null;const stopPan=()=>{hold=null;document.body.classList.remove('panning')};
+  app.addEventListener('mousedown',e=>{if(e.button!==1)return;e.preventDefault();if(started){hold=[e.clientX,e.clientY];document.body.classList.add('panning')}});
+  addEventListener('mousemove',e=>{if(!hold)return;if(!(e.buttons&4))return stopPan();slide(e.clientX-hold[0],e.clientY-hold[1]);hold=[e.clientX,e.clientY]});
+  addEventListener('mouseup',e=>{if(e.button===1)stopPan()});addEventListener('blur',stopPan)}
 addEventListener('keydown',e=>{if(started&&!drag&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!$('cells').open&&!$('over').open&&/^[qe]$/i.test(e.key))turnTo(turned+(/q/i.test(e.key)?1:-1))});
 $('duel').onclick=stop;
 $('bail').onclick=()=>$('cells').showModal();$('shut2').onclick=()=>$('cells').close();
@@ -5642,7 +5638,7 @@ $('f0').onclick=()=>{if(clubStrip(0)){sel={k:'look',p:CLUB};draw()}};
 let mouse=true,drag=null,peek=0,skip=false;const box=$('plugbox'),held=$('held');
 const shopOpen=v=>{clearTimeout(peek);box.classList.toggle('open',v);$('plug').setAttribute('aria-expanded',v)};
 function counter(){const buying=sel?.k==='buy';held.hidden=!drag;if(!drag)hover();box.classList.toggle('on',buying);
-  $('plug').innerHTML=`<span><strong>Dada</strong>${art('Dada')}<small>Guns, cars</small></span>`;if(drag)return;
+  $('plug').innerHTML=`<span>${art('Dada')}<span class="nm"><strong>Dada</strong><small>Guns, cars</small></span></span>`;if(drag)return;
   $('stock').innerHTML=STOCK.map(n=>{const no=S.t%2||S.over||busyAI||!sells(0,n);return`<button data-n="${n}" ${no?'disabled':''}>${art(n)}<b>${n}<i class="${can(0,price(n,0))?'':'poor'}">${price(n,0)} CR</i></b><small>${n==='Upgrade'?'+1 attack for a gun a unit already has.':n==='Trackhawk'?cars(0).length?'You already have a car on the street.':'Seats two. Drives and does drive-bys.':C[n].d}</small></button>`}).join('')}
 const carry=(x,y)=>{held.style.left=x+'px';held.style.top=y+'px'},target=(x,y)=>document.elementFromPoint(x,y)?.closest?.('.hit')?.dataset.p;
 // Over a tile where it can go, the card turns into its model, floating above that tile.
@@ -5650,8 +5646,8 @@ const aim=p=>{const ok=p&&options()[p]?.c;for(const g of document.querySelectorA
   const show=ok&&live3&&(CREW[drag?.n]||drag?.n==='Trackhawk');if(live3){hover(show?drag.n:null,p);fresh3=1}held.classList.toggle('up',!!show)};
 const drop=()=>{drag=null;if(sel?.k==='buy'||sel?.k==='card')sel=null;draw()};
 const grab=(e,what,n,b)=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY,far:false,n,b};held.innerHTML=art(n);held.classList.remove('up');carry(e.clientX,e.clientY);sel=what;draw();held.hidden=true};
-// On a phone the map is wider than the screen: holding a card near an edge scrolls it.
-setInterval(()=>{if(!drag?.far)return;const s=$('stage'),{X:x,Y:y}=drag;if(x==null)return;if(s.scrollWidth>s.clientWidth&&y<s.getBoundingClientRect().bottom)s.scrollLeft+=x<44?-14:x>innerWidth-44?14:0;if(document.documentElement.scrollHeight>innerHeight)scrollBy(0,y<54?-12:y>innerHeight-34?12:0);aim(target(x,y))},30);
+// Holding a card near the edge of the screen moves a zoomed map. The bottom edge counts once the card has left the hand.
+setInterval(()=>{if(!drag?.far)return;const{X:x,Y:y}=drag;if(x==null)return;if(y<innerHeight*.6)drag.up=true;if(Z>1){const dx=x<36?12:x>innerWidth-36?-12:0,dy=y<30?12:drag.up&&y>innerHeight-26?-12:0;if(dx||dy)slide(dx,dy)}aim(target(x,y))},30);
 box.onpointerenter=e=>{if(e.pointerType==='mouse'&&!e.buttons&&sel?.k!=='buy'){clearTimeout(peek);peek=setTimeout(()=>shopOpen(true),90)}};
 box.onpointerleave=e=>{if(e.pointerType==='mouse'&&!drag){clearTimeout(peek);peek=setTimeout(()=>shopOpen(false),260)}};
 $('plug').onclick=e=>{if(sel?.k==='buy'){sel=null;draw()}shopOpen(e.detail&&mouse?true:!box.classList.contains('open'))};
@@ -5706,9 +5702,9 @@ $('cards').onclick=e=>{const b=e.target.closest('[data-n]');if(b){deck[b.dataset
 if(live3){let last=0,n=0,sum=0;const loop=t=>{requestAnimationFrame(loop);if(!started||document.hidden){last=0;return}if(t-last<30)return;const gap=t-last;if(last&&gap<2000&&slow<2){sum+=gap;if(++n===25){if(sum/n>75){slow++;if(slow>1){endShow();TOWN.settle();fresh3=1}fit();follow()}n=sum=0}}last=t;if(swing)return;if(slow<2){pan();frame(t/1000,calm.matches);follow()}else if(fresh3){fresh3=0;frame(0,true);follow()}};requestAnimationFrame(loop)}
 document.fonts?.load('700 54px "Barlow Condensed"').then(()=>{reletter();if(live3)frame(0,true)}).catch(()=>{});
 fit();const ro=new ResizeObserver(fit);ro.observe($('view'));
-const setup=()=>{endShow();met.clear();turnTo(0,true);started=false;gen++;busyAI=false;flash=sel=old=null;clearTimeout(scene?.t);scene=null;locked=null;unpoint();$('duel').hidden=true;newGame(deck,PRE.money);builder();draw();$('start').showModal()};
+const setup=()=>{endShow();met.clear();Z=1;F=null;turnTo(0,true);fit();started=false;gen++;busyAI=false;flash=sel=old=null;clearTimeout(scene?.t);scene=null;locked=null;unpoint();$('duel').hidden=true;newGame(deck,PRE.money);builder();draw();$('start').showModal()};
 $('start').oncancel=$('over').oncancel=e=>e.preventDefault();
-$('play').onclick=()=>{try{localStorage.setItem('streets-deck12',JSON.stringify(deck))}catch{}try{localStorage.setItem('streets-easy',easy?'1':'0')}catch{}$('start').close();newGame(deck,same('money')?PRE.muscle:PRE.money,easy);left=T.turn;started=true;draw()};
+$('play').onclick=()=>{if(!mouse)try{screen.orientation?.lock?.('landscape')?.catch(()=>{})}catch{}try{localStorage.setItem('streets-deck12',JSON.stringify(deck))}catch{}try{localStorage.setItem('streets-easy',easy?'1':'0')}catch{}$('start').close();newGame(deck,same('money')?PRE.muscle:PRE.money,easy);left=T.turn;started=true;draw()};
 $('again').onclick=()=>{$('over').close();setup()};
 const boot=d=>{if(d?.S&&d.S.map===11&&!d.S.over){S=renamed(d.S);S.reg??={};S.feds??=[0,0];S.vice??=[0,0];S.rap??=[0,0];S.hurt??=[0,0];for(const c of S.cars)c.n='Trackhawk';for(const k of['hand','deck','used'])S[k]=S[k].map(l=>l.map(n=>({'Police Tip-Off':'Snitch','Crooked Judge':'Rapper'}[n]||n)).filter(n=>C[n]&&cardable(n)));started=true;draw();ai()}else setup()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>started?{S}:{});
@@ -5717,17 +5713,17 @@ hot?.ready?hot.ready(boot):boot(hot?.data);
 </script>
 <script>
 {const $=i=>document.getElementById(i);
-// Upright, Lay Low sits with the other buttons.
-const up=matchMedia('(max-width:640px)'),seat=()=>(up.matches?$('acts'):$('boss')).append($('power'));seat();up.addEventListener('change',seat);
-// Notices sit right under the two leader panels, however tall their warnings make them.
-new ResizeObserver(()=>$('app').style.setProperty('--lead',Math.max($('boss').getBoundingClientRect().bottom,$('jefe').getBoundingClientRect().bottom)+'px')).observe($('stage'));
 if(APP.timed!=null)$('timed').checked=APP.timed;
 // A kept match needs a way out.
 const b=document.createElement('button');b.id='newm';b.textContent='New match';let t;b.onclick=()=>{if(t)return APP.quit();b.textContent='Tap again to quit this match';t=setTimeout(()=>{t=0;b.textContent='New match'},5000)};$('hist').append(b);
 // A kept match skips the start window, so the sound switch is here too.
 const l=$('loud');if(l){const q=document.createElement('button'),show=()=>q.textContent=l.checked?'Sound on':'Sound off';q.id='snd';q.onclick=()=>{l.click();show()};l.addEventListener('change',show);show();$('hist').append(q)}
 const app=navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
-if(!app&&/iPhone|iPad|iPod/.test(navigator.userAgent)){const p=document.createElement('p');p.id='a2hs';p.innerHTML='<b>To play fullscreen:</b> tap Share, then Add to Home Screen, and open The Streets from its icon.';$('play').parentNode.before(p);$('start').scrollTop=9999}
+if(!app&&/iPhone|iPad|iPod/.test(navigator.userAgent)){const p=document.createElement('p');p.id='a2hs';p.innerHTML='<b>To play fullscreen:</b> tap Share, then Add to Home Screen, and open The Streets from its icon.';$('play').parentNode.before(p);$('start').scrollTop=9999;
+// Upright, the start window is hidden behind the request to turn the phone, so the hint is there too.
+const q=p.cloneNode(true);q.className='up';$('turn').append(q)}
+// Phones that let a page hold itself sideways do; the others show the request to turn.
+try{screen.orientation.lock('landscape').catch(()=>{})}catch{}
 // Keep the screen on while the game is open.
 let lock=null;const wake=async()=>{if(document.hidden||lock&&!lock.released)return;try{lock=await navigator.wakeLock.request('screen')}catch{}};addEventListener('pointerup',wake);document.addEventListener('visibilitychange',wake);
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})}
