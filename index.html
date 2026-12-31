@@ -129,11 +129,12 @@ dialog h2{font:400 46px/1 'Pirata One','Old English Text MT',serif;margin-bottom
 #hist{order:5;margin:0 10px}#log{width:auto;max-height:200px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.du *{animation:none!important}.siren *,.feds.bad{animation:none}.fx,.bang,.neon,.rb{animation:none}.steam{display:none}.hop,.shot *{animation:none}}
 .card .c .less{color:#8dff9a}
-.jplay.fed{border-color:#6f9bff;background:#101a33f5;width:min(380px,calc(100vw - 24px))}.jplay.fed.hit{border-color:#ff5a5a}.jplay.fed.ok{border-color:#6fd394}.jplay .badge{width:58px;height:58px;grid-row:1/3}
+.jplay.fed{border-color:#6f9bff;background:#101a33f5;width:min(380px,calc(100vw - 24px))}.jplay.fed.alarm{border-color:#ff5a5a}.jplay.fed.ok{border-color:#6fd394}.jplay .badge{width:58px;height:58px;grid-row:1/3}
 .jplay{position:absolute;left:50%;top:calc(64px + var(--n,0)*88px);transform:translateX(-50%);z-index:6;width:min(330px,calc(100vw - 24px));display:grid;grid-template-columns:64px 1fr;gap:0 10px;align-items:center;padding:8px 10px;background:#101116f2;border:2px solid #e8b844;border-radius:8px;color:#fff;pointer-events:none;animation:jp 3.2s both}
 .jplay img{width:64px;grid-row:1/3;border-radius:5px}.jplay b{font-size:17px;align-self:end}.jplay small{font-size:13.500px;line-height:1.2;color:#cfc6b6;align-self:start}
 @keyframes jp{0%{opacity:0;transform:translate(-50%,-14px)}8%,86%{opacity:1;transform:translate(-50%,0)}to{opacity:0}}
 @media(max-height:619px) and (min-width:641px),(max-width:959px) and (min-width:641px){.jplay{top:calc(6px + var(--n,0)*62px)}.jplay.fed{width:310px;padding:4px 8px;grid-template-columns:40px 1fr}.jplay .badge{width:40px;height:40px}.jplay.fed b{font-size:14px}.jplay.fed small{font-size:12px}#f1{font-size:12px;white-space:nowrap;padding:3px 5px}#app:has(#f1:not([hidden])) #side{top:78px;max-height:calc(100% - 224px)}}
+#info .now{background:#a3242f;border-color:#ff6a6a;color:#fff}#f0{cursor:pointer}
 /* ---- phone app: fill the whole screen and stay clear of the notch, the rounded corners and the home bar */
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -143,14 +144,16 @@ dialog{max-height:calc(100% - 20px - var(--st) - var(--sb));max-width:min(720px,
 #newm{margin:0 12px 10px;font-size:15px;padding:4px 10px}
 #a2hs{margin:12px 0 0;padding:8px 12px;border:2px solid var(--gold);border-radius:6px;font-size:17px}
 /* El Jefe's one-time card notice: under the two leader panels upright, at the very top sideways */
-.jplay{top:calc(84px + var(--st) + var(--n,0)*88px)}
-@media(max-width:640px){.feds{font-size:13px;padding:2px 6px}#app:has(.feds:not([hidden])) .jplay{top:calc(120px + var(--st) + var(--n,0)*88px)}}
+.jplay{top:calc(var(--lead,84px) + 6px + var(--n,0)*88px)}
+@media(max-width:640px){.feds{font-size:13px;padding:2px 6px}}
 /* held sideways */
 @media(max-height:619px) and (min-width:641px){
 #hist{left:max(8px,calc(var(--sl)*.55))}#boss{left:max(8px,calc(var(--sl)*.55));bottom:max(8px,calc(var(--sb)*.7))}
 #jefe,#side,#acts{right:max(8px,calc(var(--sr) - 8px))}#acts{bottom:max(8px,calc(var(--sb)*.7))}
 #hist[open]{left:max(8px,calc(var(--sl) - 6px))}
 #side{overscroll-behavior:contain}
+/* the ways out of the club come first, or they would need scrolling to */
+#info:has([data-walk]){display:flex;flex-direction:column}#info:has([data-walk])>*{order:2}#info:has([data-walk])>h3{order:0}#info:has([data-walk])>.row{order:1;gap:5px}#info [data-walk]{order:-1}#info:has([data-walk]) button{font-size:13px;padding:3px 7px;width:100%}
 .jplay{top:calc(max(8px,var(--st)) + var(--n,0)*62px)}#boss .feds{font-size:12px;padding:3px 5px}#app:has(#f0:not([hidden])) #boss{left:max(8px,calc(var(--sl) - 8px))}
 #hand{left:calc(134px + max(8px,calc(var(--sl)*.55)));right:calc(224px + max(8px,calc(var(--sr) - 8px)))}
 #plugbox{right:calc(158px + max(8px,calc(var(--sr) - 8px)));bottom:max(6px,calc(var(--sb)*.7))}
@@ -167,6 +170,8 @@ body{overflow:hidden}
 .plate{font-size:18px}.pips{padding:1px 6px}.eco{font-size:14px;padding:0 6px 1px}.eco b{font-size:17px}
 #hist{position:absolute;grid-area:2/1/3/3;left:8px;top:8px;margin:0;z-index:3}#hist summary{padding:12px}#log{width:210px;max-height:170px}
 #side{grid-area:3/1/4/3;margin:0 8px;height:92px;overflow:auto;overscroll-behavior:contain}#info{min-height:100%;padding:6px 10px;font-size:16px;line-height:1.2}#info p{margin-top:2px}
+/* a panel with buttons grows up over the map, so the map itself keeps its size */
+#side:has(.row){height:212px;margin-top:-120px;z-index:4}
 #tray{grid-area:4/1/5/3;padding-right:8px;min-width:0}
 #hand{padding:14px 8px 4px;gap:5px;overscroll-behavior:contain;scrollbar-width:none}
 .card{flex-basis:98px;height:140px}.card>span{width:96px;margin-left:-48px;height:138px;padding:3px 4px}.card strong{font-size:14px;letter-spacing:-.2px}.card .c{font-size:14px;margin:0 0 2px}.card .c i{width:6px;height:6px}.card .c{gap:1px}.card small{font-size:13px;margin-top:3px;padding:1px 3px}
@@ -175,7 +180,7 @@ body{overflow:hidden}
 #acts{grid-area:5/1/6/3;margin:0 8px;grid-template-columns:1.05fr 1.15fr 1.1fr;gap:6px}#acts button{padding:4px 6px;font-size:15px;line-height:1.1}
 #rnd{padding:2px 9px;font-size:17px}#power{order:1;margin:0}#deal{order:2;gap:6px}#end{order:3}
 }
-@media(max-width:640px) and (max-height:750px){#side{height:66px}.card{height:118px}.card>span{height:116px}#plug{height:116px}}
+@media(max-width:640px) and (max-height:750px){#side{height:66px}#side:has(.row){height:196px;margin-top:-130px}.card{height:118px}.card>span{height:116px}#plug{height:116px}}
 </style></head><body><div id="app">
 <main id="stage"><div id="view"><canvas id="gl"></canvas><div id="haze"></div><p id="no3d" hidden>This map needs 3D graphics, which are turned off in this browser. You can still play by tapping the tiles.</p><svg id="map" role="group" aria-label="City map"><g id="cam"><g id="things"></g><g id="tips"></g><g id="aim" pointer-events="none"></g><g id="fx" pointer-events="none"></g></g></svg></div></main>
 <section class="lead" id="boss" aria-label="Gotti" style="--e:#d8353a;--p:#ff4a45;--gl:#ff2f3a66"><div class="pic" id="p0"></div><div class="plate">Gotti</div><div class="pips" id="hp0" role="img"></div><div class="eco" id="h0"></div><div class="feds" id="f0" role="status" hidden></div><button class="abil" id="power"></button></section>
@@ -186,7 +191,7 @@ body{overflow:hidden}
 <div id="tray"><section id="hand" aria-label="Your hand"></section><div id="plugbox"><button id="plug" aria-expanded="false" aria-controls="shop" aria-label="Dada: guns, gear and cars"></button><div id="shop"><p>Drag an item onto a unit or tile.</p><div id="stock"></div></div></div></div><div id="held" hidden></div><div id="duel" hidden></div></div>
 <dialog id="start"><h2>Run the red crew</h2>
 <p>Drop Hector from <span id="ch0"></span> health, or leave him with no credits.</p>
-<ul><li>Take businesses. Each pays 2 credits a turn, lets you deploy on the tiles around it and has its own perk. Tap one to see it.</li><li>Dealer, Trapper and Lex work inside your businesses, two in each. Spice earns the most, but only at the strip club. Taking a business with people inside starts a shootout, then everyone inside goes to jail.</li><li>Up to 6 units fight on the street. They move and hit in straight lines, never diagonally.</li><li>Guns, gear and cars come only from Dada, next to your cards. Drag an item onto a unit. Each unit holds one gun and one piece of gear, and the police take the gun if they go to jail.</li><li>Bbaby has no gun. She distracts an enemy next to her, so he can't attack on his next turn, and takes 2 credits. Protect her.</li><li>Dada also upgrades guns for 4 credits.</li><li>One-time cards turn a fight. A Snitch adds heat to an enemy, a Rapper bails out 3 of your people, and Get Back makes units next to each other stronger until your next turn. Each is gone once you play it.</li><li>A Trackhawk seats two. Drive it along the streets and the back alley, or do a drive-by: each rider shoots and nobody shoots back.</li><li>Every attack adds heat. At 5, a unit goes to jail when your turn ends.</li><li>The feds come for hot crews. End your turn with 3 units at 3 heat or more and they start watching you, or 2 if you hold more businesses than Hector. Still too hot a turn later, and they jail all of those units and you pay 2 credits for each. Units cool off by not attacking, and faster in cover.</li><li>Rob the register. Every business fills with cash while one crew holds it, and whoever takes it grabs that cash. The crew with more businesses fills up four times as fast, and the strip club holds double.</li><li>Twist two fingers on the map to turn your view. On a keyboard, press Q or E.</li><li>Granny and the Religious OG sometimes walk by. Shooting near her adds 2 heat, and nobody can shoot near him.</li><li>From 11:00 on the match clock, the crew with fewer businesses pays legal fees that climb every minute. Both pay on a tie.</li></ul>
+<ul><li>Take businesses. Each pays 2 credits a turn, lets you deploy on the tiles around it and has its own perk. Tap one to see it.</li><li>Dealer, Trapper and Lex work inside your businesses, two in each. Spice earns the most, but only at the strip club. Taking a business with people inside starts a shootout, then everyone inside goes to jail.</li><li>Up to 6 units fight on the street. They move and hit in straight lines, never diagonally.</li><li>Guns, gear and cars come only from Dada, next to your cards. Drag an item onto a unit. Each unit holds one gun and one piece of gear, and the police take the gun if they go to jail.</li><li>Bbaby has no gun. She distracts an enemy next to her, so he can't attack on his next turn, and takes 2 credits. Protect her.</li><li>Dada also upgrades guns for 4 credits.</li><li>One-time cards turn a fight. A Snitch adds heat to an enemy, a Rapper bails out 3 of your people, and Get Back makes units next to each other stronger until your next turn. Each is gone once you play it.</li><li>A Trackhawk seats two. Drive it along the streets and the back alley, or do a drive-by: each rider shoots and nobody shoots back.</li><li>Every attack adds heat. At 5, a unit goes to jail when your turn ends.</li><li>The feds come for hot crews. End your turn with 3 units at 3 heat or more and they start watching you, or 2 if you hold more businesses than Hector. Still too hot a turn later, and they jail all of those units and you pay 2 credits for each. Units cool off by not attacking, and faster in cover.</li><li>Don't sit on the strip club. It gains 1 heat each turn you hold it. At 5, walk away before your turn ends, or the police bust it: everyone inside goes to jail and you pay 6 credits. Tap the club to take workers out or walk away. It cools by 1 each turn you stay out.</li><li>Rob the register. Every business fills with cash while one crew holds it, and whoever takes it grabs that cash. The crew with more businesses fills up four times as fast, and the strip club holds double.</li><li>Twist two fingers on the map to turn your view. On a keyboard, press Q or E.</li><li>Granny and the Religious OG sometimes walk by. Shooting near her adds 2 heat, and nobody can shoot near him.</li><li>From 11:00 on the match clock, the crew with fewer businesses pays legal fees that climb every minute. Both pay on a tie.</li></ul>
 <div class="row"><button id="pm">Muscle deck</button><button id="pe">Money deck</button><button id="ed" aria-expanded="false">Edit cards</button><span id="cnt"></span></div>
 <div id="cards" hidden></div><div class="row" role="group" aria-label="Difficulty" style="margin-top:10px"><button id="de">Easy</button><button id="dn">Normal</button><span id="dt"></span></div><div class="row" style="margin-top:14px"><button class="go" id="play">Start match</button><label class="row"><input type="checkbox" id="timed" checked> 60-second turns</label></div></dialog>
 <dialog id="cells"><h2>In jail</h2><p>Bail costs half the card, and more each time. A unit comes back on your turf or right beside it, as close as it can to where it was arrested, and acts next turn.</p><div id="jail" class="goods"></div><button id="shut2">Close</button></dialog>
@@ -4617,7 +4622,7 @@ const WALK={};for(const p of TILES){const d=WALK[p]={[p]:0},q=[p];for(const a of
 const cardable=n=>!C[n].k||C[n].k==='work'||C[n].k==='once';
 const PRE={muscle:{YN:3,'Gang Member':3,'Real One':3,Capo:3,Slime:2,Bbaby:2,Dealer:3,Trapper:3,Spice:1,Lex:1,Snitch:2,Rapper:2,'Get Back':2},
 money:{YN:2,'Gang Member':3,'Real One':3,Slime:3,Capo:3,Bbaby:2,Dealer:3,Trapper:3,Spice:1,Lex:1,Snitch:2,Rapper:2,'Get Back':2}};
-const T={cr:[12,19],ch:9,cap:4,start:660,step:2,open:7,draw:2,floor:6,max:9,turn:60,crew:6,room:2,deck:30,copies:3,base:2,up:4,seats:2,drive:6,ride:5,crash:2,tap:3,tip:2,rideHeat:2,stripes:2,pay:2,ink:3,club:4,clubCards:1,npcEvery:4,npcStay:2,npcR:1,granny:2,guard:3,prize:3,save:3,nerve:2,hop:11,slip:13,idle:.22,reg:[1,3],regBig:[4,15],regClub:2,hot:3,feds:[3,2],fine:2,wary:1}; // reg: cash a register gains each turn and the most it holds, regBig: the same for the crew with more businesses, regClub: how many times that at the strip club. hot: the heat the feds look for, feds: how many hot units bring them, for a crew and for the bigger empire, fine: CR per arrest
+const T={cr:[12,19],ch:9,cap:4,start:660,step:2,open:7,draw:2,floor:6,max:9,turn:60,crew:6,room:2,deck:30,copies:3,base:2,up:4,seats:2,drive:6,ride:5,crash:2,tap:3,tip:2,rideHeat:2,stripes:2,pay:2,ink:3,club:4,clubCards:1,npcEvery:4,npcStay:2,npcR:1,granny:2,guard:3,prize:3,save:3,nerve:2,hop:11,slip:13,idle:.22,reg:[1,3],regBig:[4,15],regClub:2,hot:3,feds:[3,2],fine:2,wary:1,bust:5,bustFine:6}; // bust: club heat that brings the police, bustFine: what the owner pays for it. reg: cash a register gains each turn and the most it holds, regBig: the same for the crew with more businesses, regClub: how many times that at the strip club. hot: the heat the feds look for, feds: how many hot units bring them, for a crew and for the bigger empire, fine: CR per arrest
 // // pacing: starting credits, commander health, when legal fees begin, CR per minute, hand sizes, turn seconds, most units on the street, workers per business, deck size, copies of a card, longest drive, visitors
 const most=n=>C[n].max||T.copies;
 const NAME=['Gotti','Hector'];
@@ -4638,7 +4643,7 @@ function draw1(o){ // with no fighter in hand, the next card is always a fighter
   if(!h.some(fighter)){let k=d.findLastIndex(fighter);if(k<0){const j=S.used[o].findLastIndex(fighter);if(j>=0){d.push(S.used[o].splice(j,1)[0]);k=d.length-1}}if(k>=0)i=k}h.push(d.splice(i<0?d.length-1:i,1)[0]);
   h.sort((a,b)=>(KIND[C[a].k]||0)-(KIND[C[b].k]||0)||C[a].c-C[b].c||(a<b?-1:1))}
 function newGame(d0,d1,easy=false){
-  S={map:11,fed:[false,false],cars:[],easy,t:-1,round:0,id:1,clock:0,cr:[...T.cr],ch:[T.ch,T.ch],used:[[],[]],deck:[shuf(list(d0)),shuf(list(d1))],hand:[[],[]],units:[],work:{},civ:['8,6','5,5','11,5','8,2'],npc:null,own:{'3,3':0,'2,6':0,'13,3':1,'14,6':1},reg:{},feds:[0,0],jail:[[],[]],cd:[0,0],log:[],over:null};
+  S={map:11,fed:[false,false],cars:[],easy,t:-1,round:0,id:1,clock:0,cr:[...T.cr],ch:[T.ch,T.ch],used:[[],[]],deck:[shuf(list(d0)),shuf(list(d1))],hand:[[],[]],units:[],work:{},civ:['8,6','5,5','11,5','8,2'],npc:null,own:{'3,3':0,'2,6':0,'13,3':1,'14,6':1},reg:{},feds:[0,0],vice:[0,0],jail:[[],[]],cd:[0,0],log:[],over:null};
   for(const o of[0,1])for(let i=0;i<T.open;i++)draw1(o);
   startTurn();
 }
@@ -4682,12 +4687,22 @@ const circle=p=>S.npc&&dx(S.npc.p,p)<=T.npcR&&dy(S.npc.p,p)<=T.npcR?S.npc.n:null
 const hush=p=>circle(p)==='Religious OG';
 function visit(){const v=S.npc;if(v){if(S.round>=v.until){say(`${v.n} heads home.`);S.npc=null}else{const f=NB[v.p].filter(z=>!busy(z)&&!BIZ[z]);if(f.length)v.p=f[Math.random()*f.length|0]}}
   else if(S.round%T.npcEvery===3){const f=TILES.filter(p=>!WALL.has(p)&&!BIZ[p]&&!busy(p)&&XY[p][0]>5&&XY[p][0]<11);S.last=S.last==null?Math.random()*2|0:1-S.last;const n=['Granny','Religious OG'][S.last];S.npc={n,p:f[Math.random()*f.length|0],until:S.round+T.npcStay};say(n==='Granny'?`Granny is out for a walk. Shooting near her adds ${T.granny} heat.`:'Religious OG is out preaching. Nobody can shoot near him.');emit(S.npc.p,n)}}
+// Club heat: the strip club draws the police to the crew that holds it, 1 heat a turn. It cools by 1 on every turn that crew doesn't hold it.
+// A crew that still holds it at full heat when its turn ends gets busted, so the owner has to walk away in time.
+const vice=o=>S.vice?.[o]||0,clubHot=o=>S.own[CLUB]===o&&vice(o)>=T.bust;
+function bust(o){if(!clubHot(o))return;const w=inside(CLUB),u=at(CLUB),n=w.map(j=>j.n);for(const j of w)S.jail[o].push({n:j.n,t:0,b:j.b||0,p:CLUB});if(u&&u.o===o){n.push(u.n);lockUp(u)}
+  S.work[CLUB]=[];S.reg[CLUB]=0;delete S.own[CLUB];const k=take(o,T.bustFine);say(`The police bust the strip club. ${NAME[o]} pays ${k} CR${n.length?`, and ${n.join(', ')} go${n.length>1?'':'es'} to jail`:''}.`);emit(CLUB,'bust',{o,n,k})}
+// Workers can leave the club for free. They go to the nearest business of their crew with room, or back to the hand.
+function pull(o,i){const j=S.own[CLUB]===o&&inside(CLUB)[i];if(!j)return;S.work[CLUB]=inside(CLUB).filter(x=>x!==j);const p=room(o,j.n).filter(b=>b!==CLUB).sort((a,b)=>WALK[CLUB][a]-WALK[CLUB][b])[0];if(p)(S.work[p]??=[]).push(j);else S.hand[o].push(j.n);say(`${j.n} leaves the strip club ${p?`for the ${bn(p)}`:`and goes back to ${o?"Hector's":'your'} hand`}.`,o);return p||'hand'}
+// Walking away: everyone inside gets out and the club is nobody's. The cash stays in the register for the next crew.
+function walk(o){if(S.own[CLUB]!==o)return false;while(inside(CLUB).length)pull(o,0);delete S.own[CLUB];S.ex=o;say(`${NAME[o]} walks away from the strip club.`);emit(CLUB,'walked');return true}
 function startTurn(){
   S.t++;const o=me();if(!o){S.round++;visit()}
   for(const u of gang(o)){if(u.gb){u.gb=0;u.hp=Math.min(u.hp,u.was??C[u.n].s[1])}u.fresh=u.moved=u.acted=u.shot=u.twice=false;u.held=!!u.charm;u.charm=false;if(u.cdt)u.cdt--}
   for(const c of cars(o))c.fresh=c.moved=c.acted=false;
   if(S.cd[o])S.cd[o]--;S.fed[o]=false;
   if(perk(o,'AUTO'))for(const c of cars(o))c.hp=Math.min(C[c.n].hp,c.hp+3);
+  S.vice[o]=Math.max(0,Math.min(T.bust,vice(o)+(S.own[CLUB]===o?1:-1)));if(clubHot(o))emit(CLUB,'club hot',{o});
   const g=income(o);S.cr[o]+=g;say(`${NAME[o]} collects ${g} CR.`);
   for(const b of shops(o)){const[k,m]=fills(o,b);S.reg[b]=Math.max(reg(b),Math.min(m,reg(b)+k))}
   const f=fee(o);if(f){S.cr[o]-=f;say(`${NAME[o]} pays ${f} CR in legal fees.`)}
@@ -4709,16 +4724,18 @@ function endTurn(){
     if(u.heat>=5){lockUp(u);say(`Police take ${u.n} to jail${u.eq?` and keep the ${u.eq}`:''}.`)}
     else if(!u.shot)u.heat=Math.max(0,u.heat-(ALLEY.has(u.p)?2:1)-(perk(o,'DONUTS')?1:0));
   }
-  feds(o);check();if(S.over)return;
+  bust(o);feds(o);check();if(S.over)return;
   if(o)S.civ=S.civ.reduce((a,c,i)=>{const f=NB[c].filter(z=>!busy(z)&&quiet(z)&&!a.includes(z));a[i]=f.length?f[Math.random()*f.length|0]:c;return a},[...S.civ]);
   startTurn();
 }
 function reach(u){const R={[u.p]:0},q=[u.p];if(!u.moved&&!u.acted)for(const p of q)if(R[p]<mv(u))for(const z of NB[p])if(!(z in R)&&!HQ.includes(z)&&S.npc?.p!==z&&((at(z)||carAt(z))?.o??u.o)===u.o){R[z]=R[p]+1;q.push(z)}
   for(const p in R)if(p!==u.p&&(blocked(p)||!enters(u,p)))delete R[p];return R}
 // Taking a business sends everyone working inside to jail, where their crew can bail them out.
-function claim(o,p){for(const j of inside(p)){S.jail[1-o].push({n:j.n,t:0,b:j.b||0,p});say(`${j.n} is caught in the raid.`,1-o)}S.work[p]=[];S.own[p]=o;S.reg[p]=0}
+function claim(o,p){for(const j of inside(p)){S.jail[1-o].push({n:j.n,t:0,b:j.b||0,p});say(`${j.n} is caught in the raid.`,1-o)}S.work[p]=[];if(S.own[p]!=null||S.ex!==o)S.reg[p]=0;S.own[p]=o}
 // Robbing the register, before the place changes hands.
-function rob(o,p){const k=S.own[p]===1-o?reg(p):0;if(!k)return;S.cr[o]+=k;S.robbed=(S.robbed||0)+k;say(`${NAME[o]}'s crew robs the ${bn(p)}: ${k} CR from the register.`,o);emit(p,'+'+k+' CR')}
+// The cash a crew would grab at a business. Nobody robs a club they just walked away from: that cash waits for the other crew.
+const prey=(o,p)=>S.own[p]===o||S.own[p]==null&&S.ex===o?0:reg(p);
+function rob(o,p){const k=prey(o,p);if(!k)return;S.cr[o]+=k;S.robbed=(S.robbed||0)+k;say(`${NAME[o]}'s crew robs the ${bn(p)}: ${k} CR from the register.`,o);emit(p,'+'+k+' CR')}
 // Taking a business with people inside starts a shootout: everyone inside shoots back for 1, and it uses the unit's attack. If he is still standing, the place is his.
 const staffed=(o,p)=>!!BIZ[p]&&S.own[p]===1-o&&inside(p).length>0;
 function storm(u,p){if(!staffed(u.o,p)||!armed(u)||u.held||u.acted||hush(p))return null;const l=inside(p),ret=u.gear==='Quick Draw'&&!u.shot?0:Math.max(1,l.length-vest(u));return{ret,falls:ret>=u.hp,heat:hg(u)+extra(u,p,p)}}
@@ -4818,7 +4835,7 @@ function aiCar(o,easy){const e=1-o;for(const c of cars(o)){if(c.fresh||!riders(c
   if(!c.moved&&out.length&&goals.length){const R=roads(c),f=p=>Math.min(...goals.map(g=>WALK[p][g]-(g===CLUB?T.prize:0)))+risk(p)*.5,d=Object.keys(R).sort((a,b)=>f(a)-f(b))[0];if(f(d)<=f(c.p)-2){drive(c,d);return d}}
   const u=out.find(u=>u.heat>1||!c.moved)||(goals.some(g=>WALK[c.p][g]<=3)?out[0]:null);if(u){const p=shuf(exits(u).filter(p=>!staffed(o,p))).sort((a,b)=>WALK[a][HQ[e]]-WALK[b][HQ[e]])[0];if(p){leave(u,p);return p}}}return null}
 // How much a business is worth to a crew beyond its credits, right now.
-const lure=(o,b)=>({'STRIP CLUB':T.prize,TACOS:.8,LAUNDRY:S.clock>T.start-120&&biz(o)<=biz(1-o)?2:.2,AUTO:cars(o).length?1:.4,PAWN:1,LIQUOR:.6,SMOKES:S.hand[o].filter(n=>C[n].k==='once').length*.5,DONUTS:crew(o).filter(u=>u.heat>1).length*.5,BARBER:S.jail[o].length?1.5:.4,PIZZA:.9,TATTOO:.7}[BIZ[b]]);
+const lure=(o,b)=>({'STRIP CLUB':T.prize-(vice(o)>=T.bust-1?5:vice(o)>1?1:0),TACOS:.8,LAUNDRY:S.clock>T.start-120&&biz(o)<=biz(1-o)?2:.2,AUTO:cars(o).length?1:.4,PAWN:1,LIQUOR:.6,SMOKES:S.hand[o].filter(n=>C[n].k==='once').length*.5,DONUTS:crew(o).filter(u=>u.heat>1).length*.5,BARBER:S.jail[o].length?1.5:.4,PIZZA:.9,TATTOO:.7}[BIZ[b]]);
 // The computer keeps a one-time card until it does real good: [how much, card, tile].
 function trick(o,ok){let b=null;for(const[i,n]of S.hand[o].entries()){if(C[n].k!=='once'||!ok(cost(o,n)))continue;
   for(const p of marks(o,n)){const u=at(p),w=n==='Snitch'?(u.heat>=3?4+C[u.n].c+(u.k||0)*2:0)+(u.heat+2>=T.hot+cools(u)&&u.heat<T.hot+cools(u)&&watched(1-o)&&stay(1-o).length+1>=watched(1-o)?8:0):n==='Get Back'?near(o,p).filter(v=>!v.gb).reduce((a,v)=>{const l=[...crew(1-o),...cars(1-o)].map(f=>D(f.p,v.p)),m=Math.min(D(HQ[1-o],v.p),...l);return a+(armed(v)&&!v.acted&&!v.fresh&&v.heat<4&&m<=mv(v)+rng(v)?3:m<=4?1.5:0)},0):dear(o).filter(j=>bailTo(o,j)).slice(0,3).reduce((a,j)=>a+bailCost(j,o),0)*1.6;
@@ -4828,11 +4845,11 @@ function trick(o,ok){let b=null;for(const[i,n]of S.hand[o].entries()){if(C[n].k!
 function risky(o,u,h){if(h<T.hot)return 0;const l=stay(o).filter(v=>v!==u).length+1,n=watched(o)||need(o);if(watched(o))return l>=n?T.wary*(l===n?l*7:9):1;return l>=n?T.wary*2.5:T.wary*.6}
 function aiStep(){
   const o=me(),e=1-o,easy=S.easy&&o===1,wise=!easy||S.round%2,foe=crew(e),nf=fee(o,S.clock+75),res=2+nf,ok=k=>S.cr[o]-k>=res;
-  const spot=n=>{if(C[n].k)return shuf(room(o,n)).sort((a,b)=>D(b,HQ[e])-D(a,HQ[e])||inside(a).length-inside(b).length)[0];if(full(o))return;const l=raid(o),q=l.length?freeTurf(o).filter(p=>backup(o,p)&&l.some(v=>D(v.p,p)===1)):[];if(q.length)return shuf(q)[0];return shuf(freeTurf(o)).sort((a,b)=>WALK[a][HQ[e]]-WALK[b][HQ[e]])[0]};
+  const spot=n=>{if(C[n].only&&vice(o)>T.bust-3)return;if(C[n].k)return shuf(room(o,n)).sort((a,b)=>D(b,HQ[e])-D(a,HQ[e])||inside(a).length-inside(b).length)[0];if(full(o))return;const l=raid(o),q=l.length?freeTurf(o).filter(p=>backup(o,p)&&l.some(v=>D(v.p,p)===1)):[];if(q.length)return shuf(q)[0];return shuf(freeTurf(o)).sort((a,b)=>WALK[a][HQ[e]]-WALK[b][HQ[e]])[0]};
   if(!(easy&&Math.random()<.6)){const t=trick(o,ok);if(t&&play(o,t[1],t[2]))return t[2]}
   for(const[i,j]of S.jail[o].entries()){const p=bailTo(o,j);if(p&&ok(bailCost(j,o))){bail(o,i);return p}}
   const drove=aiCar(o,easy);if(drove)return drove;
-  if(!S.cd[o]&&ok(3)){if(o){const l=buyable(o),b=l.includes(CLUB)?CLUB:l[0];if(b){power(o,b);return b}}else{const u=crew(o).filter(u=>u.heat>=4||watched(o)&&stay(o).length>=watched(o)&&after(u)>=T.hot).sort((a,b)=>C[b.n].c-C[a.n].c)[0];if(u){power(o,u);return u.p}}}
+  if(!S.cd[o]&&ok(3)){if(o){const l=buyable(o),b=l.includes(CLUB)&&vice(o)<3?CLUB:l.filter(b=>b!==CLUB)[0];if(b){power(o,b);return b}}else{const u=crew(o).filter(u=>u.heat>=4||watched(o)&&stay(o).length>=watched(o)&&after(u)>=T.hot).sort((a,b)=>C[b.n].c-C[a.n].c)[0];if(u){power(o,u);return u.p}}}
   const best=(a,b)=>ap(b)-ap(a)||hp(b)-hp(a),lot=()=>shuf(garage(o)).sort((a,b)=>WALK[a][HQ[e]]-WALK[b][HQ[e]])[0],suits=n=>crew(o).filter(u=>!u[slot(n)]&&wants(u,n)&&u.heat<5&&(!['Silencer','Ski Mask'].includes(n)||C[u.n].s[3]>1)).sort(best)[0];
   const early=S.round<4,rank=n=>C[n].s||C[n].k==='work'?(early===!!C[n].k?0:1):2;
   for(const[n,i]of S.hand[o].map((n,i)=>[n,i]).sort((a,b)=>rank(a[0])-rank(b[0]))){const c=C[n];if(!ok(cost(o,n)))continue;
@@ -4846,7 +4863,7 @@ function aiStep(){
     u.ai=S.t;if(easy&&Math.random()<T.idle)continue;const R=reach(u);let pick=null;const top=(s,p,q)=>{s+=Math.random()*(easy?T.slip:1);if(!pick||s>pick.s)pick={s,p,q}};
     if(u.n==='Bbaby')for(const p in R)for(const q of NB[p]){const v=at(q);if(v&&v.o===e&&!v.charm&&armed(v))top(6+ap(v)+C[v.n].c/2+(ALLEY.has(p)?1:0)-1.5*crew(e).filter(w=>w!==v&&D(w.p,p)<=2).length,p,q)}
     for(const p in R){
-      if(BIZ[p]&&S.own[p]!==o){const f=staffed(o,p)&&storm(u,p);if(!f||!f.falls&&u.heat+f.heat<5)top(7+5*inside(p).length+lure(o,p)+(S.own[p]===e?reg(p)*.8:0)-(f?f.ret*1.3+f.heat*.4+(wise?risky(o,u,u.heat+f.heat):0):0),p,null)}
+      if(BIZ[p]&&S.own[p]!==o){const f=staffed(o,p)&&storm(u,p);if(!f||!f.falls&&u.heat+f.heat<5)top(7+5*inside(p).length+lure(o,p)+prey(o,p)*.8-(f?f.ret*1.3+f.heat*.4+(wise?risky(o,u,u.heat+f.heat):0):0),p,null)}
       if(p!==u.p&&staffed(o,p))continue;
       for(const q of[HQ[e],...foe.map(v=>v.p),...cars(e).map(c=>c.p)]){const f=hit(u,q,p);if(!f)continue;const v=f.v;
         if(!v&&f.kill){top(99,p,q);continue}
@@ -4857,13 +4874,15 @@ function aiStep(){
     const ride1=u.heat<2&&(!pick||pick.s<T.hop)&&boards(u)[0];if(ride1&&!ride1.acted&&Math.random()<.8){board(u,ride1);return ride1.p}
     if(pick){if(pick.p!==u.p)move(u,pick.p);if(pick.q&&S.units.includes(u))armed(u)?attack(u,pick.q):charm(u,pick.q);return pick.q||pick.p}
     if(u.moved)continue;
-    const W=WALK[u.p],goals=shuf(Object.keys(BIZ).filter(b=>S.own[b]!==o&&!at(b))),by=l=>l.sort((a,b)=>W[a]-W[b])[0],far=b=>W[b]-lure(o,b)-(S.own[b]===e?reg(b)*.4:0)-2*inside(b).length+3*crew(o).filter(v=>v!==u&&WALK[v.p][b]<W[b]).length; // spread out: skip what a crewmate is closer to
+    const W=WALK[u.p],goals=shuf(Object.keys(BIZ).filter(b=>S.own[b]!==o&&!at(b))),by=l=>l.sort((a,b)=>W[a]-W[b])[0],far=b=>W[b]-lure(o,b)-prey(o,b)*.4-2*inside(b).length+3*crew(o).filter(v=>v!==u&&WALK[v.p][b]<W[b]).length; // spread out: skip what a crewmate is closer to
     let g=goals.sort((a,b)=>far(a)-far(b))[0];
     if(!g||Math.random()<.45)g=HQ[e];
     if(u.heat>=4||watched(o)&&u.heat>T.hot)g=by([...ALLEY]);
     const p=shuf(Object.keys(R).filter(p=>p===u.p||!staffed(o,p))).sort((a,b)=>WALK[a][g]-WALK[b][g]||ALLEY.has(b)-ALLEY.has(a))[0];
     if(p!==u.p){move(u,p);return p}
   }
+  // Last thing in the turn: leave a hot club, unless the cash in it would go straight to the rival and a bust costs less.
+  if(clubHot(o)&&!(easy&&Math.random()<.5)){const u=at(CLUB),near=Math.min(9,...foe.map(v=>WALK[v.p][CLUB]-mv(v))),lose=T.bustFine+inside(CLUB).length*3+(u&&u.o===o?C[u.n].c:0);if(reg(CLUB)*(near<1?1:.3)<=lose&&walk(o))return CLUB}
   for(const u of crew(o))delete u.ai;return null}
 
 const RULES={drive};</script>
@@ -5310,14 +5329,20 @@ const FED='<svg class="badge" viewBox="0 0 64 64" aria-hidden="true"><path d="M3
 const units=k=>k+' unit'+(k>1?'s':'');
 function fedNote(t,ex,p){const o=ex?ex.o:HQ.indexOf(p),who=o?"Hector's crew":'your crew';
   if(t==='feds')note(`${FED}<b>The feds are watching ${who}</b><small>${units(ex.l.length)} with ${T.hot} heat or more. ${o?'He has':'You have'} one turn to cool down.</small>`,'fed',4600);
-  else if(t==='sweep')note(`${FED}<b>Fed Sweep on ${who}</b><small>${ex.n.join(', ')} in jail, and ${o?'Hector pays':'you pay'} ${ex.k} CR.</small>`,'fed hit',4600);
+  else if(t==='sweep')note(`${FED}<b>Fed Sweep on ${who}</b><small>${ex.n.join(', ')} in jail, and ${o?'Hector pays':'you pay'} ${ex.k} CR.</small>`,'fed alarm',4600);
   else note(`${FED}<b>The feds back off</b><small>${o?"Hector's crew":'Your crew'} cooled down in time.</small>`,'fed ok')}
 // The strip under each leader's credits: who the feds are after, and what ending the turn now would do.
 function fedStrip(o){const l=stay(o).length,w=watched(o),n=w||need(o),mine=o===0&&S.t%2===0&&!S.over;
   if(w)return mine||o===me()?l>=n?[o?`Feds: must cool ${units(l-n+1)}`:`Feds: ${units(l)} go to jail if you end now`,'bad']:['Feds watching: cool enough','ok']:[`Feds watching: ${units(hots(o).length)} hot`,'bad'];
   return mine&&l>=n?[`${units(l)} too hot: feds will watch you`,'warn']:null}
+const COP=FED.replace('font-size="13"','font-size="11"').replace('FEDS','POLICE').replace('font-size="11"','font-size="10"');
+function clubNote(t,ex){const o=ex?.o??1-(S.t%2?0:1),who=o?"Hector's club":'your club';
+  if(t==='club hot'){if(!o)note(`${COP}<b>The police are onto your club</b><small>Walk away this turn, or they bust it when your turn ends.</small>`,'fed alarm',4600)}
+  else if(t==='bust')note(`${COP}<b>The police bust ${who}</b><small>${ex.n.length?ex.n.join(', ')+' in jail, and ':''}${o?'Hector pays':'you pay'} ${ex.k} CR. Nobody owns it now.</small>`,'fed alarm',4600);
+  else if(S.t%2)note(`${COP}<b>Hector walks away from the club</b><small>It is open to anyone${reg(CLUB)?`, with ${reg(CLUB)} CR in the register`:''}.</small>`,'fed',4600)}
+const clubStrip=o=>S.own[CLUB]!==o||S.over?null:clubHot(o)&&o===0&&S.t%2===0?['Club bust if you end now: walk away','bad']:vice(o)===T.bust-1?['Club almost too hot','warn']:null;
 emit=(p,t,ex)=>{if(!$('fx')||!started)return;if(scene?.hold)return void scene.late.push([p,t,ex]);if(t==='plug')return;if(t==='card'){if(ex.o){note(`${art(ex.n)}<b>Hector plays ${ex.n}</b><small>${C[ex.n].d}</small>`)}return}
-  if(t==='feds'||t==='sweep'||t==='feds off'){fedNote(t,ex,p);return}if(t==='ride'||t==='drive'){if(live3&&slow<2&&!calm.matches)drive(ex.car.id,ex.path,t==='ride');return}if(t==='jail'&&live3&&slow<2&&!calm.matches)cops(p,PAVED);if(t==='wreck')t='−Wrecked';const[x,y]=stand(p),mk=(n,a)=>{const g=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)g.setAttribute(k,a[k]);$('fx').append(g);setTimeout(()=>g.remove(),1100);return g};
+  if(t==='feds'||t==='sweep'||t==='feds off'){fedNote(t,ex,p);return}if(t==='club hot'||t==='bust'||t==='walked'){clubNote(t,ex);if(t==='bust'&&live3&&slow<2&&!calm.matches)cops(p,PAVED);return}if(t==='ride'||t==='drive'){if(live3&&slow<2&&!calm.matches)drive(ex.car.id,ex.path,t==='ride');return}if(t==='jail'&&live3&&slow<2&&!calm.matches)cops(p,PAVED);if(t==='wreck')t='−Wrecked';const[x,y]=stand(p),mk=(n,a)=>{const g=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)g.setAttribute(k,a[k]);$('fx').append(g);setTimeout(()=>g.remove(),1100);return g};
   if(/^−(\d+$|W)/.test(t))mk('path',{class:'bang',fill:'#ffe37a',stroke:'#ff7a1f','stroke-width':3,d:'M'+Array.from({length:18},(_,i)=>{const q=i%2?11:30+i%4*3,a=i*Math.PI/9;return[(x+q*Math.cos(a)).toFixed(1),(y-24+q*Math.sin(a)*.85).toFixed(1)]}).join('L')+'z'});
   mk('text',{x,y:y-34-14*$('fx').childElementCount%40,'text-anchor':'middle','font-size':24,fill:'#fff',stroke:INK,'stroke-width':5,'paint-order':'stroke',class:'fx'}).textContent=t==='−Wrecked'?'Wrecked':t};
 $('ch0').textContent=T.ch;let started=false,left=T.turn;
@@ -5370,7 +5395,7 @@ setInterval(()=>{if(!started||S.over||document.hidden||scene)return;S.clock++;
   if(S.t%2===0&&$('timed').checked&&--left<=0)return $('end').click();
   if(hour()&&live3)frame(0,true);if(S.clock===T.start)draw();else tick()},1000);
 const unit=()=>sel?.k==='unit'&&S.units.find(u=>u.id===sel.id&&!u.car),ride0=()=>sel?.k==='car'&&S.cars.find(c=>c.id===sel.id);
-const loot=p=>BIZ[p]&&S.own[p]===1&&reg(p)?` +${reg(p)} CR`:'';
+const loot=p=>BIZ[p]&&prey(0,p)?` +${prey(0,p)} CR`:'';
 function options(){ // tile -> {do, tag, c}
   const o={};if(S.t%2||S.over||busyAI||!started)return o;const u=unit(),car=ride0(),keep=()=>{old=JSON.stringify(S)};
   for(const c of cars(0))o[c.p]={f:()=>{sel={k:'car',id:c.id}},l:'Select Trackhawk'};
@@ -5425,6 +5450,9 @@ const tips=op=>{if(scene?.hold)return;aimNow(op);if(drag?.far)return $('tips').i
 const flag=(x,y,o,h=26)=>`<path d="M${x} ${y}v${-h}" stroke="${INK}" stroke-width="3"/><path d="M${x-9} ${y-h}h18v17l-9 7-9-7z" fill="${o==null?'#8d8a84':COL[o]}" stroke="${o==null?'#d3cec4':GLOW[o]}" stroke-width="2"/><path d="M${x} ${y-h+4}l1.800 4 4.200.3-3.200 2.800 1 4.200-3.800-2.300-3.800 2.300 1-4.200-3.200-2.800 4.200-.3z" fill="#fff"/>`;
 // Cash in the register: a green bill beside the flag, gold once it is worth a trip.
 const cash=(x,y,p)=>{const k=reg(p);if(!k)return'';const w=k>9?36:30,big=k>=8;return`<g class="cash"><rect x="${x+11}" y="${y-16}" width="${w}" height="17" rx="3.500" fill="${big?'#ffd23e':'#2f7d46'}" stroke="${INK}" stroke-width="2"/><text x="${x+11+w/2}" y="${y-2.500}" font-size="14" font-weight="800" text-anchor="middle" fill="${big?'#1b1508':'#fff'}">$${k}</text></g>`};
+// Club heat: the same five steps as under a unit, above the club's flag, for the crew that owns it.
+const clubBar=(x,y)=>{const o=S.own[CLUB],k=o==null?0:vice(o);if(!k)return'';const c=k>=T.bust?'#6fa3ff':k>=3?'#ff6a2b':'#ffa04a';let s=`<g class="cash clubheat"><rect x="${x-25}" y="${y}" width="50" height="10" rx="3" fill="${INK}"/>`;for(let i=0;i<T.bust;i++)s+=`<rect x="${x-22.500+i*9.200}" y="${y+2}" width="8" height="6" rx="1.500" fill="${i<k?c:'#45433f'}"/>`;
+  if(k>=T.bust)s+=`<g class="siren"><rect x="${x-13}" y="${y-13}" width="26" height="11" rx="4" fill="${INK}"/><rect class="s1" x="${x-11}" y="${y-11}" width="10.500" height="7" rx="2.500" fill="#ff3b3b"/><rect class="s2" x="${x+.5}" y="${y-11}" width="10.500" height="7" rx="2.500" fill="#4a86ff"/></g>`;return s+'</g>'};
 // Hot units while the feds are watching: a red and blue light over the head.
 const siren=u=>{const[x,y]=stand(u.p,.62);return`<g class="siren"><rect x="${x-13}" y="${y-17}" width="26" height="11" rx="4" fill="${INK}"/><rect class="s1" x="${x-11}" y="${y-15}" width="10.500" height="7" rx="2.500" fill="#ff3b3b"/><rect class="s2" x="${x+.5}" y="${y-15}" width="10.500" height="7" rx="2.500" fill="#4a86ff"/></g>`};
 // Business name plate with one slot per worker.
@@ -5445,7 +5473,7 @@ function draw(){if(scene?.hold)return; // the map waits while the arrow shows wh
   const laid=[],small=p=>!inside(p).length&&!op[p]?.c&&hov!==p&&!(sel?.k==='look'&&sel.p===p),foot=[...foot3,...S.cars].map(v=>stand(v.p)),room=(p,W,ys)=>{const x=ctr(p)[0];return ys.map((v,i)=>[v,i*.1+foot.reduce((n,[a,b])=>n+(Math.abs(a-x)<W/2+18?(b+22>v&&b+9<v+19?3:0)+(b>v&&b-38<v+19?2:0):0),0)+laid.reduce((n,[a,b,w])=>n+(Math.abs(a-x)<(W+w)/2&&Math.abs(b-v)<20?6:0),0)]).sort((a,b)=>a[1]-b[1])[0][0]};
   for(const p of ALLEY){const[c,r]=p.split(',').map(Number),v=at(p);if(v)top+=shield(stand(p)[0]-27,feet(p)+15,.72,1);else{const[x,y]=at3(c+(LEFT()[0]+FRONT()[0])*.3,r+(LEFT()[1]+FRONT()[1])*.3);top+=shield(x,y)}}
   for(const v of foot3)top+=bar(v);for(const c of S.cars)top+=carBar(c);if(S.npc){const[x,y]=ctr(S.npc.p);top+=label(x,y+20,S.npc.n==='Granny'?'GRANNY':'RELIGIOUS OG',15,S.npc.n==='Granny'?'#dcb4ff':'#fff')}
-  for(const p in BIZ){const[c,r]=p.split(',').map(Number),x=ctr(p)[0],y=at3(c,r+.04,HGT[p])[1],yy=room(p,BIZ[p].length*8.7+50,[y-14,ctr(p)[1]+17,ctr(p)[1]+36]);if(small(p)){top+=flag(x,y-1,S.own[p],17)+cash(x,y-1,p);continue}laid.push([x,yy,BIZ[p].length*8.7+50,p]);if(yy===y-14)top+=flag(x,y-7,S.own[p],20);top+=plate(p,x,yy)+cash(x+BIZ[p].length*4.35+16,yy+8,p)}
+  for(const p in BIZ){const[c,r]=p.split(',').map(Number),x=ctr(p)[0],y=at3(c,r+.04,HGT[p])[1],yy=room(p,BIZ[p].length*8.7+50,[y-14,ctr(p)[1]+17,ctr(p)[1]+36]);if(small(p)){top+=flag(x,y-1,S.own[p],17)+cash(x,y-1,p)+(p===CLUB?clubBar(x,y-32):'');continue}laid.push([x,yy,BIZ[p].length*8.7+50,p]);if(yy===y-14)top+=flag(x,y-7,S.own[p],20);top+=plate(p,x,yy)+cash(x+BIZ[p].length*4.35+16,yy+8,p)+(p===CLUB?clubBar(x,yy===y-14?y-38:yy-12):'')}
   for(const o of[0,1])if(watched(o))for(const v of hots(o))if(!v.car)top+=siren(v);
   HQ.forEach((p,o)=>{const[c,r]=p.split(',').map(Number),[x,y]=at3(c,r,HGT[p]);top+=label(x,y-3,`HQ ${Math.max(0,S.ch[o])}`,18)});
   const zone=TILES.filter(p=>!WALL.has(p)&&(busy(p)||BIZ[p]||ALLEY.has(p))).sort((a,b)=>ctr(a)[1]-ctr(b)[1]).map(p=>{const[x]=stand(p),y=feet(p),b=at(p)||carAt(p)||S.civ.includes(p)||S.npc?.p===p,[bx,by]=BIZ[p]?at3(...p.split(',').map(Number),HGT[p]):[];return`<g class="spot" data-h="${p}">${tile(p,.9,'#0000')}${b?`<rect x="${x-15}" y="${y-52}" width="30" height="52" fill="#0000"/>`:''}${BIZ[p]?`<rect x="${bx-16}" y="${by-22}" width="32" height="32" fill="#0000"/>`:''}</g>`}).join('');
@@ -5453,7 +5481,7 @@ function draw(){if(scene?.hold)return; // the map waits while the arrow shows wh
   s+=zone+Object.entries(op).sort((a,b)=>ctr(a[0])[1]-ctr(b[0])[1]).map(([p,a])=>{const[x]=stand(p);return`<g class="hit" data-p="${p}" data-h="${p}" role="button" tabindex="0" aria-label="${a.l}">${tile(p,.94,'#0000','class="ring"')}${at(p)?`<rect x="${x-15}" y="${feet(p)-52}" width="30" height="52" fill="#0000"/>`:''}${a.g?label(x,BIZ[p]&&!at(p)&&laid.find(l=>l[3]===p)?.[1]+36||stand(p,at(p)?.62:.08)[1],a.g,a.h?27:17,a.h?'#ff9d92':'#c9eeff'):''}</g>`}).join('');
   if(locked&&!(op[locked]?.h||op[locked]?.s))locked=null;$('things').innerHTML=s;tips(op);fresh3=1;if(live3&&!started)frame(0,true);
   for(const o of[0,1]){const f=fee(o);$('h'+o).innerHTML=`<b>${Math.max(0,S.cr[o])} CR</b> <span style="color:${GLOW[o]}">+${income(o)}${f?` −${f}`:''}<span class="pt"> a turn</span></span>`;
-    {const q=fedStrip(o),e=$('f'+o);e.hidden=!q;e.className='feds '+(q?.[1]||'');e.textContent=q?.[0]||''}$('hp'+o).setAttribute('aria-label',`${S.ch[o]} of ${T.ch} health`);$('hp'+o).innerHTML=`<b>${Math.max(0,S.ch[o])}</b><span><i style="width:${Math.max(0,S.ch[o])/T.ch*100}%"></i></span>`}
+    {const q=[clubStrip(o),fedStrip(o)].filter(Boolean),e=$('f'+o);e.hidden=!q.length;e.className='feds '+(['bad','warn','ok'].find(k=>q.some(x=>x[1]===k))||'');e.innerHTML=q.map(x=>`<div>${x[0]}</div>`).join('')}$('hp'+o).setAttribute('aria-label',`${S.ch[o]} of ${T.ch} health`);$('hp'+o).innerHTML=`<b>${Math.max(0,S.ch[o])}</b><span><i style="width:${Math.max(0,S.ch[o])/T.ch*100}%"></i></span>`}
   tick();info(op);
   {const l=S.jail[0],b=$('bail');b.disabled=!l.length;b.innerHTML=`Bail${l.length?`<i>${l.length}</i>`:''}`;b.setAttribute('aria-label',l.length?`Bail, ${l.length} in jail`:'Bail, nobody in jail');
     $('jail').innerHTML=l.map((j,i)=>{const p=bailTo(0,j),k=bailCost(j,0),no=S.t%2||S.over?'Wait for your turn':!p?C[j.n].only?'Needs the strip club, with room':worker(j.n)?'No business with room':`Street crew is full`:!can(0,k)?'Not enough credits':'';return`<button data-b="${i}" ${no?'disabled':''}>${art(j.n)}<b><span>${j.n}${j.k?' '+'<i class="chev"></i>'.repeat(j.k):''}</span><em>${k} CR</em></b><small>${3-j.t} turn${j.t<2?'s':''} left. ${no||(worker(j.n)?`Back to work at the ${bn(p)}`:'Comes back near the arrest')}.</small></button>`}).join('')||'<p>Nobody is in jail.</p>'}
@@ -5465,6 +5493,8 @@ function draw(){if(scene?.hold)return; // the map waits while the arrow shows wh
   $('buy').innerHTML=`<span>Buyout<br><span class="dim">${S.cd[1]?`Ready in ${S.cd[1]}`:'Ready'}</span></span><span class="lite ${S.cd[1]?'':'on'}"></span>`;
   if(S.over&&started&&!scene&&!$('over').open){$('ot').textContent=S.over.win?'Hector takes the block':'The block is yours';$('om').textContent=`${S.over.why} The match ran ${mmss(S.clock)}, ${S.round} rounds.`;$('over').showModal()}
 }
+// The club's own lines in its panel: how hot it is for its owner, and the ways out.
+const clubInfo=o=>{const my=o===0&&S.t%2===0&&!S.over&&!busyAI,k=vice(o??0);return(o==null?k?`<p><b>Your club heat: ${k} of ${T.bust}.</b> It cools by 1 each turn you stay out.</p>`:'':`<p><b>Club heat: ${k} of ${T.bust}.</b> ${k>=T.bust?`The police bust it when ${o?"Hector's":'your'} turn ends: everyone inside goes to jail, the cash is gone, and ${o?'he pays':'you pay'} ${T.bustFine} CR.`:`+1 each turn ${o?'he holds':'you hold'} it. At ${T.bust}, the police come.`}</p>`)+(my?`<div class="row">${inside(CLUB).map((j,i)=>`<button data-pull="${i}">Take out ${j.n}</button>`).join('')}<button data-walk="1" class="${k>=T.bust?'now':''}">Walk away from the club</button></div><p class="dim">Workers go to your nearest business with room, or back to your hand. If you walk away, the cash stays for Hector to grab.</p>`:'')};
 function info(op){if(locked){const a=op[locked];$('info').innerHTML=`<h3>Tap again to ${a.s?'raid':a.r?'shoot':'attack'}</h3><p>${a.r?a.r.shots.map(s=>`${s.u.n} hits ${s.v.n} for ${s.dm}, +${s.heat} heat${hotly(s.u.heat+s.heat)}`).join('<br>'):a.s?`They shoot back for ${a.s.ret}${a.s.falls?', and that drops your unit':''}. +${a.s.heat} heat.`:`Deal ${a.h.dm}, take ${a.h.ret}, +${a.h.heat} heat${hotly((unit()?.heat||0)+a.h.heat)}.`}</p><p class="dim">Tap anywhere else to pick another target.</p>`;return}
   const u=unit(),v=sel?.k==='look'&&(at(sel.p)||(S.civ.includes(sel.p)?{n:'Civilian',civ:1}:0)),any=Object.values(op).some(a=>a.c);let h;const cr=ride0()||sel?.k==='look'&&carAt(sel.p);
   const st=(a,b,m,t)=>!a?`<p>No gun, ${b} health, move ${m}</p>`:`<p>${a} attack, ${b} health, move ${m}, +${t} heat per attack</p>`,on=`${gang(0).length} of ${T.crew} on the street`;
@@ -5477,7 +5507,7 @@ function info(op){if(locked){const a=op[locked];$('info').innerHTML=`<h3>Tap aga
   else if(sel?.k==='buy')h=`<h3>${sel.n}, ${price(sel.n,0)} CR</h3><p class="dim">${sel.n==='Upgrade'?'+1 attack for a gun, and it turns gold.':C[sel.n].d}</p><p>${any?sel.n==='Trackhawk'?'Drop it on a street tile on your turf.':'Drop it on a unit.':'Nobody can use this now.'}</p><p class="dim">${mouse?'Right click':'Tap anywhere else'} to cancel.</p>`;
   else if(S.npc&&sel?.k==='look'&&sel.p===S.npc.p)h=S.npc.n==='Granny'?`<h3>Granny</h3><p>Attacks from or into the purple area add ${T.granny} heat. She cannot be hurt.</p>`:'<h3>Religious OG</h3><p>Nobody can attack from or into the white area. He cannot be hurt.</p>';
   else if(v)h='<h3>Civilian</h3><p>Attacking anyone beside a civilian adds 1 heat.</p>';
-  else if(sel?.k==='look'&&BIZ[sel.p]){const w=inside(sel.p),o=S.own[sel.p];h=`<h3>${low(bn(sel.p))}, ${o==null?'unclaimed':o?"Hector's":'yours'}</h3><p>${w.length?'Working here: '+w.map(j=>`${j.n} (${does(j,sel.p)})`).join(', ')+'.':'Nobody works here.'} Room for ${T.room}.</p>${o==null?'':`<p><b>Register: ${reg(sel.p)} CR.</b> ${o?'Take the place and the cash is yours.':'Whoever takes the place grabs it.'} It holds up to ${fills(o,sel.p)[1]}.</p>`}<p><b>Perk:</b> ${PERK[BIZ[sel.p]]}</p><p class="dim">${o===0?'If Hector takes it, anyone inside goes to jail. They shoot at whoever storms in, 1 damage each. A unit standing on it blocks the way.':w.length?`Storm it with an armed unit to take it. The people inside shoot back for ${w.length}, then go to jail.`:'Move a unit onto it to take it.'}</p>`}
+  else if(sel?.k==='look'&&BIZ[sel.p]){const w=inside(sel.p),o=S.own[sel.p];h=`<h3>${low(bn(sel.p))}, ${o==null?'unclaimed':o?"Hector's":'yours'}</h3>${sel.p===CLUB?clubInfo(o):''}<p>${w.length?'Working here: '+w.map(j=>`${j.n} (${does(j,sel.p)})`).join(', ')+'.':'Nobody works here.'} Room for ${T.room}.</p>${o==null?'':`<p><b>Register: ${reg(sel.p)} CR.</b> ${o?'Take the place and the cash is yours.':'Whoever takes the place grabs it.'} It holds up to ${fills(o,sel.p)[1]}.</p>`}<p><b>Perk:</b> ${PERK[BIZ[sel.p]]}</p><p class="dim">${o===0?'If Hector takes it, anyone inside goes to jail. They shoot at whoever storms in, 1 damage each. A unit standing on it blocks the way.':w.length?`Storm it with an armed unit to take it. The people inside shoot back for ${w.length}, then go to jail.`:'Move a unit onto it to take it.'}</p>`}
   else if(sel?.k==='look'&&HQ.includes(sel.p)){const o=HQ.indexOf(sel.p);h=`<h3>${NAME[o]}'s HQ</h3><p>${Math.max(0,S.ch[o])} of ${T.ch} health. One attack takes at most ${T.cap} off, and he shoots back for ${T.guard}.</p><p class="dim">Cover and a Bulletproof Vest each take 1 off. With Quick Draw, he can't shoot back at the first attack.</p>`}
   else if(sel?.k==='card'){const n=S.hand[0][sel.i],c=C[n];h=`<h3>${n}, ${cost(0,n)} CR</h3>${c.s?st(...c.s):c.k==='work'?`<p>${`Earns ${c.e} CR a turn from inside a business.`}</p>`:''}<p class="dim">${c.d}</p>`+(c.s?`<p>${full(0)?`Your street crew is full, ${T.crew} of ${T.crew}.`:`${raid(0).length?'Your base is under attack: a unit dropped on a Backup tile can shoot right away.':'Drag it onto a blue tile on your turf.'} ${on}.`}</p>`:c.k==='work'?`<p>${any||sel.look&&room(0,n).length?'Drag it onto one of your businesses.':c.only?'You need the strip club, with room inside.':'No room: each business holds '+T.room+'.'}</p>`:c.k==='once'?`<p>${any||sel.look&&marks(0,n).length?`Drop it on ${c.on}.`:`Nothing to play it on now: it needs ${c.on}.`} You can use it once.</p>`:'')}
   else if(sel?.k==='power')h='<h3>Lay Low</h3><p>Pick a unit to drop to 0 heat.</p>';
@@ -5511,7 +5541,8 @@ $('duel').onclick=stop;
 $('bail').onclick=()=>$('cells').showModal();$('shut2').onclick=()=>$('cells').close();
 $('cells').onclick=e=>{if(e.target===$('cells'))return $('cells').close();const b=e.target.closest('[data-b]');if(!b)return;const j=S.jail[0][+b.dataset.b],p=bailTo(0,j);old=null;if(bail(0,+b.dataset.b)){sel=C[j.n].k?{k:'look',p}:{k:'unit',id:at(p)?.id};$('cells').close()}draw()};
 $('power').onclick=()=>{sel=sel?.k==='power'?null:{k:'power'};draw()};
-$('info').onclick=e=>{const b=e.target.closest('[data-x]');if(b){sel={k:'exit',id:+b.dataset.x};draw()}};
+$('info').onclick=e=>{const b=e.target.closest('[data-x]');if(b){sel={k:'exit',id:+b.dataset.x};draw()}const q=e.target.closest('[data-pull],[data-walk]');if(q&&S.t%2===0&&!S.over){old=JSON.stringify(S);q.dataset.walk?walk(0):pull(0,+q.dataset.pull);draw()}};
+$('f0').onclick=()=>{if(clubStrip(0)){sel={k:'look',p:CLUB};draw()}};
 // The Plug's counter, right of the hand. It opens on hover (or a tap). Drag an item onto a unit or a tile, or click it and then click the target.
 let mouse=true,drag=null,peek=0,skip=false;const box=$('plugbox'),held=$('held');
 const shopOpen=v=>{clearTimeout(peek);box.classList.toggle('open',v);$('plug').setAttribute('aria-expanded',v)};
@@ -5583,7 +5614,7 @@ const setup=()=>{turnTo(0,true);started=false;gen++;busyAI=false;flash=sel=old=n
 $('start').oncancel=$('over').oncancel=e=>e.preventDefault();
 $('play').onclick=()=>{try{localStorage.setItem('streets-deck12',JSON.stringify(deck))}catch{}try{localStorage.setItem('streets-easy',easy?'1':'0')}catch{}$('start').close();newGame(deck,same('money')?PRE.muscle:PRE.money,easy);left=T.turn;started=true;draw()};
 $('again').onclick=()=>{$('over').close();setup()};
-const boot=d=>{if(d?.S&&d.S.map===11&&!d.S.over){S=renamed(d.S);S.reg??={};S.feds??=[0,0];for(const c of S.cars)c.n='Trackhawk';for(const k of['hand','deck','used'])S[k]=S[k].map(l=>l.map(n=>({'Police Tip-Off':'Snitch','Crooked Judge':'Rapper'}[n]||n)).filter(n=>C[n]&&cardable(n)));started=true;draw();ai()}else setup()};
+const boot=d=>{if(d?.S&&d.S.map===11&&!d.S.over){S=renamed(d.S);S.reg??={};S.feds??=[0,0];S.vice??=[0,0];for(const c of S.cars)c.n='Trackhawk';for(const k of['hand','deck','used'])S[k]=S[k].map(l=>l.map(n=>({'Police Tip-Off':'Snitch','Crooked Judge':'Rapper'}[n]||n)).filter(n=>C[n]&&cardable(n)));started=true;draw();ai()}else setup()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>started?{S}:{});
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
@@ -5592,6 +5623,8 @@ hot?.ready?hot.ready(boot):boot(hot?.data);
 {const $=i=>document.getElementById(i);
 // Upright, Lay Low sits with the other buttons.
 const up=matchMedia('(max-width:640px)'),seat=()=>(up.matches?$('acts'):$('boss')).append($('power'));seat();up.addEventListener('change',seat);
+// Notices sit right under the two leader panels, however tall their warnings make them.
+new ResizeObserver(()=>$('app').style.setProperty('--lead',Math.max($('boss').getBoundingClientRect().bottom,$('jefe').getBoundingClientRect().bottom)+'px')).observe($('stage'));
 if(APP.timed!=null)$('timed').checked=APP.timed;
 // A kept match needs a way out.
 const b=document.createElement('button');b.id='newm';b.textContent='New match';let t;b.onclick=()=>{if(t)return APP.quit();b.textContent='Tap again to quit this match';t=setTimeout(()=>{t=0;b.textContent='New match'},5000)};$('hist').append(b);
