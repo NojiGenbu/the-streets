@@ -117,6 +117,7 @@ body.mini #pad,body.billing #pad{display:none}#ow{position:absolute;inset:0;box-
 #pad #bPunch .br{display:none}body.driving #pad #bPunch svg{display:none}body.driving #pad #bPunch svg.br{display:block}body.mini #ride,body.inside #ride{display:none}
 @media(max-width:700px) and (orientation:portrait){#ride{bottom:calc(176px + env(safe-area-inset-bottom))}}
 /* end cars */
+#clock.night{color:#ff6a5a}#clock.night::after{content:' \263E';color:#ffd98a}
 
 /* ---- phone app: fill the whole screen, stay clear of the notch, the rounded corners and the home bar, and play sideways */
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--l:max(10px,calc(var(--sl) - 8px));--r:max(10px,calc(var(--sr) - 8px));--b:max(10px,calc(var(--sb)*.7));--t:max(8px,var(--st))}
