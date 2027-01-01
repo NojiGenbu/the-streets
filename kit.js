@@ -209,6 +209,6 @@ let RANK=0;function person(n,o){if(DRAWN.has(n))return figure(n,o??2);const lady
       mask(){lid(knit,.06,.012);ball(0,.085,0,.25,.02,.226,ski?'#8b8f9a':'#121318',.75,18,5)},fade(){lid(HAIR,.075,.016);ball(0,.14,.02,.2,.11,.17,HAIR,.7,14,7)},
       police(){lid('#1a2238',.07,.018);tube(0,.13,0,.24,.3,.08,'#1d2640',18);ball(0,.21,0,.3,.035,.3,'#1d2640',1,18,5);box(0,.075,.23,.3,.022,.13,INK,.01);box(0,.13,.262,.065,.075,.02,GOLD,.018)},
       short(){lid('#4c3426',.075,.02);box(-.03,.075,.195,.3,.07,.05,'#4c3426',.024)}})[hd]()},0,KNEEL?.42:0,0,.79)}
-return{X,INK,lin,mix,rnd,pick,make,at,box,ball,tube,ring,use,part,board,home,block,palm,tree,bags,tyres,barrel,bin,crates,lamp,couch,stall,fence,wreck,car,prop,shop,reletter,HOLD,PACK,JN,JP,REST,POSES,CREWC,PALET,hull,
+return{plate3,X,INK,lin,mix,rnd,pick,make,at,box,ball,tube,ring,use,part,board,home,block,palm,tree,bags,tyres,barrel,bin,crates,lamp,couch,stall,fence,wreck,car,prop,shop,reletter,HOLD,PACK,JN,JP,REST,POSES,CREWC,PALET,hull,
   get MAT(){return MAT??=mats()},set low(v){LOW=v},set gr(v){GR=v}};
 })();

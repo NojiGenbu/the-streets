@@ -118,6 +118,7 @@ body.mini #pad,body.billing #pad{display:none}#ow{position:absolute;inset:0;box-
 @media(max-width:700px) and (orientation:portrait){#ride{bottom:calc(176px + env(safe-area-inset-bottom))}}
 /* end cars */
 #clock.night{color:#ff6a5a}#clock.night::after{content:' \263E';color:#ffd98a}
+#job{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);border:1.5px solid #000;border-radius:9px;padding:5px 14px 9px;font-size:19px;white-space:nowrap;pointer-events:none;overflow:hidden;z-index:3}#job b{color:var(--gold);font-size:25px;margin-right:9px}#job u{position:absolute;left:0;bottom:0;height:4px;background:var(--gold)}#job.last b{color:#ff6a5a}#job.last u{background:#ff6a5a}.tag.job{background:var(--gold);color:#1c1409;font-size:17px;padding:1px 9px}@media(max-width:700px) and (orientation:portrait){#job{top:calc(136px + env(safe-area-inset-top));left:auto;right:10px;transform:none}}
 
 /* ---- phone app: fill the whole screen, stay clear of the notch, the rounded corners and the home bar, and play sideways */
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--l:max(10px,calc(var(--sl) - 8px));--r:max(10px,calc(var(--sr) - 8px));--b:max(10px,calc(var(--sb)*.7));--t:max(8px,var(--st))}
@@ -131,7 +132,7 @@ dialog{max-height:calc(100% - 16px - var(--st) - var(--sb));max-width:calc(100% 
 /* the card table uses the whole screen once the cards are dealt; leaving is inside the game */
 #table:has(>p[hidden])>div{display:none}#table>div{padding:max(4px,var(--st)) var(--r) 4px var(--l)}#table iframe{grid-row:1/3}#table>div,#table>p{z-index:1}
 @media(max-height:480px){
-#day{left:var(--l);top:var(--t)}#me{left:var(--l);bottom:var(--b)}#hood{right:var(--r);top:var(--t)}#tools{right:var(--r);top:calc(var(--t) + 102px);gap:7px}#tools #bHelp{display:grid}#pad{right:var(--r);bottom:var(--b)}#ride{bottom:var(--b)}
+#day{left:var(--l);top:var(--t)}#me{left:var(--l);bottom:var(--b)}#hood{right:var(--r);top:var(--t)}#tools{right:var(--r);top:calc(var(--t) + 102px);gap:7px}#tools #bHelp{display:grid}#pad{right:var(--r);bottom:var(--b)}#ride{bottom:var(--b)}#job{top:var(--t)}
 .fside{top:var(--t)}#f0{left:var(--l)}#f1{right:var(--r)}#fmid{top:var(--t)}#fdock{padding:0 var(--r) var(--b) var(--l)}#finfo{bottom:calc(122px + var(--b))}#fgo button{white-space:normal;line-height:1.1;padding:4px 8px}
 }
 @media(max-height:480px) and (max-width:700px){#finfo{bottom:calc(178px + var(--b))}#fight:not(:has(#fkit button)) #finfo{left:var(--l);transform:none;width:auto;max-width:calc(100vw - 250px - var(--l) - var(--r));bottom:calc(126px + var(--b));text-align:left;padding:4px 10px;line-height:1.15}}
