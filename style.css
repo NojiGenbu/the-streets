@@ -96,6 +96,7 @@ body.mini #toast{display:none}@media(max-width:700px) and (orientation:portrait)
 #bills .go{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:26px;padding:16px 40px}#bills .go:active{transform:translateX(-50%) scale(.94)}#bills .go kbd{font:inherit;background:#1c1409;color:var(--gold);border-radius:6px;padding:0 10px;margin-right:6px}#bills .back{position:absolute;right:18px;bottom:calc(28px + env(safe-area-inset-bottom))}body.billing #tools,body.billing #act,body.billing #hood,body.billing #day{display:none}body.billing #toast{top:190px}
 @media(max-width:700px) and (orientation:portrait){#bills .go{bottom:190px}#bills .back{bottom:120px;right:50%;transform:translateX(50%)}#bills .top{width:86vw}}
 body.billing #toast{display:none}body.billing #tip,body.billing .tip{visibility:hidden}
+#fmid{padding:6px 16px}#fmid b{display:inline;margin-right:10px;font-size:16px}#fmid #fobj{margin-top:2px}
 
 /* ---- phone app: fill the whole screen, stay clear of the notch, the rounded corners and the home bar, and play sideways */
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--l:max(10px,calc(var(--sl) - 8px));--r:max(10px,calc(var(--sr) - 8px));--b:max(10px,calc(var(--sb)*.7));--t:max(8px,var(--st))}
@@ -111,9 +112,9 @@ dialog{max-height:calc(100% - 16px - var(--st) - var(--sb));max-width:calc(100% 
 @media(max-height:480px){
 #day{left:var(--l);top:var(--t)}#me{left:var(--l);bottom:var(--b)}#hood{right:var(--r);top:var(--t)}#tools{right:var(--r);top:calc(var(--t) + 104px);flex-wrap:wrap;justify-content:flex-end;width:190px;gap:6px}#tools button{padding:6px 10px;min-height:40px;font-size:15px}#bHelp{display:block}
 #act{right:calc(var(--r) + 14px);bottom:calc(var(--b) + 26px)}
-.fside{top:var(--t)}#f0{left:var(--l)}#f1{right:var(--r)}#fmid{top:var(--t)}#fdock{padding:0 var(--r) var(--b) var(--l)}#finfo{bottom:calc(122px + var(--b))}
+.fside{top:var(--t)}#f0{left:var(--l)}#f1{right:var(--r)}#fmid{top:var(--t)}#fdock{padding:0 var(--r) var(--b) var(--l)}#finfo{bottom:calc(122px + var(--b))}#fgo button{white-space:normal;line-height:1.1;padding:4px 8px}
 }
-@media(max-height:480px) and (max-width:700px){#finfo{bottom:calc(178px + var(--b))}}
+@media(max-height:480px) and (max-width:700px){#finfo{bottom:calc(178px + var(--b))}#fight:not(:has(#fkit button)) #finfo{left:var(--l);transform:none;width:auto;max-width:calc(100vw - 250px - var(--l) - var(--r));bottom:calc(126px + var(--b));text-align:left;padding:4px 10px;line-height:1.15}}
 @media(max-height:480px){
 #mtop{top:var(--t)}#mmoves{bottom:var(--b)}#mpad{right:calc(var(--r) + 10px)}#bills .back{right:calc(var(--r) + 8px);bottom:calc(var(--b) + 10px)}
 }

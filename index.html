@@ -35,7 +35,7 @@ window.RESUME=false;
 </script>
 
 
-<link rel="stylesheet" href="style.css?v=2067a05db9"></head><body>
+<link rel="stylesheet" href="style.css?v=d46c2b2f6e"></head><body>
 <canvas id="view" aria-label="The neighbourhood"></canvas>
 <div id="tags"></div>
 <div id="hud" hidden>
@@ -56,7 +56,7 @@ window.RESUME=false;
   <section class="fside" id="f0"><img id="fap" alt=""><div><b id="fan"></b><div id="fa"></div></div></section>
   <section class="fside" id="f1"><div><b id="fbn"></b><div id="fb"></div></div><img id="fbp" alt=""></section>
   <div id="fmid"><b id="fround"></b><span id="fhint" role="status"></span><div id="fobj"></div></div>
-  <div id="fhelp" hidden><h2>How a street fight works</h2><p><b>Win</b> by holding all three spots when your turn starts, or by taking down the rival at the other end.</p><p><b>Spots</b> pay 2 credits a turn and let you bring people in beside them. Each has its own perk. Dealers earn extra when you put them on a spot.</p><p><b>Cover</b> is marked with a shield. Whoever stands there takes 1 less damage.</p><p><b>Witnesses</b> add 1 heat when you shoot at someone next to them. At 5 heat, that person gets arrested when your turn ends.</p><p><b>Shooting</b> works in straight lines, one tile away. A Mini AK reaches two.</p><button class="main">Got it</button></div>
+  <div id="fhelp" hidden><h2>How a street fight works</h2><p><b>Win</b> by holding all three spots when your turn starts, or by taking down the rival at the other end.</p><p><b>Spots</b> pay 2 credits a turn and let you bring people in beside them. Each has its own perk. Dealers earn extra when you put them on a spot.</p><p><b>Cover</b> is marked with a shield on the ground, behind a parked car, a bench or something else that is solid. Whoever stands there takes 1 less damage.</p><p><b>Witnesses</b> add 1 heat when you shoot at someone next to them. At 5 heat, that person gets arrested when your turn ends.</p><p><b>Shooting</b> works in straight lines, one tile away. A Mini AK reaches two.</p><button class="main">Got it</button></div>
   <div id="fban"></div><div id="finfo" hidden></div>
   <div id="fdock"><div id="fkit"></div><div id="fhand"></div><div id="fgo"><button id="frules">Rules</button><button id="frun">Run for it</button><button id="fend">End turn</button></div></div>
   <div id="fcut" hidden><div id="ca"></div><div id="cb"></div><i></i></div>
@@ -65,7 +65,7 @@ window.RESUME=false;
 <div id="toast" role="status"></div>
 <div id="load"><h1>The Streets MMO</h1><p id="loadT">Unpacking the block</p><i class="bar"><u id="loadB"></u></i></div>
 <dialog id="box"></dialog>
-<script src="three.js?v=abad322b8b"></script><script src="models.js?v=e681850cf3"></script><script src="kit.js?v=0cd083b5bc"></script><script src="world.js?v=e03a3363e8"></script><script src="people.js?v=7924c9d60c"></script><script src="limp.js?v=b383274e54"></script><script src="rooms.js?v=e113e7810b"></script><script src="rules.js?v=348650cc41"></script><script src="fight.js?v=e0433b4c47"></script><script src="table.js?v=b1c8f8cfcc"></script><script src="game.js?v=e1e5c1ad56"></script>
+<script src="three.js?v=abad322b8b"></script><script src="models.js?v=e681850cf3"></script><script src="kit.js?v=0cd083b5bc"></script><script src="world.js?v=e03a3363e8"></script><script src="people.js?v=7924c9d60c"></script><script src="limp.js?v=b383274e54"></script><script src="rooms.js?v=e113e7810b"></script><script src="rules.js?v=9badb64372"></script><script src="fight.js?v=3d0dd9747b"></script><script src="table.js?v=b1c8f8cfcc"></script><script src="game.js?v=815ca2e6d1"></script>
 <div id="turn"><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><rect x="24" y="6" width="36" height="72" rx="7" fill="#1c1c21" stroke="#e6d5b0" stroke-width="3"/><path d="M36 70h12" stroke="#e6d5b0" stroke-width="3" stroke-linecap="round"/></svg><b>Turn your phone sideways</b><p>The Streets is played sideways. If nothing happens, turn off your phone's rotation lock.</p></div>
 <script>
 {const $=i=>document.getElementById(i),KEPT='streets-match-bando',app=navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
