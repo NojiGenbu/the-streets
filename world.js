@@ -11,8 +11,10 @@ const put=(f,x=0,z=0,ry=0,s=1,ao=0)=>{const g=make(f,ao);g.position.set(x,0,z);g
 const SHOPS={AUTO:-10.9,TACOS:-8.1,LAUNDRY:-5.4,BARBER:-2.7,PAWN:0,LIQUOR:2.7,DONUTS:5.4,SMOKES:8.1,PIZZA:10.9},SHOPZ=-3.05;
 const HOMES={me:[-8.2,3.95],granny:[7.3,3.95],og:[10.6,3.95],a:[-11.4,3.95]},CLUB=[-5.72,3.85];
 const LAMPS=[[-12.1,-1.35],[-6.75,-1.35],[-1.35,-1.35],[4.05,-1.35],[9.5,-1.35],[-9.9,6.2],[-4.4,6.2],[0,6.2],[4.6,6.2],[9,6.2],[-17,-1.35],[-22.5,-1.35],[-28,-1.35],[17,-1.35],[22.5,-1.35],[28,-1.35],[-20,6.2],[-26.5,6.2],[20,6.2],[26.5,6.2],[-24,-8.85],[-12,-8.85],[-5,-8.85],[2,-8.85],[9,-8.85],[20,-8.85],[27,-8.85]];
+// the spots in front of two doors: where the police let you out, and Lex's office
+const POLICE=[-20.6,-1.85],LAWYER=[-23.35,-1.85];
 const PLANTS=[[6.2,5.55],[7.3,5.85],[8.4,5.55],[-4,1.55],[4.05,1.55],[-2.5,5.75],[2,5.75]]; // the first three are Granny's
-const WRECKS=[[-4.9,.75],[11.6,6.9]];
+const WRECKS=[[-4.9,.75],[11.6,8.45]];
 const TRASH=[[-11.9,-1.7],[-9.5,-1.6],[-6.8,-2],[-4.1,-1.6],[-1.3,-2],[1.4,-1.7],[4.1,-2],[6.8,-1.6],[9.4,-2],[12.2,-1.6],[-12.4,1.7],[-6.4,1.7],[-1.4,1.7],[6.1,1.7],[12.3,1.8],[-3.2,3.1],[-.4,4.9],[1.1,2.7],[-4.75,4.95],[5.4,4.5],[-11.8,6],[-6.9,8.4],[-1.7,8.4],[3.2,8.4],[8,8.4],[12.2,8.3]];
 const BOOKS=[[12.5,4.4],[-3.4,5.3],[-12.5,3]],DROPS=[[-12.6,8.4],[-3.6,8.45],[-12.4,-1.9],[3.4,5.6]];
 // ---- streets to drive on. Everybody keeps to the right. X: the streets that run north and south, Z: the ones that run east and west.
@@ -21,7 +23,7 @@ const GRID={X:[-30,-14.8,14.8,30],Z:[-7.6,-.05,7.17],wide:{x:1.6,z:[1.8,2.1,1.35
 const ROADS=[[-34,-8.42,34,-6.62],[-34,-1.1,34,1],[-34,6.5,34,7.85],...GRID.X.map(x=>[x-.8,-8.42,x+.8,7.85])];
 const ZEBRAS=[...[-28.5,-16.25,-13.35,-1.35,6.75,13.35,16.25,28.5].map(x=>[x-.3,-1.1,x+.3,1]),...[-22,-16.25,-13.35,0,13.35,16.25,22].map(x=>[x-.3,6.5,x+.3,7.85]),...[-24.5,-16.25,-13.35,-1,10.5,13.35,16.25,24.5].map(x=>[x-.3,-8.42,x+.3,-6.62]),
   ...GRID.X.flatMap(x=>[-6.35,-1.6,1.5,6.2].map(z=>[x-.8,z-.25,x+.8,z+.25]))];
-const HANGS=[[-.35,4.75,3],[2.1,2.9,3],[21.7,4.4,3],[-9.5,1.5,2],[8.9,1.5,2],[-7.3,8.4,2],[3.6,8.4,3],[9,8.4,2],[19.2,8.4,2],[26,8.4,2],[-25.5,8.4,2],[-21.9,-1.75,3],[-26.6,-1.75,2],[18.3,-1.75,3],[23,-1.75,2],[-11,-9.05,3],[-14.6,-9.05,3],[14.5,-9.05,3],[1.4,-9.05,2],[24.8,-9,2],[11.9,-1.75,3],[-2.9,-9.1,2]];
+const HANGS=[[-.35,4.75,3],[2.1,2.9,3],[21.7,4.4,3],[-9.5,1.5,2],[8.9,1.5,2],[-7.3,8.4,2],[3.6,8.4,3],[9,8.4,2],[19.2,8.4,2],[26,8.4,2],[-25.5,8.4,2],[-18.9,-1.7,3],[-26.6,-1.75,2],[18.3,-1.75,3],[23,-1.75,2],[-11,-9.05,3],[-14.6,-9.05,3],[14.5,-9.05,3],[1.4,-9.05,2],[24.8,-9,2],[11.9,-1.75,3],[-2.9,-9.1,2]];
 // Cars at the curb. m: the model, c: paint, a: which way they point (0 is east)
 const PARKED=[{m:'Parked lowrider',x:6.1,z:.72,a:0},{m:'Street car',x:-9.6,z:.75,a:Math.PI},
   {m:'Street car',c:'#3f6fa8',x:-22.9,z:3.1,a:Math.PI/2},{m:'Parked lowrider',c:'#2f8f86',x:-21.3,z:3.1,a:-Math.PI/2},{m:'Street car',c:'#b0242a',x:-19.7,z:5,a:Math.PI/2},
@@ -122,10 +124,10 @@ function build(){ground();const r=rnd(31);
   blocks(PICKET);
   LAMPS.forEach(([x,z],i)=>{const a=z<0?-Math.PI/2:-Math.PI/2,on=put(lamp,x,z,a,1.55),off=put(deadLamp,x,z,a,1.55),p=pool(x,z+.25,1.7,'#ffb45a');LAMPG.push({on,off,p});wall(x,z,.14,.14)});
   PLANTS.forEach(([x,z],i)=>{put(planter,x,z,0,1.15);PLANTG.push([dry,()=>bloom(1),()=>bloom(2),()=>bloom(3)].map(f=>put(f,x,z,0,1.15)));wall(x,z,.5,.34)});
-  WRECKS.forEach(([x,z],i)=>WRECKG.push(put(wreck,x,z,i?.3:0,1.5)));
+  WRECKS.forEach(([x,z],i)=>WRECKG.push(put(wreck,x,z,i?.12:0,1.5)));
   // park
   for(const[x,z,s]of[[-4,2.6,1.9],[-3.4,4.5,2.1],[-1.9,2.7,1.7],[1,5.3,1.8],[4.6,5.45,1.6]]){tall.push({g:put(()=>tree(1),x,z,x,s),x,z,out:false});wall(x,z,.2,.2)}
-  for(const[x,z,h]of[[-12.3,2.5,1.9],[-4.95,2.5,1.7],[5.5,2.6,1.9],[12.2,5.6,1.7],[-6,8.7,1.8],[2.2,8.75,1.9],[10,8.7,1.7]]){tall.push({g:put(()=>palm(1.05,.1),x,z,x*2,h),x,z,out:false});wall(x,z,.18,.18)}
+  for(const[x,z,h]of[[-4.5,3.7,1.7],[5.2,3.8,1.9],[12.2,5.6,1.7]]){tall.push({g:put(()=>palm(1.05,.1),x,z,x*2,h),x,z,out:false});wall(x,z,.18,.18)}
   put(hoop,2.9,2.3,0,1.05);wall(2.9,2.3,.14,.14);for(const[x,z,a]of[[-.35,3.15,0],[-1.45,4.2,Math.PI/2],[.75,4.2,-Math.PI/2]]){put(bench,x,z,a,1.1);wall(x,z,a?.24:.7,a?.7:.24)}
   put(barrel,-.35,4.1,0,1.5);wall(-.35,4.1,.26,.26);pool(-.35,4.1,1.1,'#ff7a2a');
   for(const[x,z,a]of[[-10.8,-1.35,0],[6.9,1.45,0],[-6.7,5.72,.4]])loose(tyres,x,z,a,1.4,.26)
@@ -180,6 +182,15 @@ const D={
  rail(){for(let i=-2;i<=2;i++)tube(i*.5,0,0,.018,.018,.3,IRON,6);for(const y of[.14,.28])box(0,y,0,2.02,.022,.022,IRON,.005)},
  bulbs(L){const n=14;for(let i=0;i<n;i++){const y=u=>1.5-.42*4*u*(1-u)*.6,u=i/n,v=(i+1)/n,dz=L/n,dy=y(v)-y(u);at(0,(y(u)+y(v))/2,(u+v)/2*L-L/2,()=>box(0,0,0,.008,.008,Math.hypot(dz,dy),'#17181c',.001),0,-Math.atan2(dy,dz));ball(0,y(v)-.04,v*L-L/2,.026,.032,.026,['g#ffe1a0','g#ff8a6a','g#8fe0ff'][i%3],1,6,4)}for(const s of[-1,1])tube(0,0,s*L/2,.025,.02,1.52,IRON,6)},
  wires(L){for(const z of[-.26,0,.26]){const n=7,y=u=>2.08-.34*u*(1-u)*1.6;for(let i=0;i<n;i++){const u=i/n,v=(i+1)/n,dx=L/n,dy=y(v)-y(u);at((u+v)/2*L,(y(u)+y(v))/2,z,()=>box(0,0,0,Math.hypot(dx,dy),.01,.01,'#1d1e23',.001),0,0,Math.atan2(dy,dx))}}},
+ police(){const B='#a9a396',T='#d8d2c2',N='#2f4f86';box(0,0,0,1.52,.05,.8,'#8f877a',.01);box(0,.04,-.02,1.48,.92,.74,B,.015);box(0,.5,-.02,1.51,.045,.77,N,.008);box(0,.95,-.02,1.54,.07,.8,T,.012);
+  for(const x of[-.6,-.36,.36,.6]){box(x,.16,.352,.16,.24,.02,'l',.004);box(x,.64,.352,.16,.22,.02,'l',.004);for(const y of[.16,.64])for(const k of[-.045,0,.045])box(x+k,y,.368,.01,.24,.01,'#3b3f4a',.001)}
+  box(0,.04,.39,.5,.86,.12,T,.012);for(const s of[-1,1]){box(s*.2,.05,.455,.06,.5,.04,'#efe8d6',.01);tube(s*.31,.36,.41,.012,.012,.12,IRON,6);ball(s*.31,.52,.41,.05,.05,.05,'g#6aa8ff',1,10,7)}box(0,.05,.452,.3,.4,.02,N,.006);for(const s of[-1,1])box(s*.072,.16,.465,.1,.24,.01,'l',.003);box(0,0,.5,.46,.04,.16,'#b9ad98',.006);
+  at(0,.62,.47,()=>board('POLICE','#ffffff',0,0,0,.2,'#1f3a70'));ball(0,.98,.4,.075,.085,.025,'#f2c53a',1,10,7);tube(-.66,1,.2,.01,.008,.62,STEEL,6);for(let i=0;i<4;i++)box(-.54,1.44+i*.035,.2,.23,.035,.01,i%2?'#f3ead6':'#c9473f',.001);box(-.6,1.51,.204,.1,.07,.012,N,.001);
+  tube(.5,1,-.15,.012,.008,.55,STEEL,6);for(const y of[1.25,1.38])box(.5,y,-.15,.22,.012,.012,STEEL,.002);box(.15,1.01,-.15,.24,.12,.2,'#7f8790',.01);box(-.64,.05,.37,.1,.07,.02,'#6d5f52',.003);box(.52,.05,.37,.2,.05,.02,'#6d5f52',.003)},
+ lawyer(){const B='#7c3f3a',T='#e2cf9e';box(0,0,0,1.1,.05,.8,'#8f877a',.01);box(0,.04,-.02,1.08,.8,.74,B,.012);box(0,.83,-.02,1.14,.06,.8,T,.012);box(0,.46,.01,1.11,.03,.74,T,.006);
+  for(const x of[-.35,0,.35]){box(x,.56,.352,.18,.2,.02,'l',.004);box(x,.54,.36,.22,.025,.03,T,.004)}box(.2,.13,.352,.52,.27,.02,'l',.004);box(.2,.115,.36,.56,.025,.04,T,.004);box(-.3,.05,.356,.24,.37,.03,'#2f5a48',.006);box(-.3,.2,.375,.15,.18,.01,'l',.003);ball(-.215,.22,.38,.012,.012,.012,'#f2c53a',1,6,4);box(-.3,0,.45,.3,.035,.14,'#b9ad98',.005);
+  for(let i=0;i<7;i++)at(-.45+i*.15,.475,.43,()=>box(0,0,0,.15,.02,.2,i%2?'#f3ead6':'#2f5a48',.003),0,.45);at(.08,.66,.0,()=>{});board('LEX LAW','#ffd76a',0,.5,.42,.15,'#1d2a24');
+  at(.22,.17,.37,()=>{box(0,0,0,.012,.17,.008,'#f2c53a',.001);box(0,.15,0,.17,.012,.008,'#f2c53a',.001);for(const s of[-1,1])ball(s*.08,.08,0,.035,.015,.006,'#f2c53a',.6,8,4)});box(.38,.84,-.15,.16,.14,.16,'#7f8790',.01)},
  name(a,b){tube(0,0,0,.016,.014,1,STEEL,6);board(a,'#4fa56a',0,1,0,.15,'#1d4a30');at(0,.86,0,()=>board(b,'#4fa56a',0,0,0,.13,'#1d4a30'),.5)}};
 const solid=(f,x,z,ry=0,s=1,w=.2,d=w)=>{const g=put(f,x,z,ry,s);const q=Math.abs(Math.sin(ry))>.7;wall(x,z,q?d:w,q?w:d);return g};
 const leafy=(f,x,z,s=1)=>{tall.push({g:put(f,x,z,x*3,s),x,z,out:false});wall(x,z,.2,.2)};
@@ -195,22 +206,26 @@ function blocks(PICKET){const r=rnd(77),S2=SHOP*1.1,seed=()=>r()*1e5|0,row=(f,x,
   for(let x=-31;x<31.5;x+=1.72)put(()=>D.fenceW(4),x,-11.75,0,1);
   for(const x of[-22.9,-12.6,-1.4,6.2,26])leafy(()=>tree(1),x,-11.25,1.8);
   // Main Street, west and east: houses wall to wall with alleys between
-  row(()=>shop('TATTOO'),-18,SHOPZ,1.5,1.5,1.6,SHOP);flats(-21,-3,3,'#7a5aa0');flats(-22.87,-3,2);flats(-25.7,-3,2,'#3f7f6c');flats(-27.57,-3,4);
+  row(()=>shop('TATTOO'),-18,SHOPZ,1.5,1.5,1.6,SHOP);row(D.police,POLICE[0],-3,2.5,1.35,1.9);row(D.lawyer,-22.87,-3,1.85,1.35,1.6);for(const s of[-1,1])pool(POLICE[0]+s*.45,-2,.8,'#5a9aff');flats(-25.7,-3,2,'#3f7f6c');flats(-27.57,-3,4);
   flats(17.4,-3,2,'#cf9422');flats(19.27,-3,3);flats(22.1,-3,1,'#c9574f');flats(23.97,-3,2);flats(27,-3,3,'#7a4fa8');
-  for(const[x,z,w,h,a,b,c]of[[-19.99,-3,.9,.8,'#3f5f8a','#e8a33e','#d9473f'],[28.03,-3,.9,1,'#7a4fa8','#ff86bd','#62cfff'],[23.1,-10.35,.01,.01,'#000','#000','#000']])if(w>.1)put(()=>at(0,.25,0,()=>D.mural(w,h,a,b,c),Math.PI/2),x,z);
+  for(const[x,z,w,h,a,b,c]of[[28.03,-3,.9,1,'#7a4fa8','#ff86bd','#62cfff'],[23.1,-10.35,.01,.01,'#000','#000','#000']])if(w>.1)put(()=>at(0,.25,0,()=>D.mural(w,h,a,b,c),Math.PI/2),x,z);
   put(()=>at(0,1.68,0,()=>D.billboard('HECTOR FOR MAYOR','#3f7f8a')),19.27,-3.15,0,1);put(()=>at(0,1.45,0,()=>D.billboard('LEX GETS YOU OUT','#8a3f5a')),-22.87,-3.15,0,1);
   for(const[x,z]of[[-27.1,3.95],[-17.4,3.95],[16.9,3.95],[27.5,3.95]]){house(x,z,{c:C[Math.abs(x|0)%8]});for(const s of[-1,1])loose(PICKET,x+s*1.12,5.2,0,1,.08,1.2);loose(D.mail,x+.62,5.75,0,1.2,.1);put(D.flowers,x-.6,4.9,x,1.2)}
-  put(()=>{for(const s of[-1,1])tube(s*1.1,0,0,.035,.03,1.5,IRON,8);at(0,1.28,0,()=>board('EAST SIDE CARS','#ffc93d',0,0,.02,.34,'#1a1214'))},21.7,2.15,0,1);for(const s of[-1,1])wall(21.7+s*1.1,2.15,.08,.08);
+  put(()=>{for(const s of[-1,1])tube(s*1.1,0,0,.035,.03,.78,IRON,8);at(0,.5,0,()=>board('EAST SIDE CARS','#ffc93d',0,0,.02,.34,'#1a1214'))},21.7,2.15,0,1);for(const s of[-1,1])wall(21.7+s*1.1,2.15,.08,.08);
   put(()=>{for(let i=0;i<8;i++)for(const s of[-1,1])at((i-3.5)*.95,.95-.05*Math.abs(Math.sin(i*2)),.01,()=>box(s*.12,0,0,.14,.16,.01,['#e8453f','#ffc93d','#62a8ff','#f3ead6'][(i*2+s+1)%4],.002));box(0,1.1,0,7.5,.01,.01,'#22242a',.001)},21.7,5.9,0,1);for(const s of[-1,1]){put(()=>tube(0,0,0,.03,.03,1.12,IRON,6),21.7+s*3.72,5.9);wall(21.7+s*3.72,5.9,.08,.08)}
   solid(D.shed,25.2,2.7,0,1.25,.72,.6);solid(D.booth,-24.55,5.3,0,1.05,.38,.38);
   // gardens: hedges and flowers between the houses
   for(const[x,z,a,n]of[[-28.55,3.3,1,5],[-25.6,3.1,1,5],[-18.45,2.9,1,3],[-16.2,3.4,1,5],[18,3.2,1,5],[15.75,3.3,1,5],[26.15,3.6,1,5],[28.7,3.4,1,5],[12.15,3.2,1,5],[5.75,3.3,1,4],[-9.75,3.2,1,4]])solid(()=>D.hedge(n),x,z,a*Math.PI/2,1,n*.28,.18);
   for(const[x,z]of[[-10.6,5.75],[8.8,5.75],[11.9,5.75],[-7.35,5.75]])loose(D.mail,x,z,0,1.2,.1);
   for(const[x,z]of[[6.5,4.75],[11.3,4.7],[-9,4.75],[9.9,5.55],[-29.7,-9.6],[-8.9,-9.5],[4.2,-9.55],[8.3,-9.55],[19.5,-9.6],[-21.8,-9.65],[-.1,2.35],[4.85,2.4],[-3.9,5.6]])put(D.flowers,x,z,x*2,1.25);
-  // trees in the pavement
-  for(const[x,z]of[[-4.1,-1.28],[2.3,-1.28],[7.95,-1.28],[-20.1,-1.28],[-25.6,-1.28],[20,-1.28],[25.4,-1.28],[-7.9,1.3],[1.2,1.3],[9.9,1.3],[-26.4,1.3],[-19.2,1.3],[19.1,1.3],[26.6,1.3],[-27.2,-8.72],[-21.2,-8.72],[-8.7,-8.72],[5,-8.72],[17.6,-8.72],[23,-8.72],[28.8,-8.72]])leafy(()=>D.pit(1.45),x,z,1);
-  for(const[x,z]of[[-25,2.5],[17.2,-5.9],[-28.3,8.75],[-18.2,8.75],[-13.1,8.75],[15.6,8.75],[22.8,8.75],[29,8.75],[13.1,3.1],[13.1,4.9],[-13.3,4.6],[-16.5,-4.6],[6.2,8.75],[-10.6,8.75]])leafy(()=>palm(1.05,.1),x,z,1.8);
-  for(const[x,z]of[[-10.9,-5.85],[-3.1,-5.75],[5.7,-5.85],[12.3,-5.8],[-19.6,-5.85],[-26.3,-5.8],[19.6,-5.8],[26.2,-5.85]])leafy(()=>tree(1),x,z,1.7);
+  // trees in the pavement stand back from the curb. The camera looks north, so a tree south of a road covers it: those stand further back, on grass, and along the canal there are only low planters
+  for(const[x,z]of[[-4.1,-1.62],[2.05,-1.62],[-25.6,-1.62],[20.3,-1.62],[25.6,-1.62]])leafy(()=>D.pit(1.35),x,z,1);
+  for(const[x,z]of[[-27.2,-8.98],[-21.2,-8.98],[-8.7,-8.98],[5,-8.98],[17.6,-8.98],[22.2,-8.98],[28.8,-8.98]])leafy(()=>D.pit(1.15),x,z,1);
+  for(const[x,z]of[[-8.9,2.75],[.75,2.85],[-26.9,2.75],[-17.2,2.75],[17.1,2.75],[27.3,2.75]])leafy(()=>tree(1),x,z,1.5);
+  for(const[x,z]of[[-24.9,4],[13.1,4.2],[-12.95,4.6],[-16.75,-3.75]])leafy(()=>palm(1.05,.1),x,z,1.8);
+  for(const[x,z]of[[-10.9,-5.62],[-3.1,-5.62],[5.7,-5.62],[12.3,-5.62],[-19.6,-5.62],[-26.3,-5.62],[19.6,-5.62],[26.2,-5.62]])leafy(()=>tree(1),x,z,1.1);
+  for(const x of[-28.3,-18.2,-13.1,-10.6,-5.6,2.2,6.2,10.3,15.6,22.8,29])solid(()=>{planter();bloom(2)},x,8.72,0,1.15,.5,.34);
+  for(let i=0;i<9;i++)put(()=>palm(1.05,.1),-29+i*7.1+(i%2)*1.3,13.1,i*2,1.8);
   // where streets meet
   for(const x of[-14.8,14.8]){solid(()=>D.signal(1),x-1.02,1.16,0,1.15,.1);solid(()=>D.signal(-1),x+1.02,-1.26,0,1.15,.1)}
   for(const x of[-30,-14.8,14.8,30])for(const[dx,z,a]of[[.98,-6.5,Math.PI],[-.98,6.3,0]])loose(D.stop,x+dx,z,a,1.05,.08);
@@ -219,7 +234,7 @@ function blocks(PICKET){const r=rnd(77),S2=SHOP*1.1,seed=()=>r()*1e5|0,row=(f,x,
   // things on the pavement
   for(const x of[-3.4,-2,.6,3.2,9.1,10.2,-23.6,-21.6,18.6,21.2,23.9])loose(D.meter,x,-1.2,0,1,.06);for(const x of[-11,-9.1,-6.4,3.6,4.8,7.5,-24.8,-22.6,-21,23,24.6])loose(D.meter,x,1.17,Math.PI,1,.06);
   for(const[x,z]of[[-5,-1.3],[10.9,-1.28],[-24.4,-1.3],[24.5,-8.65]])loose(D.news,x,z,0,1,.55,.14);for(const[x,z]of[[4.9,-1.3],[-17.2,1.25],[18.1,1.25],[-10,-8.66]])loose(D.post,x,z,0,1,.22,.18);
-  for(const[x,z,c]of[[-7.3,-2.25,'#e8503a'],[4.35,-2.1,'#ff86bd'],[-20.4,-1.85,'#7a5aa0'],[17,-1.85,'#e0a92e'],[13.4,-9.3,'#d9473f'],[15.7,-9.3,'#d9473f'],[.2,-9.2,'#3f7f6c']])loose(()=>D.table(c),x,z,.3,1,.3);
+  for(const[x,z,c]of[[-7.3,-2.25,'#e8503a'],[4.35,-2.1,'#ff86bd'],[17,-1.85,'#e0a92e'],[13.4,-9.3,'#d9473f'],[15.7,-9.3,'#d9473f'],[.2,-9.2,'#3f7f6c']])loose(()=>D.table(c),x,z,.3,1,.3);
   solid(D.shelter,13.05,-2.45,0,1,1.3,.35);solid(D.shelter,-2.9,-8.75,0,.95,1.2,.3);solid(D.booth,-12.9,-2.3,0,1.05,.38,.38);
   for(const[x,z,a]of[[-9.5,1.95,0],[8.9,1.95,0],[-22,8.05,Math.PI],[-7.3,8.72,Math.PI],[3.6,8.72,Math.PI],[9,8.72,Math.PI],[19.2,8.72,Math.PI],[26,8.72,Math.PI],[-25.5,8.72,Math.PI],[-15.9,-9.25,0],[-12.3,-9.3,0]])if(z!==8.05)solid(bench,x,z,a,1.1,.7,.24);
   for(let x=-30.5;x<31;x+=2.04)put(D.rail,x,9.04,0,1);
@@ -239,4 +254,4 @@ function light(h,mood,px,pz){const m=mood/100,night=mixC([0,0,.1,.55,1,1],h);
   const f=mixC(['#b9b49f','#aebfc4','#c9a684','#8a5650','#1c1d30','#14152a'],h);SCN.background=f;SCN.fog.color.copy(f);MAT.l.color.copy(mixC(['#8fb0c0','#9cc0d0','#d8b878','#ffbf62','#ffc865','#ffc865'],h));GONE.l.color.copy(MAT.l.color);
   PEOPLE.color.setScalar(1+.45*night);for(const p of pools)p.material.opacity=p.userData.on?.04+.62*night:0;
   const a=(h-8)/16*2.2-.9;SUN.target.position.set(px,0,pz);SUN.position.set(px+Math.sin(a)*13,15,pz+8)}
-return{GRID,ROADS,ZEBRAS,HANGS,PARKED,LOOSE,loose,SCN,SUN,EDGE,CLUB,SHOPS,SHOPZ,HOMES,LAMPS,PLANTS,WRECKS,TRASH,BOOKS,DROPS,walls,builds,tall,ghost,build,light,put,pool,pools,BOARDS,LAMPG,PLANTG,WRECKG,MYTHINGS,PEOPLE}})();
+return{POLICE,LAWYER,GRID,ROADS,ZEBRAS,HANGS,PARKED,LOOSE,loose,SCN,SUN,EDGE,CLUB,SHOPS,SHOPZ,HOMES,LAMPS,PLANTS,WRECKS,TRASH,BOOKS,DROPS,walls,builds,tall,ghost,build,light,put,pool,pools,BOARDS,LAMPG,PLANTG,WRECKG,MYTHINGS,PEOPLE}})();
