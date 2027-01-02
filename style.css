@@ -122,6 +122,8 @@ body.mini #pad,body.billing #pad{display:none}#ow{position:absolute;inset:0;box-
 #clash{position:absolute;left:50%;top:14px;transform:translateX(-50%);text-align:center;pointer-events:none;text-shadow:0 2px 0 #000,0 0 6px #000;max-width:46vw}#clash b{display:block;font-size:30px;line-height:1.05}#clashN{display:flex;gap:4px;justify-content:center;align-items:center;font-size:19px;color:#ffb35a;min-height:20px}#clashN i{width:15px;height:10px;background:#f2b53a;border:1.5px solid #000;border-radius:2px}#clashN i.off{background:#0009}body.clash #todo,body.inside #clash{display:none}
 @media(max-width:700px),(max-height:480px){#clash b{font-size:22px}#clashN{font-size:16px}}@media(max-width:700px) and (orientation:portrait){#clash{left:14px;top:70px;transform:none;text-align:left;max-width:56vw}#clashN{justify-content:flex-start}}
 
+#lose{left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:5px 12px 7px;width:196px;text-align:center;line-height:1.15;font-size:16px}#lose[hidden]{display:none}#lose b{font-size:18px}#lose .bar{height:6px;margin:4px 0 2px}#lose .bar u{background:#ffb52e}#lose.good .bar u{background:#6fa8ff}#lose span{display:block;color:var(--soft)}@media(max-width:700px) and (orientation:portrait){#lose{bottom:calc(176px + env(safe-area-inset-bottom));left:14px;transform:none}}
+
 /* ---- phone app: fill the whole screen, stay clear of the notch, the rounded corners and the home bar, and play sideways */
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--l:max(10px,calc(var(--sl) - 8px));--r:max(10px,calc(var(--sr) - 8px));--b:max(10px,calc(var(--sb)*.7));--t:max(8px,var(--st))}
 html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{-webkit-tap-highlight-color:#0000;touch-action:pan-y;position:fixed;inset:0}
@@ -134,7 +136,7 @@ dialog{max-height:calc(100% - 16px - var(--st) - var(--sb));max-width:calc(100% 
 /* the card table uses the whole screen once the cards are dealt; leaving is inside the game */
 #table:has(>p[hidden])>div{display:none}#table>div{padding:max(4px,var(--st)) var(--r) 4px var(--l)}#table iframe{grid-row:1/3}#table>div,#table>p{z-index:1}
 @media(max-height:480px){
-#day{left:var(--l);top:var(--t)}#me{left:var(--l);bottom:var(--b)}#hood{right:var(--r);top:var(--t)}#tools{right:var(--r);top:calc(var(--t) + 102px);gap:7px}#tools #bHelp{display:grid}#pad{right:var(--r);bottom:var(--b)}#ride{bottom:var(--b)}#job{top:var(--t)}#clash{top:var(--t)}
+#day{left:var(--l);top:var(--t)}#me{left:var(--l);bottom:var(--b)}#hood{right:var(--r);top:var(--t)}#tools{right:var(--r);top:calc(var(--t) + 102px);gap:7px}#tools #bHelp{display:grid}#pad{right:var(--r);bottom:var(--b)}#ride,#lose{bottom:var(--b)}#job{top:var(--t)}#clash{top:var(--t)}
 .fside{top:var(--t)}#f0{left:var(--l)}#f1{right:var(--r)}#fmid{top:var(--t)}#fdock{padding:0 var(--r) var(--b) var(--l)}#finfo{bottom:calc(122px + var(--b))}#fgo button{white-space:normal;line-height:1.1;padding:4px 8px}
 }
 @media(max-height:480px) and (max-width:700px){#finfo{bottom:calc(178px + var(--b))}#fight:not(:has(#fkit button)) #finfo{left:var(--l);transform:none;width:auto;max-width:calc(100vw - 250px - var(--l) - var(--r));bottom:calc(126px + var(--b));text-align:left;padding:4px 10px;line-height:1.15}}
