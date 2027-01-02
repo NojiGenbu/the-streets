@@ -93,7 +93,8 @@ function lanes(line,rect){const gold='#d0a13f',pale='#c9c3b4',Xs=[-30,-14.8,14.8
   for(const x of Xs)for(const[a,b]of[[-6.4,-1.4],[1.3,6.2]])line(x,a,x,b,.045,pale,[.35,.35]);
 }
 function zebras(rect){for(const[a,b,c,d]of ZEBRAS){rect(a,b+.03,c-a,d-b-.06,'#4b4c52');if(d-b>c-a)for(let z=b+.1;z<d-.12;z+=.29)rect(a,z,c-a,.16,'#d8d2c4',.02);else for(let x=a+.1;x<c-.12;x+=.29)rect(x,b,.16,d-b,'#d8d2c4',.02)}}
-const glow=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),q=g.createRadialGradient(32,32,2,32,32,32);q.addColorStop(0,'#fff');q.addColorStop(.4,'#ffffff66');q.addColorStop(1,'#fff0');g.fillStyle=q;g.fillRect(0,0,64,64);return new X.CanvasTexture(c)})();
+// the soft round light on the ground, as plain numbers: some phones put noise in everything drawn on a canvas, and in the dark that shows as coloured specks
+const glow=(()=>{const n=128,d=new Uint8Array(n*n*4).fill(255);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const k=Math.max(0,Math.min(1,(Math.hypot(x+.5-n/2,y+.5-n/2)/(n/2)-.06)/.94)),a=k<.4?1-k/.4*.6:.4*(1-(k-.4)/.6);d[(y*n+x)*4+3]=Math.round(a*255)}const t=new X.DataTexture(d,n,n);t.magFilter=X.LinearFilter;t.minFilter=X.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t})();
 const pool=(x,z,r,c)=>{const m=new X.Mesh(new X.PlaneGeometry(r*2,r*2),new X.MeshBasicMaterial({map:glow,color:c,transparent:true,opacity:0,blending:X.AdditiveBlending,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.02+pools.length*.0006,z);m.userData.on=true;SCN.add(m);pools.push(m);return m};
 // A building can go see-through when it stands between the camera and you.
 const building=(g,x,z,w,d,h)=>{wall(x,z,w,d);builds.push({g,b:new X.Box3(new X.Vector3(x-w/2,0,z-d/2),new X.Vector3(x+w/2,h,z+d/2)),out:false});return g};
