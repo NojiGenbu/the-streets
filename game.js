@@ -7,7 +7,8 @@ const DAYLEN=540,            // seconds from 8:00 to midnight
   OPEN={LAUNDRY:[1,60,'laundromat'],BARBER:[2,90,'barber shop'],DONUTS:[3,130,'donut shop']}, // corners you must hold, what it costs to buy
   HEARTS=5,BAG=6,             // health, and what Dada asks for one bag
   SIGHT=2.7,CHASE=2.1,GIVEUP=6, // how far rivals see, how fast they run, how long they keep it up
-  SPEED=1.75;
+  PACE=.87,                  // everybody on foot: you, neighbours, gangs and police alike, so a chase stays as fair as it was
+  SPEED=1.75*PACE;
 const WEAR=[['Civilian',1,'Denim jacket'],['Civilian 2',1,'Green sweater'],['Civilian 3',1,'Work overalls'],['Civilian 4',1,'Lilac hoodie'],['YN',2,'Puffer jacket'],['Gang Member',2,'White tee and khakis'],['Bbaby',3,'White top'],['Capo',3,'Tank top'],['Spice',4,'Dress'],['Slime',4,'Purple jacket'],['Lex',5,'Navy suit'],['Dada',6,'White tracksuit']];
 const HEADS=[['Civilian','Brown hair'],['Civilian 2','Tied back'],['Civilian 3','Green beanie'],['Civilian 4','Bangs'],['YN','Ski mask'],['h Capo','Cap'],['h Spice','Long hair'],['h Trapper','Backwards cap'],['h Real One','Durag'],['h Bbaby','Ponytail']].filter(h=>KIT.PACK.piv[h[0]]);
 const SALE=[['shoes','Fresh sneakers',45,'Run faster than the people chasing you.'],['couch','Porch couch',30,'For in front of your house.'],['chain','Gold chain',60,'People notice.'],['chain2','Second gold chain',120,'People really notice.'],['lowrider','Lowrider',220,'Parked at your curb, and yours to drive.'],['getaway','Getaway driver',80,'When you run from a fight, nobody clips you any more.']];
@@ -125,7 +126,7 @@ let raidPause=false;function after(o,r){raidPause=false;for(const q of npcs)q.p.
   const k=r.why==='ran'?Math.round(S.cash*.2):0;gain({cash:-k});snd.siren();o.then?.(r);toast(r.why==='ran'?`You got away, but dropped $${k}.`:'The police broke it up. Nobody won, and everybody is hotter.',4200);save()}
 function hospital(){S.hp=0;sleep('hospital')}
 // ---- rivals: they walk the block, and when they see you they come
-let calm=35;function danger(dt){calm-=dt;if(raid&&!raidPause){raid.t-=dt;if((raid.h=(raid.h||0)-dt)<0){raid.h=.5;todo()}if(raid.t<=0){const i=raid.i;raid=null;lose(i)}}
+let calm=35;function danger(dt){TEMPO.step(dt);calm-=dt;if(TEMPO.since<TEMPO.need('crew'))calm=Math.max(calm,.2);if(raid&&!raidPause){raid.t-=dt;if((raid.h=(raid.h||0)-dt)<0){raid.h=.5;todo()}if(raid.t<=0){const i=raid.i;raid=null;lose(i)}}
   const wild=S.step>=3&&S.step!==6||S.step===6&&held()<CORNERS.length,many=NIGHT.many(S.step<3?1:late()?3:2);rivals.forEach((q,i)=>{const on=i<many;q.p.g.visible=on;if(!on){q.mode='roam';return}if(q.bt)return;q.v=0;q.p.pose='stand';const d=Math.hypot(you.x-q.x,you.z-q.z),safe=Math.hypot(you.x+8.1,you.z-4.85)<.7||S.truce>S.day*24+S.h||cars.some(c=>c.g.visible&&Math.hypot(c.x-you.x,c.z-you.z)<1.8);
     if(q.mode==='roam'){if(NIGHT.walk1(q,dt)){}else if(q.wait>0)q.wait-=dt;else if(!q.path){const w=any(WALKS);q.path=CROWD.stroll(q.x,q.z,w[0]+rand(-.3,.3),w[1]+rand(-.15,.15))||[]}else if(follow(q,dt,.85)){q.path=null;q.wait=rand(1,4)}
       if(S.step>=3&&calm<0&&!DRIVE.on&&d<SIGHT+NIGHT.sight(SIGHT)-SIGHT&&!safe){q.mode='spot';q.t=.7;q.path=null;NIGHT.alert(q);say(q,any(['Ayy! Where you from?','That\'s the one! Get over there!','You got some nerve walking here.','Run your pockets!']));snd.bad()}}
@@ -140,7 +141,7 @@ let calm=35;function danger(dt){calm-=dt;if(raid&&!raidPause){raid.t-=dt;if((rai
 let want=1,far=20;
 // ---- a drive-by: headlights, a red strip, then shots. Get off that strip or behind something
 const driveby=(()=>{let g,strip,t=70,k=null;const ROADS=[[-.05,-2.15,1.9],[7.17,5.9,8.9]];return{init(){g=W.put(()=>KIT.use('Street car'),0,0,0,.5);g.visible=false;strip=new X.Mesh(new X.PlaneGeometry(1,1),new X.MeshBasicMaterial({color:'#ff2d22',transparent:true,opacity:.3,depthWrite:false}));strip.rotation.x=-Math.PI/2;strip.visible=false;W.SCN.add(strip)},get on(){return k},now(){t=0},
-  step(dt){if(!k){t-=dt;if(t>0||S.step<3||S.step>5||raid||SURPRISE.ev)return;const r=ROADS.find(r=>you.z>r[1]&&you.z<r[2]);if(!r){t=4;return}t=rand(80,150);toast('A car slows down with its lights off.',1800);MINI.play('duck',{tier:late()?1:0,name:'The car'});return}
+  step(dt){if(!k){t-=dt;if(t>0||S.step<3||S.step>5||raid||!TEMPO.free('drive'))return;const r=ROADS.find(r=>you.z>r[1]&&you.z<r[2]);if(!r){t=4;return}t=rand(...TEMPO.T.every.drive);toast('A car slows down with its lights off.',1800);MINI.play('duck',{tier:late()?1:0,name:'The car'});return}
    k.t+=dt;strip.material.opacity=.2+.16*Math.sin(k.t*11);if(k.t>1.6)k.x+=k.d*dt*9;g.position.set(k.x,0,k.r[0]+(k.d>0?.3:-.3));g.rotation.y=k.d>0?0:Math.PI;const near=Math.abs(k.x-k.cx)<2.6;if(near&&!k.hit){k.hit=1;bang('Mini AK');setTimeout(()=>bang('Mini AK'),330);if(Math.abs(you.x-k.cx)<3.2&&you.z>k.r[1]&&you.z<k.r[2]){S.hp--;pop('-1 health',you.x,you.z);toast('You got hit.');hud();save();if(S.hp<=0){g.visible=strip.visible=false;k=null;return hospital()}}else toast('They missed you.')}
    if(k.hit)strip.visible=false;if(Math.abs(k.x)>20&&k.hit){g.visible=false;k=null}}}})();
 // ---- the two people who are good to you
@@ -244,6 +245,14 @@ function trader(q){if(daily('trade'))return talk(q.n,'Cards Carlos','One trade a
 function host(n='Dada',who='Dada'){S.stats.house=1;const t=TABLE.deck(S.cards,S.off),go=(easy,own=true)=>()=>{save();keys.clear();TABLE.sit({deck:own?t.deck:null,easy,note:own?`${t.mine} of your own cards${t.lent?` and ${t.lent} from the Plug`:''}, 30 in all`:'',done:settle})};
   talk(n,who,t.lent?`I got somebody who wants to play for the whole city, not one street. Bring your own cards: I count ${t.mine} I can use, and I front you ${t.lent} basic ones, so everybody sits down with 30.`:"I got somebody who wants to play for the whole city. Thirty cards, and every one of them is yours. That's what I like to see.",[['Battle with my cards',go(false)],['An easy battle',go(true)],['Battle without my cards',go(false,false)],['How does this work?',()=>talk(n,who,`This is The Streets PvP, the full card game, against the computer for now. The cards you collect outside come in with you. More cards means more choice, never stronger cards, and both sides always bring 30. Your first win of the day pays $40 and a card.`,[['Set me up',()=>host(n,who)],['Later']])],['Not today']])}
 function settle(r){const w=r.filter(x=>x.win).length;if(!r.length)return toast('You get up from the table.');const first=w&&!daily('house');if(first)mark('house');const pay=(first?40:0)+(w-(first?1:0))*10;dialog(`<h2>${w?'The table pays you':'Not your night'}</h2><p>${r.length===1?w?'You won your match.':'You lost your match.':`You won ${w} of ${r.length} matches.`} ${pay?`You collect $${pay}.`:'You lose nothing but your pride.'}</p><div class="row"><button class="main" id="ok">${first?'Pick your card':'Get up'}</button></div>`,{then:()=>{gain({cash:pay,xp:w?15:2});if(first){const l=[...new Set([...offer(2).slice(0,2),...['Spice','Trapper','Lex','Dealer'].filter(n=>(S.cards[n]||0)<most(n))])].slice(0,3);reward(2,'The Plug lets you pick a card',null,l)}}});$('ok').onclick=shut}
+// ---- tempo: everything that wants something from you shares one clock. Only one thing happens at a time, and after it is over you get some quiet
+const TEMPO=(()=>{
+// ---- tune it here. quiet: seconds without anything before the next one of that kind may start. same: this much longer for the same kind twice in a row. every: how often each kind wants to come, in seconds
+const T={same:35,quiet:{people:60,favour:50,surprise:50,drive:60,crew:22,call:22},night:{crew:14},every:{people:[90,160],drive:[180,300]}};
+let since=20,last='';const busy=()=>!!(strangers.on||BLOCK.ask||BLOCK.job||BLOCK.snitch||HUSTLE.on||SURPRISE.ev||STREET.hunted||driveby.on||raid||carry||DRIVE.chasers.length||rivals.some(r=>r.p.g.visible&&(r.mode!=='roam'||r.bt))),need=k=>NIGHT.on&&T.night[k]||T.quiet[k];
+return{T,busy,need,get since(){return since},set since(v){since=v},step(dt){if(busy())since=0;else since+=dt},
+ // surprises are rare, so the others wait for one that is due
+ free(k){const ok=!busy()&&since>=need(k)+(k===last?T.same:0)&&(k==='surprise'||k==='call'||!(SURPRISE.due&&S.step>=1));if(ok)last=k;return ok}}})();
 // ---- strangers. Now and then somebody you have never seen walks up to you. Some want a fight, some want something else
 const strangers=(()=>{let t=18,q=null,tag=null,last=-1;const L=(head,body,color=4)=>({head,body,color}),bet=()=>S.step>=5||held()>=3?40:20,tier=()=>held()>=3?2:1;
 const duel=(s,text,kind,o={})=>{const k=bet(),p=offer(2).find(n=>!isGun(n));talk(s.look,s.name,text+` $${k} says I win.${p?` And I have a ${p} card on me. Beat me and it's yours.`:''}`,[[`${kind==='stare'?'Stare-down':'Fight'} for $${k}`,()=>MINI.play(kind,{tier:tier(),name:s.name,look:s.look,stake:k,prize:p,...o}),S.cash<k],['Not today',()=>say(q0,any(['Scared. I get it.','Next time then.','I knew it.']))]])};let q0=null;
@@ -265,7 +274,7 @@ function come(i){const l=at2();if(!l.length)return false;const s=ALL[i],w=any(l)
 const away=()=>{if(q){q.p.g.visible=false;q=null;t=rand(20,40)}if(tag)tag.hidden=true};
 return{init(){tag=document.createElement('div');tag.hidden=true;$('tags').append(tag)},away,come:n=>{away();return come(ALL.findIndex(s=>s.name===n))},get on(){return q},ALL,
  use(add){if(q&&q.state==='come')add(q.x,q.z,'Talk to '+q.name,()=>{if(!q)return;q.state='met';q.s.go(q.s)},{id:'stranger',r:.8,who:q})},
- step(dt){if(!q){if(S.step<3||raid||carry||HUSTLE.on||driveby.on||rivals.some(r=>r.mode!=='roam'))return;t-=dt;if(t<0){t=rand(26,55);const ok=ALL.map((s,i)=>i).filter(i=>i!==last&&(!ALL[i].ok||ALL[i].ok())&&(ALL[i].kind==='?'||S.cash>=bet()));come(any(ok))}return}
+ step(dt){if(!q){if(S.step<3||raid||carry||HUSTLE.on||driveby.on||rivals.some(r=>r.mode!=='roam'))return;t-=dt;if(t<0&&TEMPO.free('people')){t=rand(...TEMPO.T.every.people);const ok=ALL.map((s,i)=>i).filter(i=>i!==last&&(!ALL[i].ok||ALL[i].ok())&&(ALL[i].kind==='?'||S.cash>=bet()));come(any(ok))}return}
   if(q.bt)return;q.v=0;q.p.pose='stand';const d=Math.hypot(you.x-q.x,you.z-q.z);
   if(q.state==='come'){q.t-=dt;if(!q.seen&&d<4){q.seen=true;q.hold=.55;snd.tick();tone(740,.12,.06,'triangle',.05,980)}if(q.hold>0){q.hold-=dt;turn(q,Math.atan2(you.x-q.x,you.z-q.z),dt*12)}else if(d<.62){q.path=null;turn(q,Math.atan2(you.x-q.x,you.z-q.z),1);if(rivals.some(r=>r.mode!=='roam'))return;q.state='met';you.path=null;turn(you,Math.atan2(q.x-you.x,q.z-you.z),1);q.s.go(q.s)}else{if((q.re-=dt)<0){q.re=.5;q.path=route(q.x,q.z,you.x,you.z)||[]}follow(q,dt,1.45)}if(q.t<0){q.state='met'}}
   else{if(q.state==='met'){q.state='go';const l=WALKS.filter(w=>Math.hypot(w[0]-you.x,w[1]-you.z)>7);const w=any(l);q.path=route(q.x,q.z,w[0],w[1])||[];q.t=12}q.t-=dt;if(follow(q,dt,1.1)||q.t<0||d>9)away()}},
@@ -319,7 +328,7 @@ function play(k,o={}){if(m||FIGHT.on||TABLE.on)return false;if(place)leave();if(
 const ready3=()=>{if(m?.first){m.first=false;m.wait=.15;E('splash').querySelector('button').hidden=true}};
 function finish(win,text){if(!m||m.over)return;m.over={win,t:m.k==='brawl'&&win!==null?2:m.foes?.some(f=>f.rag)||you.rag?1.8:1.15};hold=false;E('win').textContent=text||(win?'Got them!':win===null?'Time!':'Ouch!');E('win').className=win?'good':win===null?'':'bad';win?snd.good():snd.bad();keys.clear()}
 function clean(){for(const g of junk.splice(0))g.removeFromParent();for(const f of fx.splice(0))f.g.removeFromParent();document.querySelectorAll('.mhp').forEach(e=>e.remove());document.body.classList.remove('mini');$('mini').hidden=true;bits.length=0;you.rag=you.up=null;you.jx=you.jz=you.jvx=you.jvz=0;you.spin=0;quakeV=punchV=slow=stop=0;push(you);you.p.g.rotation.set(0,you.r,0);you.p.g.position.set(you.x,0,you.z);FOLK.hold(you.p,carry==='package'?'duffel':null);you.y=0;rivals.forEach((q,i)=>{q.p.g.visible=q.was;const w=WALKS.filter(w=>Math.hypot(w[0]-you.x,w[1]-you.z)>8);if(D2(q,you)<6)[q.x,q.z]=w[i*3%w.length]});cam.x=you.x;cam.z=you.z}
-function close2(){const{k,o,over,door,shots=0}=m,q=m;m=null;clean();calm=40+Math.random()*25;if(o.practice){S.hp=q.keep.hp;S.heat=q.keep.heat;hud();save();toast(over.win?'That is how you do it.':'Again. Out there it costs you.');return}
+function close2(){const{k,o,over,door,shots=0}=m,q=m;m=null;clean();calm=40+Math.random()*25;TEMPO.since=0;if(o.practice){S.hp=q.keep.hp;S.heat=q.keep.heat;hud();save();toast(over.win?'That is how you do it.':'Again. Out there it costs you.');return}
   settle2(o,over.win,{k,door,shots})}
 // what it costs and what it pays. Mini battles pay less than board fights, and only sometimes a card
 function settle2(o,win,{k,door,shots=0}){const t=o.tier||0;if(shots)S.heat=clamp(S.heat+Math.min(2,shots*.3),0,10);
@@ -591,7 +600,7 @@ return{never,begin,scare,crime,dismiss,T,punch,shoot,lockOn,unlock,nextLock,pain
 // ---- the block remembers you. Love goes from -10 to 10: favours raise it, hurting people who did nothing lowers it. It decides who hides you, what things cost, and which doors stay open
 const BLOCK=(()=>{
 // ---- tune it here
-const T={like:3,love:6,snitch:-2,shut:-4,shot:-3,punch:-.4,ko:-.6,night:.5,off:[.8,.65],up:1.5,favours:4,every:[16,34],wait:32,call:4.5,callEvery:[35,60],callHeat:1,callFrom:2,callMax:6,tip:2};
+const T={like:3,love:6,snitch:-2,shut:-4,shot:-3,punch:-.4,ko:-.6,night:.5,off:[.8,.65],up:1.5,favours:4,every:[60,110],wait:32,call:4.5,callEvery:[35,60],callHeat:1,callFrom:2,callMax:6,tip:2};
 const love=()=>S.stats.love||0,own=k=>S.shops.includes(k),name=()=>{const l=love();return l<=T.shut?'Hated':l<=T.snitch?'Feared':l<T.like?'Neutral':l<T.love?'Liked':'Loved'};
 // what things cost in the shops here
 const price=n=>Math.max(1,Math.round(n*(love()>=T.love?T.off[1]:love()>=T.like?T.off[0]:love()<=T.snitch?T.up:1))),tip=()=>love()>=T.like?T.tip:love()<=T.snitch?-T.tip:0;
@@ -634,23 +643,23 @@ function move(q,dt){const d=Math.hypot(you.x-q.x,you.z-q.z);q.v=0;if(q.busy==='l
 function step(dt){if(MINI.on||FIGHT.on)return;
   // favours
   if(ask){ask.t-=dt;const q=ask.q;if(q.bt||!q.p.g.visible||ask.t<0||STREET.hunted){if(q.bt)q.busy=null;else free(q);ask=null}}
-  else if(!job&&!HUSTLE.on&&S.step>=1&&!raid&&!carry&&!STREET.hunted&&love()>T.snitch&&(t-=dt)<0){t=rand(...T.every);if(favs()<T.favours||love()>=T.love&&S.stats.gift!==S.day)offer1()}
+  else if(!job&&!HUSTLE.on&&S.step>=1&&!raid&&!carry&&!STREET.hunted&&love()>T.snitch&&(t-=dt)<0&&TEMPO.free('favour')){t=rand(...T.every);if(favs()<T.favours||love()>=T.love&&S.stats.gift!==S.day)offer1()}
   if(job){const{k,q,g}=job;if(q.bt)fail('So much for that favour.');else if(k==='walk'){if(Math.hypot(q.x-you.x,q.z-you.z)>8)fail(`You left ${q.name} behind.`);else if(Math.hypot(you.x-DOORS[g[0]].x,you.z-DOORS[g[0]].z)<.95&&Math.hypot(q.x-you.x,q.z-you.z)<1.2)done()}}
   if(thief?.p.g.visible&&!thief.bt){const j=job?.k==='thief'&&!job.got,d=Math.hypot(thief.x-you.x,thief.z-you.z);thief.v=0;if(j&&d<2.6&&!thief.run)thief.run=.01;if(thief.run)thief.run+=dt;const fast=thief.run>0;if(!thief.path?.length){const l=WALKS.filter(w=>Math.hypot(w[0]-you.x,w[1]-you.z)>(fast?5:3));thief.path=route(thief.x,thief.z,...any(l))||[]}follow(thief,dt,fast?1.5:.8);thief.p.pose='stand';if(!j&&d>7)thief.p.g.visible=false}
   if(thief?.bt&&job?.k==='thief'&&!job.got){FOLK.hold(thief.p,null);got()}
   if(job?.got&&!you.p.held&&!STREET.still())FOLK.hold(you.p,'bag');
   // people who are scared of you call the police
   if(snitch){const q=snitch.q;if(q.bt||!q.p.g.visible||lawFree()){snitch=null;q.busy=null}else if((snitch.t-=dt)<0){snitch=null;free(q);if(S.heat<T.callMax)STREET.crime(T.callHeat);if(!STREET.hunted)STREET.call(null,`${q.name} called the police on you!`)}}
-  else if(love()<=T.snitch&&S.heat>=T.callFrom&&!STREET.hunted&&!lawFree()&&(ct-=dt)<0){const l=walkers().filter(q=>{const d=Math.hypot(q.x-you.x,q.z-you.z);return d>1.5&&d<6.5});if(l.length){ct=rand(...T.callEvery);const q=any(l);q.busy='call';q.path=null;snitch={q,t:T.call};say(q,any(['Police? Yes, right here on the corner.','Hello? It is the shooter from the news.','Come quick. It is happening again.']));tone(1200,.07,.05,'square');tone(1500,.07,.05,'square',.1)}else ct=1}}
+  else if(love()<=T.snitch&&S.heat>=T.callFrom&&!STREET.hunted&&!lawFree()&&(ct-=dt)<0&&TEMPO.free('call')){const l=walkers().filter(q=>{const d=Math.hypot(q.x-you.x,q.z-you.z);return d>1.5&&d<6.5});if(l.length){ct=rand(...T.callEvery);const q=any(l);q.busy='call';q.path=null;snitch={q,t:T.call};say(q,any(['Police? Yes, right here on the corner.','Hello? It is the shooter from the news.','Come quick. It is happening again.']));tone(1200,.07,.05,'square');tone(1500,.07,.05,'square',.1)}else ct=1}}
 // ---- the little signs above their heads
 const sign=(q,c,txt,show=true)=>{if(!show&&!q.tagE)return;const e=q.tagE??=(()=>{const e=document.createElement('div');$('tags').append(e);return e})(),on=show&&!place&&!talking()&&!MINI.on&&!FIGHT.on&&q.p.g.visible;e.hidden=!on;if(!on)return;e.className='tag '+c;if(e.textContent!==txt)e.textContent=txt;pin(e,q.x,.95,q.z)};
 let shown=[];function paint(){const l=[];if(ask)l.push([ask.q,ask.k==='gift'?'heart':'help',ask.k==='gift'?'\u2665':'Help!']);if(snitch)l.push([snitch.q,'snitch','Calling the police '+Math.max(1,Math.ceil(snitch.t))]);if(job?.got)l.push([job.q,'help','Here!']);for(const q of shown)if(!l.some(m=>m[0]===q))q.tagE.hidden=true;for(const m of l)sign(...m);shown=l.map(m=>m[0])}
 function night(){fail();if(ask)free(ask.q);if(snitch)free(snitch.q);ask=snitch=null;t=14;if(love()<0)S.stats.love=Math.min(0,Math.round((love()+T.night)*10)/10)}
 function amends(){if(daily('amends'))return talk('Religious OG','The OG','One day at a time. Come back tomorrow.');const k=clamp(Math.round(S.cash*.15/5)*5,30,150);talk('Religious OG','The OG',"They told me what you did. I can't bring anybody back. But their families have to eat, and people see who pays for that.",[[`Give $${k} to the families`,()=>{mark('amends');gain({cash:-k});like(2);snd.good();toast('The OG takes the envelope around. People notice.')},S.cash<k],['Not now']])}
-return{sign,T,get said(){const s=said;said='';return s},love,name,like,hit,price,tip,door,hides,where,use,move,step,paint,night,amends,offer:offer1,get job(){return job},get ask(){return ask},get snitch(){return snitch},get thief(){return thief},soon(){t=0;ct=0},todo:()=>job?job.todo():HUSTLE.todo(),drop:()=>{fail();if(ask)free(ask.q);if(snitch)free(snitch.q);ask=snitch=null}}})();
+return{sign,T,get said(){const s=said;said='';return s},love,name,like,hit,price,tip,door,hides,where,use,move,step,paint,night,amends,offer:offer1,get job(){return job},get ask(){return ask},get snitch(){return snitch},get thief(){return thief},soon(){t=0;ct=0;TEMPO.since=999},todo:()=>job?job.todo():HUSTLE.todo(),drop:()=>{fail();if(ask)free(ask.q);if(snitch)free(snitch.q);ask=snitch=null}}})();
 // ---- people on the street: they know each other, stand around in groups, walk in pairs, keep to the pavement and cross at the zebra crossings
 const CROWD=(()=>{
-const T={walk:.72,stay:[22,55],alone:[2,7],join:.85,talk:[5,10]};
+const T={walk:.72,stay:[22,55],alone:[2,7],join:.85,talk:[13,24]};
 // asphalt and crossings as [x0,z0,x1,z1], and places where people gather as [x, z, how many, how far apart]. A bigger map can bring its own in world.js
 const ROADS=W.ROADS||[[-16,-1.02,16,1],[-16,6.5,16,7.85],[-15.6,-1.1,-14,7.9],[14,-1.1,15.6,7.9]],ZEBRAS=W.ZEBRAS||[[-1.73,-1.1,-.97,1.1],[6.37,-1.1,7.13,1.1],[-.38,6.4,.38,7.95]];
 const OWN=[[-.35,4.1,4,.72],[6.85,-1.6,4],[-6.75,-1.7,2],[9.3,1.6,2],[-3.5,8.35,4],[5.7,8.4,2],[-10.6,6.2,2],[1.15,1.6,2],[4.9,4,2]],HANGS=[...OWN,...(W.HANGS||[]).filter(h=>!OWN.some(o=>Math.hypot(o[0]-h[0],o[1]-h[1])<1.6))].map(([x,z,n,r=.36])=>({x,z,n,r,in:Array(n).fill(null)}));
@@ -725,7 +734,7 @@ return{ambush,T,get on(){return on()},k,lit,sight,pay,earn,shut,many,walk1,alert
 // ---- side hustles: three people on the street who have work. Zuri has pizzas and a clock, Miss Pearl has debts, and Knuckles knows where Slime keeps his stash
 const HUSTLE=(()=>{
 // ---- tune it here
-const T={stops:3,drop:10,tip:8,bonus:15,slack:1.12,extra:5,runs:2,debt:[60,110],cut:.35,pays:.45,bolts:.75,stash:17,quick:6,pile:[22,36],hold:1,sees:2.6,seesNight:2.1};
+const T={stops:3,drop:10,tip:8,bonus:15,slack:1.12,extra:5,runs:2,debt:[60,110],cut:.35,pays:.45,bolts:.75,stash:19,quick:6,pile:[22,36],hold:1,sees:2.6,seesNight:2.1};
 const DOOR=W.STASH||[8.75,-9.4];
 const CREW={zuri:['Zuri',{head:'h Spice',body:'Civilian 3',color:4},12.05,-1.75,-.3],pearl:['Miss Pearl',{head:'Granny',body:'Spice',color:6},-.95,-1.8,.2],knux:['Knuckles',{head:'h Dealer',body:'Trapper',color:5},-5.5,8.35,2.8]},boss={};
 let job=null,pal=null,guards=null,pill=null;const D=q=>Math.hypot(q.x-you.x,q.z-you.z),n1=k=>S.stats['h_'+k]?.day===S.day?S.stats['h_'+k].n:0,count1=k=>{S.stats['h_'+k]={day:S.day,n:n1(k)+1};save()};
@@ -779,7 +788,7 @@ return{T,DOOR,init,use,loot,in:inside1,gone:()=>{if(job?.k==='stash'&&job.in)out
 // ---- surprises on the block: a party, a police raid, or two crews shooting it out while you stand there
 const SURPRISE=(()=>{
 // ---- tune it here
-const T={first:[60,100],every:[80,150],party:{time:75,people:10,price:1.25},raid:{time:38,warn:5,officers:4,sees:1.35,heat:7},war:{time:15,hit:.2,you:.5,near:.5,cops:11}};
+const T={first:[120,180],every:[220,330],party:{time:75,people:10,price:1.25},raid:{time:38,warn:5,officers:4,sees:1.35,heat:7},war:{time:15,hit:.2,you:.5,near:.5,cops:11}};
 let ev=null,t=rand(...T.first),last='',lamps=null,beat=0;const M=MINI,D=(a,b=you)=>Math.hypot(a.x-b.x,a.z-b.z),free1=(x,z)=>Math.abs(x)<W.EDGE.x-.3&&z>W.EDGE.z0+.1&&z<W.EDGE.z1-.1&&!WL.some(w=>x>w[0]-R&&x<w[2]+R&&z>w[1]-R&&z<w[3]+R);
 const glow=(r,c)=>{const m=W.pool(0,0,r,c);W.pools.pop();m.visible=false;return m},shine=(i,x,z,o,c)=>{const m=lamps[i];m.visible=o>0;m.position.x=x;m.position.z=z;m.material.opacity=o;if(c)m.material.color.set(c)};
 const body=(n,o)=>{const q=npc(n,o.name||n,0,0,{foe:true,...o});q.p.g.visible=false;return q};let officers=null,crewA=null,crewB=null,speaker=null;
@@ -837,15 +846,15 @@ const ALL={party,raid:raid1,war};
 function go(k){if(ev||!lamps)return false;k??=any(Object.keys(ALL).filter(n=>n!==last&&ALL[n].ok()));if(!k)return false;if(!ALL[k].start()){ev=null;return false}last=k;todo();return true}
 function finish(now){if(ev){ALL[ev.k].end();ev=null}if(now)for(const q of[...officers,...crewA,...crewB]){if(q.bt)STREET.free(q);q.ctl=null;if(!q.rag)q.p.g.visible=false;leave1(q)}t=rand(...T.every);todo()}
 function step(dt){beat+=dt;if(ev){ev.t-=dt;if(!place)ALL[ev.k].step(dt);if(ev&&(ev.t<=0||ev.k!=='raid'&&D(ev)>24))finish();if(ev?.k==='party'&&!mute&&AC&&D(ev)<11){const n=Math.floor(beat*3.6);if(n!==ev.n){ev.n=n;const v=.05*(place?.3:1)*(1-D(ev)/12);tone(n%4===0?62:n%4===2?74:50,.14,v*1.6,'sine',0,40);if(n%2)tone(2400,.03,v*.25,'square');if(n%8<5)tone([220,262,294,330,262,392,330,294][n%8],.12,v*.5,'triangle')}}return}
-  if(T.off||place||S.step<1||raid||carry||STREET.hunted||DRIVE.on||HUSTLE.job?.k==='stash'||npcs.some(q=>q.bt))return;if((t-=dt)<0&&!go())t=8}
+  if(T.off||place||S.step<1||raid||carry||STREET.hunted||DRIVE.on||HUSTLE.job?.k==='stash'||npcs.some(q=>q.bt))return;if((t-=dt)<0&&TEMPO.free('surprise')&&!go())t=8}
 const use=add=>{if(ev)ALL[ev.k].use(add);if(ev?.k==='raid'&&S.pack>0)add(you.x+.45,you.z,`Hide your ${S.pack===1?'bag':S.pack+' bags'} here`,stashBags,{id:'hideb',r:.7,hold:.35});if(heap&&ev?.k!=='raid')add(heap.x,heap.z,`Pick up your ${heap.n===1?'bag':heap.n+' bags'}`,pickBags,{id:'heap',r:.7})};
 const list=()=>ev?.k==='raid'?S.pack?'Police raid. Hide your bags before an officer gets close.':'Police raid. You are clean, so stay calm.':ev?.k==='party'?'There is a block party. Dance, eat, or sell: everybody buys.':ev?.k==='war'&&!ev.over?'Crews are shooting. Stay out of the line of fire.':heap?'Your bags are still hidden on the street.':'';
 function drop(){finish(true);if(heap){heap.g.removeFromParent();heap=null}S.stats.heap=null}
-return{T,at:()=>heap&&ev?.k!=='raid'?[heap.x,heap.z]:null,init,step,use,go,finish,drop,todo:list,get ev(){return ev},get heap(){return heap},get dancing(){return ev?.dance>0},tick(dt){if(ev)ev.dance-=dt},still(){if(ev)ev.dance=0},crews:()=>[crewA,crewB],officers:()=>officers}})();
-// ---- looking around inside: every house hides something, in another place every day, and every place you enter for the first time counts
+return{T,get due(){return!T.off&&t<0},at:()=>heap&&ev?.k!=='raid'?[heap.x,heap.z]:null,init,step,use,go,finish,drop,todo:list,get ev(){return ev},get heap(){return heap},get dancing(){return ev?.dance>0},tick(dt){if(ev)ev.dance-=dt},still(){if(ev)ev.dance=0},crews:()=>[crewA,crewB],officers:()=>officers}})();
+// ---- looking around inside: a few houses a day hide something good, other houses and other spots every day, and every place you enter for the first time counts
 const FINDS=(()=>{
-// ---- tune it here. shops: how often a shop has something. kinds: how the rest is divided
-const T={shops:.4,empty:2,cash:[5,16],hold:.45,near:2.3,kinds:[['cash',.45],['card',.28],['bags',.14],['plate',.13]],places:[6,12,18],respect:2};
+// ---- tune it here. houses, shops: how many of them have something today. kinds: what it is. jackpot: how often it is cash and a card at once
+const T={houses:3,shops:1,cash:[25,60],bags:[4,7],jackpot:.15,hold:.45,near:2.3,kinds:[['cash',.45],['card',.35],['bags',.2]],places:[6,12,18],respect:2};
 const HOUSES=['granny','og','house','h1','h2','h3','h4'];
 // what you can look at in each room: what it says on the button, and where you stand
 const SPOTS={
@@ -860,14 +869,18 @@ AUTO:[['Look inside the tyres',-2.3,.95]],TACOS:[['Look under the table',-1.1,2.
 const PLACES=Object.keys(SPOTS),NOTHING=['Dust. Old dust.','A button. Not yours.','Somebody else was faster.','A shopping list from March.','Just lint and regret.','Half a cookie. No.','Nothing. Try somewhere else.'];
 const seed=(a,b)=>{const v=Math.sin(a*127.1+b*311.7+3.3)*43758.5453;return v-Math.floor(v)};
 // the same all day long, also after you close the game
-function today(k){const i=PLACES.indexOf(k),n=SPOTS[k]?.length;if(!n)return[];const home=HOUSES.includes(k);if(!home&&seed(S.day,i)>T.shops)return[];const a=Math.floor(seed(S.day,i+40)*n),l=[a];if(k==='h3')l.push((a+1+Math.floor(seed(S.day,i+60)*(n-1)))%n);return l.map((spot,j)=>{let r=seed(S.day,i+80+j*17),kind='cash';for(const[k,p]of T.kinds){if((r-=p)<0){kind=k;break}}return{spot,kind,r:seed(S.day,i+120+j*13)}})}
+function today(k){const i=PLACES.indexOf(k),n=SPOTS[k]?.length;if(!n)return[];if(!lucky().includes(k))return[];const spot=Math.floor(seed(S.day,i+40)*n);let r=seed(S.day,i+80),kind='cash';for(const[k,p]of T.kinds){if((r-=p)<0){kind=k;break}}return[{spot,kind,r:seed(S.day,i+120),big:seed(S.day,i+160)<T.jackpot}]}
+// which ones today: the houses and shops draw lots every morning
+function lucky(){const draw=(l,n)=>[...l].sort((a,b)=>seed(S.day,PLACES.indexOf(a)+9)-seed(S.day,PLACES.indexOf(b)+9)).slice(0,n);return[...draw(HOUSES,T.houses),...draw(PLACES.filter(k=>!HOUSES.includes(k)&&SPOTS[k].length),T.shops)]}
 const done=()=>S.stats.found?.day===S.day?S.stats.found.l:(S.stats.found={day:S.day,l:[]}).l,left=k=>today(k).filter(f=>!done().includes(k+f.spot));
-function look(k,i){const at=SPOTS[k][i],f=today(k).find(f=>f.spot===i);done().push(k+i);if(!f){snd.tick();pop(any(NOTHING),you.x,you.z);return save()}
-  let kind=f.kind,card=null;if(kind==='card'){const l=[...new Set([...POOL[0],...(held()>=2?POOL[1]:[])])].filter(n=>(S.cards[n]||0)<most(n));card=l[Math.floor(f.r*l.length)];if(!card)kind='cash'}if(kind==='plate'&&S.hp>=HEARTS)kind='cash';
-  if(kind==='card'){give(card);toast(`You found a ${card} card. Keep it, or sell it to Dada.`,3800)}
-  else if(kind==='bags'){const n=1+Math.round(f.r);S.pack+=n;snd.good();pop(`+${n} ${n===1?'bag':'bags'}`,you.x,you.z);toast('Somebody forgot what they hid here.')}
-  else if(kind==='plate'){heal(1);toast('A chocolate bar. Still good.')}
-  else{const[a,b]=T.cash;gain({cash:Math.round(a+(b-a)*f.r+(k==='h3'?4:0))});toast(any(['Folded small and forgotten. Yours now.','Finders keepers.','Nobody will miss it.']))}
+// better cards than the ones you start with, and never one you already have enough of
+const money=r=>Math.round(T.cash[0]+(T.cash[1]-T.cash[0])*r),find1=r=>{const l=[...new Set([...POOL[1],...(held()>=2?POOL[2]:[])])].filter(n=>(S.cards[n]||0)<most(n));return l[Math.floor(r*l.length)]};
+function look(k,i){const at=SPOTS[k][i],f=today(k).find(f=>f.spot===i);done().push(k+i);if(!f){snd.tick();pop(SPOTS[k].every((_,j)=>done().includes(k+j))&&!today(k).length?'Nothing here today':any(NOTHING),you.x,you.z);return save()}
+  let kind=f.kind,card=null;if(kind==='card'){card=find1(f.r);if(!card)kind='cash'}
+  if(f.big&&(card??=find1(f.r))){give(card);gain({cash:money(f.r),xp:3});toast(`Jackpot! A roll of cash and a ${card} card.`,4200)}
+  else if(kind==='card'){give(card);toast(`You found a ${card} card. Keep it, or sell it to Dada for $${worth(card)}.`,3800)}
+  else if(kind==='bags'){const[a,b]=T.bags,n=Math.round(a+(b-a)*f.r);S.pack+=n;snd.good();pop(`+${n} ${n===1?'bag':'bags'}`,you.x,you.z);toast('Somebody forgot what they hid here.')}
+  else{gain({cash:money(f.r)});toast(any(['Folded small and forgotten. Yours now.','Finders keepers.','Nobody will miss it.']))}
   hud();save()}
 const use=add=>{const k=place?.k;if(!SPOTS[k])return;SPOTS[k].forEach(([t,x,z],i)=>{if(!done().includes(k+i))add(x,z,t,()=>look(k,i),{id:'find'+i,r:.5,hold:T.hold})})};
 // a small glint over a place that is worth it, once you get close
@@ -876,7 +889,7 @@ let glint=null,g=0;function step(dt){g+=dt;if(!glint){const m=new X.Mesh(new X.O
 // every place you see from the inside counts once
 function entered(k,quiet){if(!SPOTS[k])return;const l=S.stats.seen??=[];if(l.includes(k))return;l.push(k);const n=l.length,m=T.places.indexOf(n);gain({xp:T.respect});
   if(m>=0){const c=offer(m)[0];if(c)give(c);else gain({cash:50});setTimeout(()=>toast(`${n} of ${PLACES.length} places found. ${c?`Word gets around, and a ${c} card finds its way to you.`:'You found $50 on the doormat.'}`,4600),quiet?3600:0)}
-  else if(n===1&&!quiet)toast(`New place, 1 of ${PLACES.length}. Look around: houses hide something, and it changes every day.`,4600);else pop(`New place, ${n} of ${PLACES.length}`,you.x,you.z,1.3);save()}
+  else if(n===1&&!quiet)toast(`New place, 1 of ${PLACES.length}. Look around: some houses hide something good, and it changes every day.`,4600);else pop(`New place, ${n} of ${PLACES.length}`,you.x,you.z,1.3);save()}
 return{T,SPOTS,PLACES,HOUSES,today,left,look,use,step,entered}})();
 // ---- Dada buys cards too. One card a day is wanted and pays double. He asks before he takes the last one you have
 const SELL={each:4,wanted:8};
@@ -1068,16 +1081,16 @@ const px=(x,y,z)=>{V3.set(x,y,z).project(CAM);return[(V3.x+1)/2*innerWidth,(1-V3
 const pin=(e,x,y,z)=>{const p=px(x,y,z);e.style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-100%)`;e.style.visibility=p[2]<1?'':'hidden'};
 const TIP=document.createElement('div');TIP.className='tag';$('tags').append(TIP);const MARK=document.createElement('div');MARK.className='tag goal';$('tags').append(MARK);
 // ---- one step of the world
-function follow(o,dt,sp){const t=o.path?.[0];if(!t){o.v=0;return true}const dx=t[0]-o.x,dz=t[1]-o.z,l=Math.hypot(dx,dz),s=sp*dt;if(l<=s+.02){o.x=t[0];o.z=t[1];o.path.shift();return!o.path.length}o.x+=dx/l*s;o.z+=dz/l*s;o.v=sp;turn(o,Math.atan2(dx,dz),dt*11);return false}
+function follow(o,dt,sp){const t=o.path?.[0];if(!t){o.v=0;return true}const dx=t[0]-o.x,dz=t[1]-o.z,l=Math.hypot(dx,dz),k=o===you?1:PACE,s=sp*k*dt;if(l<=s+.02){o.x=t[0];o.z=t[1];o.path.shift();return!o.path.length}o.x+=dx/l*s;o.z+=dz/l*s;o.v=sp*k;turn(o,Math.atan2(dx,dz),dt*11);return false}
 function walk(dt){if(DRIVE.on)return;if(STREET.still()){you.v=0;return}let mx=0,mz=0;for(const k of keys)if(MOVE[k]){mx+=MOVE[k][0];mz+=MOVE[k][1]}if(joy)[mx,mz]=joy;const l=Math.hypot(mx,mz);you.go=l>.12||you.path?Math.min(1,you.v>.05?(you.go||0)+dt*5:.4):0;const sp=SPEED*(has('shoes')?1.3:1)*boost*you.go; // the first steps build up speed
   if(l>.12){you.path=null;you.after=null;if(act&&auto)act=auto=false;const k=Math.min(1,l)/l,c=Math.cos(cam.az),s=Math.sin(cam.az),vx=(mx*c+mz*s)*k,vz=(-mx*s+mz*c)*k;if(!(act&&prog>0)){you.x+=vx*sp*dt;you.z+=vz*sp*dt;you.v=sp*Math.min(1,l);turn(you,Math.atan2(vx,vz),dt*12)}else you.v=0}
   else if(you.path){const q=you.after&&NOW.find(n=>n.id===you.after);if(q&&Math.hypot(q.x-you.x,q.z-you.z)<q.r*.92){you.path=null;you.v=0;begin()}else if(follow(you,dt,sp)){you.path=null;you.v=0;if(q){if(Math.hypot(q.x-you.x,q.z-you.z)<q.r+.25)begin();else if(q.who)you.path=route(you.x,you.z,q.x,q.z)}}}else you.v=0;push(you)}
 function work(dt){near=null;let bd=9;for(const q of NOW){const d=Math.hypot(q.x-you.x,q.z-you.z)+(q.who?.buy?-.6:q.who?.i!=null?.25:0)-(q.id===you.after?.4:0);if(d<q.r+(q.id===you.after?.25:0)&&d<bd){bd=d;near=q}}
   if(act&&!acted&&near){if(you.v<.05||!near.hold){if(!DRIVE.on)turn(you,Math.atan2(near.x-you.x,near.z-you.z),dt*14);if(near.hold){prog+=dt;if((prog*5|0)!==((prog-dt)*5|0))snd.tick()}if(prog>=(near.hold||0)){const q=near;prog=0;acted=true;act=auto=false;you.after=null;q.run()}}}else{prog=0;if(auto){act=auto=false}}}
-let chat=6;function others(dt){chat-=dt;for(const q of npcs){if(!q.p.g.visible){if(q.bt)STREET.free(q);continue}if(q.bt){STREET.drive(q,dt);continue}if(q.ctl){q.ctl(q,dt);continue}if(q.busy){BLOCK.move(q,dt);continue}if(q.foe||q.guard){q.p.speed=q.v;q.p.g.position.set(q.x,0,q.z);q.p.g.rotation.y=q.r;FOLK.move(q.p,dt);continue}q.v=0;if(q.waves>0)q.waves-=dt;if(q.still){const d=Math.hypot(you.x-q.x,you.z-q.z);if(d<1.6)turn(q,Math.atan2(you.x-q.x,you.z-q.z),dt*4);q.p.pose=q.waves>0?'wave':q===cook?'cook':'stand'}
+let chat=12;function others(dt){chat-=dt;for(const q of npcs){if(!q.p.g.visible){if(q.bt)STREET.free(q);continue}if(q.bt){STREET.drive(q,dt);continue}if(q.ctl){q.ctl(q,dt);continue}if(q.busy){BLOCK.move(q,dt);continue}if(q.foe||q.guard){q.p.speed=q.v;q.p.g.position.set(q.x,0,q.z);q.p.g.rotation.y=q.r;FOLK.move(q.p,dt);continue}q.v=0;if(q.waves>0)q.waves-=dt;if(q.still){const d=Math.hypot(you.x-q.x,you.z-q.z);if(d<1.6)turn(q,Math.atan2(you.x-q.x,you.z-q.z),dt*4);q.p.pose=q.waves>0?'wave':q===cook?'cook':'stand'}
     else{if(q.buy){q.ttl-=dt;const d=Math.hypot(you.x-q.x,you.z-q.z);if(q.ttl<0||!S.pack){q.buy=0;q.path=null;q.wait=.5}else if(d<.62){q.path=null;turn(q,Math.atan2(you.x-q.x,you.z-q.z),dt*8);q.p.pose='stand'}else{if(!q.path||(q.re-=dt)<0){q.re=.8;q.path=route(q.x,q.z,you.x,you.z)||[]}if(follow(q,dt,1.25))q.path=null}}else CROWD.move(q,dt)}
     q.p.speed=q.v;q.p.g.position.set(q.x,0,q.z);q.p.g.rotation.y=q.r;FOLK.move(q.p,dt)}
-  if(chat<0){chat=rand(9,18);const l=npcs.filter(q=>q.i!=null&&q.p.g.visible&&!q.buy&&Math.hypot(q.x-you.x,q.z-you.z)<3.4);if(l.length&&!talking())say(any(l))}}
+  if(chat<0){chat=rand(20,38);const l=npcs.filter(q=>q.i!=null&&q.p.g.visible&&!q.buy&&Math.hypot(q.x-you.x,q.z-you.z)<3.4);if(l.length&&!talking())say(any(l))}}
 function view(dt){const e=1-Math.exp(-dt*7);if(keys.has('KeyQ'))cam.az+=dt*1.7;if(keys.has('KeyR'))cam.az-=dt*1.7;cam.x+=(you.x+DRIVE.lead(0)-cam.x)*e*(DRIVE.on?.6:1);cam.z+=(you.z+DRIVE.lead(1)-cam.z)*e*(DRIVE.on?.6:1);if(place){cam.az=clamp(cam.az,-.45,.45);cam.d+=((innerWidth<innerHeight?7.4:5.9)-cam.d)*e;cam.x=you.x*.45;cam.z=place.d*.5+(you.z-place.d*.5)*.45}else cam.d+=(cam.zoom*DRIVE.zoom()-cam.d)*e*(DRIVE.on?.4:1);const c=Math.cos(cam.el)*cam.d;CAM.position.set(cam.x+Math.sin(cam.az)*c,Math.sin(cam.el)*cam.d,cam.z+Math.cos(cam.az)*c);CAM.lookAt(cam.x,.35,cam.z);CAM.updateMatrixWorld();
   const o=CAM.position,t=new X.Vector3(you.x,.3,you.z),r=new X.Ray(o,t.clone().sub(o).normalize()),L=o.distanceTo(t);if(!place)for(const b of W.builds){const h=r.intersectBox(b.b,V3);W.ghost(b,!!h&&h.distanceTo(o)<L)}
   const g=goal(),gp=BLOCK.where()||(carry?drop:raid?[CORNERS[raid.i].x,CORNERS[raid.i].z]:(S.heat>=7||S.heat>=2&&S.stats.free>now1())?[lex.x,lex.z]:g.at);MARK.hidden=!gp||!!place||talking()||Math.hypot(gp[0]-you.x,gp[1]-you.z)<1.3;beacon.visible=!!gp&&Math.hypot(gp[0]-you.x,gp[1]-you.z)>1.3;if(gp){beacon.position.set(gp[0],0,gp[1]);const p=px(gp[0],1.7,gp[1]),m=46,ix=clamp(p[0],m,innerWidth-m),iy=clamp(p[1],130,innerHeight-120),off=Math.abs(ix-p[0])+Math.abs(iy-p[1])>2;MARK.innerHTML=off?`<b style="transform:rotate(${Math.atan2(gp[1]-you.z,gp[0]-you.x)+cam.az}rad)">&#10148;</b>`:'<b>!</b>';MARK.style.transform=`translate(${ix.toFixed(1)}px,${iy.toFixed(1)}px) translate(-50%,-50%)`}
@@ -1097,5 +1110,5 @@ const wait=(t,k)=>new Promise(r=>{$('loadT').textContent=t;$('loadB').style.widt
   GL.shadowMap.enabled=true;GL.shadowMap.type=X.PCFShadowMap;size();addEventListener('resize',size);try{await document.fonts.load('700 54px "Barlow Condensed"')}catch{}
   await wait('Building the shops',20);W.build();KIT.reletter();await wait('Putting Slime\'s crew on the corners',65);people();patrols();driveby.init();await wait('Loading up',85);for(const f of[dress,()=>refresh(),hud])try{f()}catch(e){console.error(e)}let last=0,bad=0,saved=0,lastR=-9e9;const rescue=()=>{saved++;MINI.reset();try{strangers.away();driveby.off?.()}catch{}if(!FIGHT.on){if(BOX.open)BOX.close();close=null;raid=null;carry=null;place=null;you.path=you.after=null;keys.clear();joy=null;[you.x,you.z]=[-8,5.55];rivals.forEach(q=>{q.mode='roam';q.path=null})}S.infight=0;save();toast(saved<3?'Something went wrong there. You are back at your door, and your progress is safe.':'Something keeps going wrong. Your progress is saved. Please tell us what you were doing.',5000)};
   const frame=t=>{requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000||0);last=t;let err=null;try{step(dt)}catch(e){err=e}if(!TABLE.on)try{GL.render(place&&!FIGHT.on?place.SCN:W.SCN,CAM);if(FIGHT.on)FIGHT.panels(GL)}catch(e){err??=e}if(err){if(!bad){bad=t;console.error(err)}else if(t-bad>1200&&t-lastR>8000){lastR=t;bad=0;rescue()}}else bad=0};ready=true;requestAnimationFrame(frame);$('hud').hidden=false;$('load').style.opacity=0;setTimeout(()=>$('load').remove(),520);if(!S.name)maker(true);else if(S.infight){S.infight=0;const k=Math.round(S.cash*.2);gain({cash:-k});toast(`You left in the middle of a fight and dropped $${k}.`,4000)}
-  window.MMO={settle,DRIVE,MINI,STREET,BLOCK,CROWD,NIGHT,HUSTLE,SURPRISE,FINDS,sellCards,worth,wanted,lawFree,letGo,unloop,STATION,lexDesk(){if(place?.k!=='law'){if(place)leave();STREET.reset();enter('law')}you.x=.55;you.z=1.9},shift,DOORS,practice,runUp,busted,get place(){return place},enter,leave,strangers,INSIDE,cook:()=>cook,get S(){return S},keys,get carry(){return carry},get drop(){return drop},talking,sleep,you,npcs,cam,step,gain,refresh,usable:()=>NOW,route,cars,brawl,rivals,CORNERS,goal,driveby,save,get raid(){return raid},set raid(v){raid=v},hospital,px,get walls(){return WL},get near(){return near},get GL(){return GL},CAM}})();
+  window.MMO={settle,DRIVE,MINI,STREET,BLOCK,CROWD,NIGHT,HUSTLE,SURPRISE,TEMPO,FINDS,sellCards,worth,wanted,lawFree,letGo,unloop,STATION,lexDesk(){if(place?.k!=='law'){if(place)leave();STREET.reset();enter('law')}you.x=.55;you.z=1.9},shift,DOORS,practice,runUp,busted,get place(){return place},enter,leave,strangers,INSIDE,cook:()=>cook,get S(){return S},keys,get carry(){return carry},get drop(){return drop},talking,sleep,you,npcs,cam,step,gain,refresh,usable:()=>NOW,route,cars,brawl,rivals,CORNERS,goal,driveby,save,get raid(){return raid},set raid(v){raid=v},hospital,px,get walls(){return WL},get near(){return near},get GL(){return GL},CAM}})();
 }
